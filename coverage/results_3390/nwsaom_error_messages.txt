@@ -1,0 +1,56 @@
+CMD nwsaom, waves(glasgow1 glasgow2 glasgow3) outdegree reciprocity avdeg seed(
+> 1) cores(1)
+option avdeg not allowed
+RC 198
+CMD nwsaom, waves(glasgow1 glasgow2 glasgow3) outdegree reciprocity ownx(outmor
+> eego:0) seed(1) cores(1)
+SAOM estimation's own phase-3 covariance matrix (e(V)) contains missing
+  values - the phase-3 Jacobian was too close to singular to invert reliably.
+  This is a further symptom of the SAME kind of weak identification
+  thetaBound exists to catch - theta itself stayed within thetaBound's own
+  limit, but the separate phase-3 covariance computation still broke down,
+  which usually signals a genuine identification problem for this specific
+  model/data combination, not a software defect. Try a narrower effect
+  specification, a larger/different dataset, or different starting values
+  (theta0()/theta0beh()).
+RC 505
+CMD nwsaom, waves(glasgow1 glasgow2 glasgow3) outdegree reciprocity ownx(primco
+> mpress) seed(1) cores(1)
+SAOM estimation diverged during phase 2: a coefficient's own magnitude
+  exceeded thetaBound (50) after a Robbins-Monro update step - matching real
+  RSiena's own safeguard (R/phase2.r), which halts under the identical
+  condition rather than let an update run away. This usually signals a
+  genuine identification problem for this specific model/data combination (a
+  real, diagnosed example: a co-evolution behavior effect's own joint
+  parameter direction turning out to be an unidentified saturation ridge),
+  not a software defect. Try a narrower effect specification, a
+  larger/different dataset, or different starting values
+  (theta0()/theta0beh()).
+RC 498
+CMD nwsaom, waves(glasgow1 glasgow2 glasgow3) outdegree reciprocity avdeg(2) se
+> ed(1) cores(1)
+
+SAOM (Method of Moments, conditional), waves: glasgow1 glasgow2 glasgow3
+Actors: 50                             Periods: 2
+
+-----------------------------------------------------
+        SAOM | Coefficient  Std. err.      z    P>|z|
+-------------+---------------------------------------
+   outdegree |  -1.755237    .661403    -2.65   0.008
+ reciprocity |   2.859122   .1848322    15.47   0.000
+       avdeg |  -1.566224   1.621628    -0.97   0.334
+-----------------------------------------------------
+Rate parameters (estimated, one per inter-wave period):
+
+-----------------------------------
+             |   period1    period2 
+-------------+---------------------
+        rate |    5.9019     4.5066 
+          se |    0.9154     0.6626 
+-----------------------------------
+Overall maximum convergence ratio: 0.606 (criterion: below 0.25; not met)
+Convergence t-ratios (criterion: all below 0.1 in absolute value): not met for
+  outdegree (-0.108)
+Convergence is good only if both criteria are met.
+To refit starting from these estimates, type nwsaom refit.
+RC 0

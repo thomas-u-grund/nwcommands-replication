@@ -1,0 +1,15 @@
+\begin{tabular}{L{5.0cm}R{1.6cm}R{1.8cm}R{1.6cm}R{2.0cm}}
+\hline
+program & \proglang{R} library & compiled kernel & BLAS/MKL & host (stata-mp) \\
+\hline
+ergm (E6) & 14\% & 76\% & -- & -- \\
+nwergm (E6) & -- & 71\% & -- & 26\% \\
+goldfish (compiled engine default\_c, 5000 events) & 94\% & -- & -- & -- \\
+nwdynam (5000 events) & -- & 29\% & -- & 47\% \\
+latentnet (L2) & 70\% & 6\% & -- & -- \\
+nwlsm (L2) & -- & 27\% & -- & 73\% \\
+sbm, reference BLAS (B3) & 28\% & 3\% & 63\% & -- \\
+sbm, MKL & 62\% & 7\% & 18\% & -- \\
+nwsbm (B3) & -- & 77\% & -- & 20\% \\
+\hline
+\end{tabular}

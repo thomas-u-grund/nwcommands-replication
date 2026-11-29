@@ -1,0 +1,55 @@
+prog,model,rep,mode,interval,stats
+ergm,edges,1,stats,2000,edges=232.2000
+ergm,edges,1,stats,102000,edges=230.2500
+nwergm,edges,1,net,2000,edges=238.8500 gwesp=50.4495 triangle=18.1000
+nwergm,edges,1,net,102000,edges=237.2000 gwesp=49.0654 triangle=17.4000
+nwergm,edges,1,stats,2000,edges= 238.8500
+nwergm,edges,1,stats,102000,edges= 237.2000
+ergm,edges,2,stats,2000,edges=232.2000
+ergm,edges,2,stats,102000,edges=230.2500
+nwergm,edges,2,net,2000,edges=238.8500 gwesp=50.4495 triangle=18.1000
+nwergm,edges,2,net,102000,edges=237.2000 gwesp=49.0654 triangle=17.4000
+nwergm,edges,2,stats,2000,edges= 238.8500
+nwergm,edges,2,stats,102000,edges= 237.2000
+ergm,edges,3,stats,2000,edges=232.2000
+ergm,edges,3,stats,102000,edges=230.2500
+nwergm,edges,3,net,2000,edges=238.8500 gwesp=50.4495 triangle=18.1000
+nwergm,edges,3,net,102000,edges=237.2000 gwesp=49.0654 triangle=17.4000
+nwergm,edges,3,stats,2000,edges= 238.8500
+nwergm,edges,3,stats,102000,edges= 237.2000
+ergm,gwesp,1,stats,2000,edges=605.6500 gwesp.fixed.0.5=738.7032
+ergm,gwesp,1,stats,102000,edges=616.2500 gwesp.fixed.0.5=757.5937
+nwergm,gwesp,1,net,2000,edges=607.5500 gwesp=747.3682 triangle=433.3000
+nwergm,gwesp,1,net,102000,edges=611.4500 gwesp=753.2081 triangle=433.7500
+nwergm,gwesp,1,stats,2000,edges= 607.5500 gwesp= 747.3682
+nwergm,gwesp,1,stats,102000,edges= 611.4500 gwesp= 753.2081
+ergm,gwesp,2,stats,2000,edges=605.6500 gwesp.fixed.0.5=738.7032
+ergm,gwesp,2,stats,102000,edges=616.2500 gwesp.fixed.0.5=757.5937
+nwergm,gwesp,2,net,2000,edges=607.5500 gwesp=747.3682 triangle=433.3000
+nwergm,gwesp,2,net,102000,edges=611.4500 gwesp=753.2081 triangle=433.7500
+nwergm,gwesp,2,stats,2000,edges= 607.5500 gwesp= 747.3682
+nwergm,gwesp,2,stats,102000,edges= 611.4500 gwesp= 753.2081
+ergm,gwesp,3,stats,2000,edges=605.6500 gwesp.fixed.0.5=738.7032
+ergm,gwesp,3,stats,102000,edges=616.2500 gwesp.fixed.0.5=757.5937
+nwergm,gwesp,3,net,2000,edges=607.5500 gwesp=747.3682 triangle=433.3000
+nwergm,gwesp,3,net,102000,edges=611.4500 gwesp=753.2081 triangle=433.7500
+nwergm,gwesp,3,stats,2000,edges= 607.5500 gwesp= 747.3682
+nwergm,gwesp,3,stats,102000,edges= 611.4500 gwesp= 753.2081
+ergm,triangle,1,stats,2000,edges=245.4000 triangle=21.3000
+ergm,triangle,1,stats,102000,edges=234.8000 triangle=17.0000
+nwergm,triangle,1,net,2000,edges=239.9500 gwesp=54.9528 triangle=19.5000
+nwergm,triangle,1,net,102000,edges=243.0500 gwesp=63.1840 triangle=22.8500
+nwergm,triangle,1,stats,2000,edges= 239.9500 triangle=  19.5000
+nwergm,triangle,1,stats,102000,edges= 243.0500 triangle=  22.8500
+ergm,triangle,2,stats,2000,edges=245.4000 triangle=21.3000
+ergm,triangle,2,stats,102000,edges=234.8000 triangle=17.0000
+nwergm,triangle,2,net,2000,edges=239.9500 gwesp=54.9528 triangle=19.5000
+nwergm,triangle,2,net,102000,edges=243.0500 gwesp=63.1840 triangle=22.8500
+nwergm,triangle,2,stats,2000,edges= 239.9500 triangle=  19.5000
+nwergm,triangle,2,stats,102000,edges= 243.0500 triangle=  22.8500
+ergm,triangle,3,stats,2000,edges=245.4000 triangle=21.3000
+ergm,triangle,3,stats,102000,edges=234.8000 triangle=17.0000
+nwergm,triangle,3,net,2000,edges=239.9500 gwesp=54.9528 triangle=19.5000
+nwergm,triangle,3,net,102000,edges=243.0500 gwesp=63.1840 triangle=22.8500
+nwergm,triangle,3,stats,2000,edges= 239.9500 triangle=  19.5000
+nwergm,triangle,3,stats,102000,edges= 243.0500 triangle=  22.8500

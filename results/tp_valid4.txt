@@ -1,0 +1,14 @@
+nwergm 1.16.1 (commit f5e4cef), nwcommands 3.36.1, scripts/tp_valid4.do: net mode, repeated generate() name (3 calls) vs output(stats), draw by draw (edges); symmetry of every draw; burn-in 20000, interval 2000, nsim 20, seed 1
+ 19.                 di "VALID4 [`tm'] call `k' asymmetric_draws `nasym' draws_
+[edges gwesp(.5)] call 1 asymmetric_draws 0 draws_unequal_to_stats 0
+[edges gwesp(.5)] call 2 asymmetric_draws 0 draws_unequal_to_stats 0
+[edges gwesp(.5)] call 3 asymmetric_draws 0 draws_unequal_to_stats 0
+[edges triangle] call 1 asymmetric_draws 0 draws_unequal_to_stats 0
+[edges triangle] call 2 asymmetric_draws 0 draws_unequal_to_stats 0
+[edges triangle] call 3 asymmetric_draws 0 draws_unequal_to_stats 0
+[edges gwdegree(.5)] call 1 asymmetric_draws 0 draws_unequal_to_stats 0
+[edges gwdegree(.5)] call 2 asymmetric_draws 0 draws_unequal_to_stats 0
+[edges gwdegree(.5)] call 3 asymmetric_draws 0 draws_unequal_to_stats 0
+[edges kstar(2)] call 1 asymmetric_draws 0 draws_unequal_to_stats 0
+[edges kstar(2)] call 2 asymmetric_draws 0 draws_unequal_to_stats 0
+[edges kstar(2)] call 3 asymmetric_draws 0 draws_unequal_to_stats 0

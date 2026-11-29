@@ -1,0 +1,14 @@
+\begin{tabular}{L{3.6cm}R{0.8cm}R{0.9cm}R{1.4cm}R{0.9cm}R{0.9cm}R{1.4cm}L{2.0cm}}
+\hline
+R program vs Stata program & cells & median ratio & range & conv. cells & median & range & agreement \\
+\hline
+ergm vs nwergm, default settings & 8 & 3.5 & 3.3--5.6 & 8 & 3.5 & 3.3--5.6 & within 0.07 SE \\
+RSiena vs nwsaom & 27 & 3.9 & 2.0--14.3 & 19 & 3.8 & 2.0--14.3 & within 0.09 SE (27 models) \\
+goldfish default engine vs nwdynam & 30 & 403 & 38.5--1991 & 29 & 391 & 38.5--765 & identical (29 cells) \\
+goldfish compiled engine vs nwdynam & 30 & 114 & 20.4--249 & 29 & 108 & 20.4--249 & identical (29 cells) \\
+latentnet vs nwlsm (1 thread) & 3 & 4.7 & 3.6--5.0 & 3 & 4.7 & 3.6--5.0 & similar log-likelihood ESS per draw \\
+sbm vs nwsbm, reference BLAS & 4 & 3.3 & 2.7--4.2 & 4 & 3.3 & 2.7--4.2 & same partition, same ICL \\
+blockmodels vs nwsbm, reference BLAS & 4 & 3.2 & 2.8--4.2 & 4 & 3.2 & 2.8--4.2 & same partition, same ICL \\
+sbm vs nwsbm, R with MKL & 1 & 0.8 & -- & 1 & 0.8 & -- & B3 only \\
+\hline
+\end{tabular}

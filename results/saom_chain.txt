@@ -1,0 +1,5 @@
+CHAIN M3 sims 200 mean ministeps per sim (both periods) 508.2 sd 51.0; effects 4
+CHAIN M4 sims 200 mean ministeps per sim (both periods) 585.0 sd 63.3; effects 3
+CHAIN M5 sims 200 mean ministeps per sim (both periods) 590.5 sd 69.4; effects 6
+CHAIN M6 sims 200 mean ministeps per sim (both periods) 541.0 sd 57.2; effects 9
+CHAIN M2 sims 200 mean ministeps per sim (both periods) 508.8 sd 50.4; effects 2

@@ -1,0 +1,7 @@
+effects: 84 (main run 84, replaced by the follow-up: ['avDeg', 'outMore_ego', 'primCompress'])
+estimates in both programs: 83
+with an RSiena SE: 83 ; within 0.5 SE: 82
+not within 0.5 SE: {'isolatePop': (-12.979, -17.983, 4.7)}
+both programs, no RSiena SE: []
+nwsaom failed: {'primCompress': [498]} ; RSiena failed: ['primCompress']
+follow-up lines: {'avDeg': ([0], -1.56622, -1.32747108935878, 0.16004061038291909), 'outMore_ego': ([0], 0.48023, 0.469110583492498, 0.021875468618812805), 'primCompress': ([498], None, None, None)}

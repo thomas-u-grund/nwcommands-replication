@@ -1,0 +1,3 @@
+COV 1 primCompress 1 rc 0 secs    2.996 tconv    0.117 b     -5.48775 se      1
+COV 1 primCompress 2 rc 0 secs    3.659 tconv    0.040 b     -5.54730 se      1
+COV 1 primCompress 3 rc 0 secs    2.913 tconv    0.102 b     -5.46390 se      1

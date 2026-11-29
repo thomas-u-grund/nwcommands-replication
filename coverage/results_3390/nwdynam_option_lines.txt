@@ -1,0 +1,23 @@
+DYN 1 [inertia] rc 0
+DYN 2 [recip] rc 0
+DYN 3 [indeg] rc 0
+DYN 4 [outdeg] rc 0
+DYN 5 [trans] rc 0
+DYN 6 [cycle] rc 0
+DYN 7 [commonsender] rc 0
+DYN 8 [commonreceiver] rc 0
+DYN 9 [four] rc 0
+DYN 10 [nodetrans] rc 0
+DYN 11 [same(group)] rc 0
+DYN 12 [diff(x)] rc 0
+DYN 13 [sim(x)] rc 0
+DYN 14 [alter(x)] rc 0
+DYN 15 [tertius(x)] rc 0
+DYN 16 [inertiawindow(100)] rc 0
+DYN 17 [recipwindow(100)] rc 0
+DYN 18 [weightedinertia] rc 0
+DYN 19 [submodel(rate) indeg] rc 0
+DYN 20 [submodel(rate) outdeg] rc 0
+DYN 21 [submodel(rate) ego(x)] rc 0
+DYN 22 [submodel(rate) intercept] rc 0
+DYN 23 [submodel(choice_coordination) inertia] rc 198

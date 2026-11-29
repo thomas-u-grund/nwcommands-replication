@@ -1,0 +1,10 @@
+SBM 1 [model(bernoulli)] rc 0 Q 3
+SBM 2 [model(poisson)] rc 0 Q 2
+SBM 3 [model(gaussian)] rc 0 Q 3
+SBM 4 [model(poisson) degreecorrected] rc 0 Q 2
+SBM 5 [blocks(3)] rc 0 Q 3
+SBM 6 [fast] rc 0 Q 3
+SBM 7 [restarts(2)] rc 0 Q 3
+SBM 8 [icl(exact)] rc 0 Q 3
+SBM 9 [icl(exact) greedy] rc 0 Q 3
+SBM 10 [model(gaussian) blockvar] rc 0 Q 4

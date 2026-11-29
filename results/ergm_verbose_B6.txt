@@ -1,0 +1,86 @@
+Evaluating network in model.
+Initializing unconstrained Metropolis-Hastings proposal: ‘ergm:MH_SPDyad’.
+Initializing model...
+Model initialized.
+Using initial method 'MPLE'.
+Initial parameters provided by caller: None.
+  number of free parameters: 3
+  number of fixed parameters: 0
+Fitting initial model.
+Starting maximum pseudolikelihood estimation (MPLE):
+Obtaining the responsible dyads.
+Evaluating the predictor and response matrix.
+Maximizing the pseudolikelihood.
+Finished MPLE.
+Starting Monte Carlo maximum likelihood estimation (MCMLE):
+Density guard set to 59975 from an initial count of 2986 edges.
+
+Iteration 1 of at most 60 with free parameter vector:
+          edges gwesp.fixed.0.5 gwnsp.fixed.0.5 
+   -5.058644086    -0.036428203    -0.004437279 
+Starting unconstrained MCMC...
+Back from unconstrained MCMC.
+New interval = 512.
+Estimated gradient of the log-likelihood:
+          edges gwesp.fixed.0.5 gwnsp.fixed.0.5 
+      -6.738683        4.443832      -81.663284 
+Starting MCMLE Optimization...
+1 Optimizing with step length 1.0000.
+Using lognormal metric (see control.ergm function).
+Using log-normal approx (no optim)
+Starting MCMC s.e. computation.
+The log-likelihood improved by 0.0580.
+Test statistic: T^2 = 3.472996, with 3 free parameter(s) and 66.30358 degrees of freedom.
+Convergence test p-value: 0.3465. Not converged with 99% confidence; increasing sample size.
+99% confidence critical value = 12.68772.
+
+Iteration 2 of at most 60 with free parameter vector:
+          edges gwesp.fixed.0.5 gwnsp.fixed.0.5 
+   -5.057816887    -0.017922847    -0.004918666 
+Starting unconstrained MCMC...
+Back from unconstrained MCMC.
+New interval = 2048.
+Estimated gradient of the log-likelihood:
+          edges gwesp.fixed.0.5 gwnsp.fixed.0.5 
+      -3.222494       -1.125867      -54.610442 
+Starting MCMLE Optimization...
+1 Optimizing with step length 1.0000.
+Using lognormal metric (see control.ergm function).
+Using log-normal approx (no optim)
+Starting MCMC s.e. computation.
+The log-likelihood improved by 0.0153.
+Distance from origin on tolerance region scale: 0.3055802 (previously 0.8753259).
+Test statistic: T^2 = 12.27718, with 3 free parameter(s) and 221.6509 degrees of freedom.
+Convergence test p-value: 0.0078. Converged with 99% confidence.
+Finished MCMLE.
+Evaluating log-likelihood at the estimate. Initializing model to obtain the list of dyad-independent terms...
+Fitting the dyad-independent submodel...
+Dyad-independent submodel MLE has likelihood -18264.4 at:
+[1] -5.113677  0.000000  0.000000  0.000000
+Bridging between the dyad-independent submodel and the full model...
+Setting up bridge sampling...
+Initializing model and proposals...
+Model and proposals initialized.
+Using 16 bridges: Running theta=[-5.045007184,-0.020426429,-0.006104094, 0.000000000].
+Running theta=[-5.049437492,-0.019108595,-0.005710281, 0.000000000].
+Running theta=[-5.053867799,-0.017790761,-0.005316469, 0.000000000].
+Running theta=[-5.058298106,-0.016472927,-0.004922656, 0.000000000].
+Running theta=[-5.062728414,-0.015155093,-0.004528844, 0.000000000].
+Running theta=[-5.067158721,-0.013837259,-0.004135031, 0.000000000].
+Running theta=[-5.071589029,-0.012519425,-0.003741219, 0.000000000].
+Running theta=[-5.076019336,-0.011201590,-0.003347406, 0.000000000].
+Running theta=[-5.080449644,-0.009883756,-0.002953594, 0.000000000].
+Running theta=[-5.084879951,-0.008565922,-0.002559781, 0.000000000].
+Running theta=[-5.089310259,-0.007248088,-0.002165969, 0.000000000].
+Running theta=[-5.093740566,-0.005930254,-0.001772156, 0.000000000].
+Running theta=[-5.098170874,-0.004612420,-0.001378344, 0.000000000].
+Running theta=[-5.1026011810,-0.0032945854,-0.0009845313, 0.0000000000].
+Running theta=[-5.1070314884,-0.0019767512,-0.0005907188, 0.0000000000].
+Running theta=[-5.1114617959,-0.0006589171,-0.0001969063, 0.0000000000].
+.
+Bridge sampling finished. Collating...
+Bridging finished.
+
+This model was fit using MCMC.  To examine model diagnostics and check
+for degeneracy, use the mcmc.diagnostics() function.
+TOTAL_SECS 5.012 

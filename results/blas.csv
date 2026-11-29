@@ -1,0 +1,43 @@
+cell,arm,rep,secs
+ergm B4,reference,1,3.3830
+ergm B4,mkl,1,3.3980
+ergm B4,reference,2,4.0340
+ergm B4,mkl,2,4.0330
+ergm B4,reference,3,3.9980
+ergm B4,mkl,3,4.0090
+ergm Lazega,reference,1,11.2570
+ergm Lazega,mkl,1,11.3030
+ergm Lazega,reference,2,12.6810
+ergm Lazega,mkl,2,12.6790
+ergm Lazega,reference,3,16.9220
+ergm Lazega,mkl,3,16.8750
+RSiena C1,reference,1,8.6010
+RSiena C1,mkl,1,8.6720
+RSiena C1,reference,2,8.2230
+RSiena C1,mkl,2,8.2860
+RSiena C1,reference,3,7.8790
+RSiena C1,mkl,3,7.9330
+goldfish default_c C1 e5000_n20,reference,1,6.3370
+goldfish default_c C1 e5000_n20,mkl,1,6.3490
+goldfish default_c C1 e5000_n20,reference,2,6.3350
+goldfish default_c C1 e5000_n20,mkl,2,6.3310
+goldfish default_c C1 e5000_n20,reference,3,6.3500
+goldfish default_c C1 e5000_n20,mkl,3,6.3380
+latentnet n100,reference,1,15.9140
+latentnet n100,mkl,1,17.0080
+latentnet n100,reference,2,16.2660
+latentnet n100,mkl,2,17.0680
+latentnet n100,reference,3,16.2700
+latentnet n100,mkl,3,17.8840
+sbm n200,reference,1,0.7000
+sbm n200,mkl,1,0.2170
+sbm n200,reference,2,0.7080
+sbm n200,mkl,2,0.2160
+sbm n200,reference,3,0.7000
+sbm n200,mkl,3,0.2170
+blockmodels n200,reference,1,0.7030
+blockmodels n200,mkl,1,0.2100
+blockmodels n200,reference,2,0.7050
+blockmodels n200,mkl,2,0.2100
+blockmodels n200,reference,3,0.7100
+blockmodels n200,mkl,3,0.2110

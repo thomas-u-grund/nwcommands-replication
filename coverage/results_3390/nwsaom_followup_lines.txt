@@ -1,0 +1,9 @@
+COV 1 avDeg 1 rc 0 secs    1.319 tconv    0.606 b     -1.56622 se      1.62163
+COV 1 avDeg 2 rc 0 secs    1.425 tconv    0.452 b     -1.85679 se      2.05354
+COV 1 avDeg 3 rc 0 secs    1.450 tconv    0.594 b     -1.39919 se      1.81534
+COV 2 outMore_ego 1 rc 0 secs    1.273 tconv    0.163 b      0.48023 se      0.
+COV 2 outMore_ego 2 rc 0 secs    1.023 tconv    0.158 b      0.51904 se      0.
+COV 2 outMore_ego 3 rc 0 secs    1.144 tconv    0.032 b      0.44451 se      0.
+COV 3 primCompress 1 rc 498 secs    0.410 tconv        . b            . se     
+COV 3 primCompress 2 rc 498 secs    0.314 tconv        . b            . se     
+COV 3 primCompress 3 rc 498 secs    0.333 tconv        . b            . se     

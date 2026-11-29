@@ -1,0 +1,252 @@
+COV 1 transTrip 1 rc 0 secs    0.866 tconv    0.123 b      0.61512 se      0.07
+COV 1 transTrip 2 rc 0 secs    0.844 tconv    0.041 b      0.62681 se      0.07
+COV 1 transTrip 3 rc 0 secs    0.796 tconv    0.019 b      0.62271 se      0.07
+COV 2 transTrip1 1 rc 0 secs    1.311 tconv    0.054 b      1.22868 se      0.1
+COV 2 transTrip1 2 rc 0 secs    1.245 tconv    0.178 b      1.24565 se      0.1
+COV 2 transTrip1 3 rc 0 secs    1.400 tconv    0.075 b      1.24258 se      0.1
+COV 3 transTrip2 1 rc 0 secs    1.302 tconv    0.063 b      1.24114 se      0.1
+COV 3 transTrip2 2 rc 0 secs    1.259 tconv    0.060 b      1.23899 se      0.1
+COV 3 transTrip2 3 rc 0 secs    1.210 tconv    0.129 b      1.25978 se      0.1
+COV 4 transMedTrip 1 rc 0 secs    0.806 tconv    0.086 b      1.26129 se      0
+COV 4 transMedTrip 2 rc 0 secs    0.780 tconv    0.112 b      1.27670 se      0
+COV 4 transMedTrip 3 rc 0 secs    0.793 tconv    0.048 b      1.26494 se      0
+COV 5 transRecTrip 1 rc 0 secs    0.909 tconv    0.088 b      0.86674 se      0
+COV 5 transRecTrip 2 rc 0 secs    1.043 tconv    0.092 b      0.86622 se      0
+COV 5 transRecTrip 3 rc 0 secs    0.900 tconv    0.148 b      0.87205 se      0
+COV 6 transRecTrip2 1 rc 0 secs    1.325 tconv    0.115 b      1.33026 se      
+COV 6 transRecTrip2 2 rc 0 secs    1.339 tconv    0.221 b      1.34351 se      
+COV 6 transRecTrip2 3 rc 0 secs    1.315 tconv    0.133 b      1.33828 se      
+COV 7 cycle3 1 rc 0 secs    0.859 tconv    0.081 b      1.15147 se      0.15332
+COV 7 cycle3 2 rc 0 secs    1.067 tconv    0.035 b      1.15428 se      0.13922
+COV 7 cycle3 3 rc 0 secs    0.833 tconv    0.127 b      1.16770 se      0.14054
+COV 8 transTies 1 rc 0 secs    1.544 tconv    0.066 b      1.17263 se      0.13
+COV 8 transTies 2 rc 0 secs    1.663 tconv    0.036 b      1.18179 se      0.12
+COV 8 transTies 3 rc 0 secs    1.620 tconv    0.133 b      1.16200 se      0.13
+COV 9 between 1 rc 0 secs    1.842 tconv    0.109 b     -1.55772 se      0.3257
+COV 9 between 2 rc 0 secs    1.550 tconv    0.046 b     -1.54630 se      0.3306
+COV 9 between 3 rc 0 secs    1.688 tconv    0.072 b     -1.55656 se      0.2881
+COV 10 balance 1 rc 0 secs    1.331 tconv    0.037 b      0.38160 se      0.037
+COV 10 balance 2 rc 0 secs    1.199 tconv    0.050 b      0.38092 se      0.040
+COV 10 balance 3 rc 0 secs    1.237 tconv    0.043 b      0.38114 se      0.042
+COV 11 nbrDist2 1 rc 0 secs    2.456 tconv    0.074 b     -0.94723 se      0.11
+COV 11 nbrDist2 2 rc 0 secs    2.504 tconv    0.096 b     -0.94339 se      0.10
+COV 11 nbrDist2 3 rc 0 secs    2.758 tconv    0.072 b     -0.94790 se      0.10
+COV 12 nbrDist2twice 1 rc 0 secs    2.036 tconv    0.039 b      0.65185 se     
+COV 12 nbrDist2twice 2 rc 0 secs    2.409 tconv    0.087 b      0.64405 se     
+COV 12 nbrDist2twice 3 rc 0 secs    2.412 tconv    0.108 b      0.63820 se     
+COV 13 denseTriads 1 rc 0 secs    1.627 tconv    0.031 b      0.78778 se      0
+COV 13 denseTriads 2 rc 0 secs    1.630 tconv    0.022 b      0.79072 se      0
+COV 13 denseTriads 3 rc 0 secs    1.610 tconv    0.107 b      0.79518 se      0
+COV 14 gwespFF 1 rc 0 secs    0.919 tconv    0.075 b      1.62580 se      0.161
+COV 14 gwespFF 2 rc 0 secs    0.966 tconv    0.097 b      1.62764 se      0.163
+COV 14 gwespFF 3 rc 0 secs    1.058 tconv    0.076 b      1.61854 se      0.170
+COV 15 gwespBB 1 rc 0 secs    1.053 tconv    0.088 b      1.40452 se      0.153
+COV 15 gwespBB 2 rc 0 secs    1.063 tconv    0.050 b      1.41113 se      0.149
+COV 15 gwespBB 3 rc 0 secs    0.913 tconv    0.094 b      1.40717 se      0.146
+COV 16 gwespFB 1 rc 0 secs    0.846 tconv    0.089 b      1.67725 se      0.175
+COV 16 gwespFB 2 rc 0 secs    0.956 tconv    0.076 b      1.66779 se      0.180
+COV 16 gwespFB 3 rc 0 secs    0.916 tconv    0.078 b      1.66432 se      0.161
+COV 17 gwespBF 1 rc 0 secs    0.854 tconv    0.102 b      1.65036 se      0.173
+COV 17 gwespBF 2 rc 0 secs    0.828 tconv    0.054 b      1.64605 se      0.183
+COV 17 gwespBF 3 rc 0 secs    0.817 tconv    0.076 b      1.63422 se      0.165
+COV 18 gwespRR 1 rc 0 secs    0.860 tconv    0.088 b      1.52169 se      0.201
+COV 18 gwespRR 2 rc 0 secs    0.856 tconv    0.134 b      1.54334 se      0.214
+COV 18 gwespRR 3 rc 0 secs    0.870 tconv    0.161 b      1.53095 se      0.220
+COV 19 gwdspFF 1 rc 0 secs    1.440 tconv    0.070 b     -0.33547 se      0.092
+COV 19 gwdspFF 2 rc 0 secs    1.289 tconv    0.113 b     -0.32305 se      0.099
+COV 19 gwdspFF 3 rc 0 secs    1.506 tconv    0.032 b     -0.32709 se      0.103
+COV 20 gwdspFB 1 rc 0 secs    1.488 tconv    0.104 b     -0.06633 se      0.064
+COV 20 gwdspFB 2 rc 0 secs    1.203 tconv    0.131 b     -0.06563 se      0.065
+COV 20 gwdspFB 3 rc 0 secs    1.373 tconv    0.054 b     -0.05992 se      0.061
+COV 21 inStructEq 1 rc 0 secs    1.513 tconv    0.140 b      0.64077 se      0.
+COV 21 inStructEq 2 rc 0 secs    1.719 tconv    0.130 b      0.65193 se      0.
+COV 21 inStructEq 3 rc 0 secs    1.871 tconv    0.136 b      0.63951 se      0.
+COV 22 Jin 1 rc 0 secs    1.428 tconv    0.054 b      6.64943 se      0.74524
+COV 22 Jin 2 rc 0 secs    1.514 tconv    0.089 b      6.64049 se      0.73618
+COV 22 Jin 3 rc 0 secs    1.305 tconv    0.039 b      6.65208 se      0.73330
+COV 23 Jout 1 rc 0 secs    1.320 tconv    0.202 b      6.36664 se      0.69116
+COV 23 Jout 2 rc 0 secs    1.480 tconv    0.184 b      6.38172 se      0.73294
+COV 23 Jout 3 rc 0 secs    1.433 tconv    0.041 b      6.36580 se      0.73454
+COV 24 transTrip.FR 1 rc 0 secs    1.331 tconv    0.115 b      1.33026 se      
+COV 24 transTrip.FR 2 rc 0 secs    1.343 tconv    0.221 b      1.34351 se      
+COV 24 transTrip.FR 3 rc 0 secs    1.323 tconv    0.133 b      1.33828 se      
+COV 25 transTrip.FE 1 rc 0 secs    1.415 tconv    0.057 b      1.06940 se      
+COV 25 transTrip.FE 2 rc 0 secs    1.352 tconv    0.173 b      1.08062 se      
+COV 25 transTrip.FE 3 rc 0 secs    1.456 tconv    0.030 b      1.07250 se      
+COV 26 transTrip.EE 1 rc 0 secs    1.378 tconv    0.028 b      1.18486 se      
+COV 26 transTrip.EE 2 rc 0 secs    1.372 tconv    0.037 b      1.17410 se      
+COV 26 transTrip.EE 3 rc 0 secs    1.372 tconv    0.104 b      1.18562 se      
+COV 27 inPop 1 rc 0 secs    0.900 tconv    0.077 b      0.04835 se      0.04901
+COV 27 inPop 2 rc 0 secs    0.832 tconv    0.085 b      0.04566 se      0.05393
+COV 27 inPop 3 rc 0 secs    0.897 tconv    0.044 b      0.05043 se      0.05003
+COV 28 inPop.c 1 rc 0 secs    1.354 tconv    0.119 b      0.04011 se      0.050
+COV 28 inPop.c 2 rc 0 secs    1.403 tconv    0.120 b      0.04296 se      0.052
+COV 28 inPop.c 3 rc 0 secs    1.279 tconv    0.092 b      0.04921 se      0.050
+COV 29 inPopSqrt 1 rc 0 secs    0.912 tconv    0.039 b      0.19989 se      0.1
+COV 29 inPopSqrt 2 rc 0 secs    0.830 tconv    0.073 b      0.20696 se      0.1
+COV 29 inPopSqrt 3 rc 0 secs    0.823 tconv    0.057 b      0.20705 se      0.1
+COV 30 inPop_dya 1 rc 0 secs    1.280 tconv    0.038 b      0.04526 se      0.0
+COV 30 inPop_dya 2 rc 0 secs    1.254 tconv    0.103 b      0.04472 se      0.0
+COV 30 inPop_dya 3 rc 0 secs    1.060 tconv    0.054 b      0.04681 se      0.0
+COV 31 outPop 1 rc 0 secs    0.743 tconv    0.063 b     -0.04505 se      0.0772
+COV 31 outPop 2 rc 0 secs    0.924 tconv    0.070 b     -0.04318 se      0.0812
+COV 31 outPop 3 rc 0 secs    0.769 tconv    0.025 b     -0.04064 se      0.0872
+COV 32 outPop.c 1 rc 0 secs    1.355 tconv    0.056 b     -0.04018 se      0.08
+COV 32 outPop.c 2 rc 0 secs    1.336 tconv    0.117 b     -0.03919 se      0.07
+COV 32 outPop.c 3 rc 0 secs    1.246 tconv    0.036 b     -0.04487 se      0.08
+COV 33 outPopSqrt 1 rc 0 secs    0.849 tconv    0.051 b     -0.08387 se      0.
+COV 33 outPopSqrt 2 rc 0 secs    0.860 tconv    0.108 b     -0.07841 se      0.
+COV 33 outPopSqrt 3 rc 0 secs    0.841 tconv    0.146 b     -0.09019 se      0.
+COV 34 outPopMore 1 rc 0 secs    1.255 tconv    0.052 b     -0.05361 se      0.
+COV 34 outPopMore 2 rc 0 secs    1.274 tconv    0.068 b     -0.05020 se      0.
+COV 34 outPopMore 3 rc 0 secs    1.109 tconv    0.139 b     -0.06270 se      0.
+COV 35 outPopSqrtMore 1 rc 0 secs    1.425 tconv    0.080 b     -0.15371 se    
+COV 35 outPopSqrtMore 2 rc 0 secs    1.249 tconv    0.077 b     -0.13676 se    
+COV 35 outPopSqrtMore 3 rc 0 secs    1.318 tconv    0.071 b     -0.18533 se    
+COV 36 outPopThreshold 1 rc 0 secs    1.353 tconv    0.081 b     -0.26541 se   
+COV 36 outPopThreshold 2 rc 0 secs    1.232 tconv    0.082 b     -0.32792 se   
+COV 36 outPopThreshold 3 rc 0 secs    1.244 tconv    0.090 b     -0.32188 se   
+COV 37 reciPop 1 rc 0 secs    1.729 tconv    0.096 b      0.06973 se      0.076
+COV 37 reciPop 2 rc 0 secs    1.576 tconv    0.046 b      0.07258 se      0.077
+COV 37 reciPop 3 rc 0 secs    1.436 tconv    0.171 b      0.06954 se      0.077
+COV 38 reciPopSqrt 1 rc 0 secs    1.584 tconv    0.171 b      0.16253 se      0
+COV 38 reciPopSqrt 2 rc 0 secs    1.845 tconv    0.074 b      0.17446 se      0
+COV 38 reciPopSqrt 3 rc 0 secs    1.851 tconv    0.098 b      0.18418 se      0
+COV 39 inActSqrt 1 rc 0 secs    0.982 tconv    0.053 b     -0.30431 se      0.1
+COV 39 inActSqrt 2 rc 0 secs    0.825 tconv    0.059 b     -0.32166 se      0.1
+COV 39 inActSqrt 3 rc 0 secs    0.904 tconv    0.143 b     -0.30371 se      0.2
+COV 40 outAct 1 rc 0 secs    0.900 tconv    0.075 b      0.01095 se      0.0369
+COV 40 outAct 2 rc 0 secs    0.816 tconv    0.071 b      0.01124 se      0.0354
+COV 40 outAct 3 rc 0 secs    0.897 tconv    0.087 b      0.01204 se      0.0369
+COV 41 outAct.c 1 rc 0 secs    1.487 tconv    0.127 b      0.01013 se      0.03
+COV 41 outAct.c 2 rc 0 secs    1.312 tconv    0.091 b      0.01193 se      0.03
+COV 41 outAct.c 3 rc 0 secs    1.264 tconv    0.043 b      0.01197 se      0.03
+COV 42 outActSqrt 1 rc 0 secs    0.913 tconv    0.092 b      0.07333 se      0.
+COV 42 outActSqrt 2 rc 0 secs    0.870 tconv    0.152 b      0.07624 se      0.
+COV 42 outActSqrt 3 rc 0 secs    0.948 tconv    0.127 b      0.05719 se      0.
+COV 43 inAct 1 rc 0 secs    0.833 tconv    0.096 b     -0.04236 se      0.08175
+COV 43 inAct 2 rc 0 secs    0.761 tconv    0.118 b     -0.04891 se      0.09317
+COV 43 inAct 3 rc 0 secs    0.911 tconv    0.024 b     -0.04550 se      0.08521
+COV 44 inAct.c 1 rc 0 secs    1.267 tconv    0.121 b     -0.05180 se      0.085
+COV 44 inAct.c 2 rc 0 secs    1.393 tconv    0.037 b     -0.03864 se      0.079
+COV 44 inAct.c 3 rc 0 secs    1.363 tconv    0.104 b     -0.05040 se      0.084
+COV 45 avDeg 1 rc 198 secs    0.007 tconv        . b            . se           
+COV 45 avDeg 2 rc 198 secs    0.006 tconv        . b            . se           
+COV 45 avDeg 3 rc 198 secs    0.006 tconv        . b            . se           
+COV 46 outOutAss 1 rc 0 secs    1.499 tconv    0.028 b      0.03620 se      0.0
+COV 46 outOutAss 2 rc 0 secs    1.473 tconv    0.053 b      0.03750 se      0.0
+COV 46 outOutAss 3 rc 0 secs    1.418 tconv    0.055 b      0.03374 se      0.0
+COV 47 outInAss 1 rc 0 secs    1.283 tconv    0.044 b      0.08568 se      0.05
+COV 47 outInAss 2 rc 0 secs    1.281 tconv    0.013 b      0.08348 se      0.05
+COV 47 outInAss 3 rc 0 secs    1.150 tconv    0.050 b      0.08268 se      0.06
+COV 48 inOutAss 1 rc 0 secs    1.409 tconv    0.090 b     -0.01885 se      0.07
+COV 48 inOutAss 2 rc 0 secs    1.311 tconv    0.109 b     -0.02207 se      0.07
+COV 48 inOutAss 3 rc 0 secs    1.265 tconv    0.035 b     -0.01794 se      0.07
+COV 49 inInAss 1 rc 0 secs    1.226 tconv    0.079 b      0.02861 se      0.081
+COV 49 inInAss 2 rc 0 secs    1.305 tconv    0.067 b      0.03187 se      0.076
+COV 49 inInAss 3 rc 0 secs    1.310 tconv    0.086 b      0.02594 se      0.074
+COV 50 outAct_ego 1 rc 0 secs    1.143 tconv    0.120 b      0.01764 se      0.
+COV 50 outAct_ego 2 rc 0 secs    1.264 tconv    0.196 b      0.02549 se      0.
+COV 50 outAct_ego 3 rc 0 secs    1.259 tconv    0.109 b      0.01721 se      0.
+COV 51 outActMore_ego 1 rc 0 secs    1.179 tconv    0.102 b      0.01762 se    
+COV 51 outActMore_ego 2 rc 0 secs    1.159 tconv    0.046 b      0.02371 se    
+COV 51 outActMore_ego 3 rc 0 secs    1.245 tconv    0.039 b      0.02246 se    
+COV 52 outActSqrtMore_ego 1 rc 0 secs    1.346 tconv    0.020 b      0.11321 se
+COV 52 outActSqrtMore_ego 2 rc 0 secs    1.153 tconv    0.091 b      0.11684 se
+COV 52 outActSqrtMore_ego 3 rc 0 secs    1.281 tconv    0.057 b      0.10585 se
+COV 53 outMore_ego 1 rc 505 secs    1.247 tconv        . b            . se     
+COV 53 outMore_ego 2 rc 505 secs    1.135 tconv        . b            . se     
+COV 53 outMore_ego 3 rc 505 secs    1.374 tconv        . b            . se     
+COV 54 divOut_ego 1 rc 0 secs    1.162 tconv    0.016 b     -0.33035 se      0.
+COV 54 divOut_ego 2 rc 0 secs    1.321 tconv    0.042 b     -0.36418 se      0.
+COV 54 divOut_ego 3 rc 0 secs    1.265 tconv    0.033 b     -0.36336 se      0.
+COV 55 inAct_ego 1 rc 0 secs    1.174 tconv    0.121 b     -0.05180 se      0.0
+COV 55 inAct_ego 2 rc 0 secs    1.297 tconv    0.037 b     -0.03864 se      0.0
+COV 55 inAct_ego 3 rc 0 secs    1.269 tconv    0.104 b     -0.05040 se      0.0
+COV 56 divIn_ego 1 rc 0 secs    1.149 tconv    0.078 b     -0.81924 se      0.8
+COV 56 divIn_ego 2 rc 0 secs    1.207 tconv    0.045 b     -0.82583 se      0.7
+COV 56 divIn_ego 3 rc 0 secs    1.252 tconv    0.145 b     -0.83082 se      0.7
+COV 57 reciAct_ego 1 rc 0 secs    1.366 tconv    0.058 b     -0.01374 se      0
+COV 57 reciAct_ego 2 rc 0 secs    1.344 tconv    0.166 b     -0.02816 se      0
+COV 57 reciAct_ego 3 rc 0 secs    1.334 tconv    0.088 b     -0.01936 se      0
+COV 58 outTrunc 1 rc 0 secs    0.885 tconv    0.041 b     -0.36204 se      0.58
+COV 58 outTrunc 2 rc 0 secs    0.754 tconv    0.105 b     -0.38032 se      0.60
+COV 58 outTrunc 3 rc 0 secs    0.988 tconv    0.099 b     -0.31397 se      0.56
+COV 59 outTrunc2 1 rc 0 secs    0.948 tconv    0.757 b      1.07125 se      1.3
+COV 59 outTrunc2 2 rc 0 secs    0.833 tconv    0.797 b      1.08344 se      1.2
+COV 59 outTrunc2 3 rc 0 secs    0.823 tconv    0.830 b      0.95569 se      1.2
+COV 60 outMore 1 rc 0 secs    0.924 tconv    0.115 b      0.29860 se      0.585
+COV 60 outMore 2 rc 0 secs    0.868 tconv    0.076 b      0.34226 se      0.571
+COV 60 outMore 3 rc 0 secs    0.919 tconv    0.082 b      0.32759 se      0.545
+COV 61 outMore2 1 rc 0 secs    0.912 tconv    0.115 b      0.29860 se      0.58
+COV 61 outMore2 2 rc 0 secs    0.871 tconv    0.076 b      0.34226 se      0.57
+COV 61 outMore2 3 rc 0 secs    0.917 tconv    0.082 b      0.32759 se      0.54
+COV 62 outMore3 1 rc 0 secs    0.919 tconv    0.115 b      0.29860 se      0.58
+COV 62 outMore3 2 rc 0 secs    0.870 tconv    0.076 b      0.34226 se      0.57
+COV 62 outMore3 3 rc 0 secs    0.921 tconv    0.082 b      0.32759 se      0.54
+COV 63 outThreshold 1 rc 0 secs    0.919 tconv    0.107 b     -0.40305 se      
+COV 63 outThreshold 2 rc 0 secs    0.911 tconv    0.135 b     -0.34574 se      
+COV 63 outThreshold 3 rc 0 secs    0.776 tconv    0.151 b     -0.39821 se      
+COV 64 outThreshold2 1 rc 0 secs    0.910 tconv    0.107 b     -0.40305 se     
+COV 64 outThreshold2 2 rc 0 secs    0.911 tconv    0.135 b     -0.34574 se     
+COV 64 outThreshold2 3 rc 0 secs    0.773 tconv    0.151 b     -0.39821 se     
+COV 65 outInv 1 rc 0 secs    0.912 tconv    0.072 b      0.67140 se      0.9322
+COV 65 outInv 2 rc 0 secs    0.995 tconv    0.094 b      0.74100 se      0.9590
+COV 65 outInv 3 rc 0 secs    0.853 tconv    0.116 b      0.61667 se      0.9701
+COV 66 outSqInv 1 rc 0 secs    0.843 tconv    0.056 b      1.10685 se      1.33
+COV 66 outSqInv 2 rc 0 secs    0.845 tconv    0.201 b      0.93988 se      1.46
+COV 66 outSqInv 3 rc 0 secs    0.874 tconv    0.045 b      1.00297 se      1.45
+COV 67 outIso 1 rc 0 secs    0.874 tconv    0.041 b      0.36204 se      0.5859
+COV 67 outIso 2 rc 0 secs    0.750 tconv    0.105 b      0.38032 se      0.6038
+COV 67 outIso 3 rc 0 secs    0.983 tconv    0.099 b      0.31397 se      0.5639
+COV 68 inIsDegree 1 rc 0 secs    1.314 tconv    0.021 b      7.84189 se   2522.
+COV 68 inIsDegree 2 rc 0 secs    1.093 tconv    0.141 b      3.85227 se     48.
+COV 68 inIsDegree 3 rc 0 secs    1.306 tconv    0.081 b      8.94207 se  10740.
+COV 69 isolateNet 1 rc 0 secs    0.856 tconv    0.226 b      2.18705 se      1.
+COV 69 isolateNet 2 rc 0 secs    0.901 tconv    0.039 b      2.37338 se      1.
+COV 69 isolateNet 3 rc 0 secs    0.918 tconv    0.131 b      2.55585 se      1.
+COV 70 antiIso 1 rc 0 secs    0.898 tconv    0.141 b     -0.80107 se      2.123
+COV 70 antiIso 2 rc 0 secs    1.066 tconv    0.070 b     -0.86917 se      2.140
+COV 70 antiIso 3 rc 0 secs    1.048 tconv    0.071 b     -1.04100 se      2.269
+COV 71 antiInIso 1 rc 0 secs    0.932 tconv    0.116 b     -0.48732 se      0.2
+COV 71 antiInIso 2 rc 0 secs    0.801 tconv    0.107 b     -0.49131 se      0.3
+COV 71 antiInIso 3 rc 0 secs    0.964 tconv    0.067 b     -0.47728 se      0.3
+COV 72 antiInIso2 1 rc 0 secs    0.974 tconv    0.144 b     -0.02657 se      0.
+COV 72 antiInIso2 2 rc 0 secs    0.925 tconv    0.081 b     -0.00556 se      0.
+COV 72 antiInIso2 3 rc 0 secs    0.905 tconv    0.034 b     -0.01083 se      0.
+COV 73 in2Plus 1 rc 0 secs    0.973 tconv    0.144 b     -0.02657 se      0.222
+COV 73 in2Plus 2 rc 0 secs    0.881 tconv    0.081 b     -0.00556 se      0.234
+COV 73 in2Plus 3 rc 0 secs    0.880 tconv    0.034 b     -0.01083 se      0.221
+COV 74 in3Plus 1 rc 0 secs    0.993 tconv    0.046 b     -0.04369 se      0.232
+COV 74 in3Plus 2 rc 0 secs    0.871 tconv    0.162 b     -0.01127 se      0.232
+COV 74 in3Plus 3 rc 0 secs    1.065 tconv    0.094 b     -0.03865 se      0.223
+COV 75 isolatePop 1 rc 0 secs    1.003 tconv    0.112 b    -17.20700 se  7.6860
+COV 75 isolatePop 2 rc 0 secs    1.057 tconv    0.531 b    -12.97939 se 881681.
+COV 75 isolatePop 3 rc 0 secs    1.061 tconv    0.260 b     -6.94159 se    460.
+COV 76 nonPCompress 1 rc 0 secs    5.450 tconv    0.068 b      1.08110 se      
+COV 76 nonPCompress 2 rc 0 secs    4.980 tconv    0.091 b      1.07425 se      
+COV 76 nonPCompress 3 rc 0 secs    4.599 tconv    0.045 b      1.08627 se      
+COV 77 primCompress 1 rc 498 secs    0.416 tconv        . b            . se    
+COV 77 primCompress 2 rc 498 secs    0.325 tconv        . b            . se    
+COV 77 primCompress 3 rc 498 secs    0.343 tconv        . b            . se    
+COV 78 primary 1 rc 0 secs    3.944 tconv    0.063 b      4.04878 se      0.645
+COV 78 primary 2 rc 0 secs    4.535 tconv    0.106 b      4.07066 se      0.657
+COV 78 primary 3 rc 0 secs    4.806 tconv    0.037 b      4.05108 se      0.687
+COV 79 primDegAct 1 rc 0 secs    3.991 tconv    0.090 b      0.05393 se      0.
+COV 79 primDegAct 2 rc 0 secs    3.635 tconv    0.134 b      0.05268 se      0.
+COV 79 primDegAct 3 rc 0 secs    4.292 tconv    0.036 b      0.05096 se      0.
+COV 80 primDegActLog 1 rc 0 secs    3.477 tconv    0.096 b      0.68259 se     
+COV 80 primDegActLog 2 rc 0 secs    3.592 tconv    0.030 b      0.68544 se     
+COV 80 primDegActLog 3 rc 0 secs    3.992 tconv    0.178 b      0.67822 se     
+COV 81 primDegActSqrt 1 rc 0 secs    3.983 tconv    0.044 b      0.39972 se    
+COV 81 primDegActSqrt 2 rc 0 secs    3.437 tconv    0.041 b      0.39420 se    
+COV 81 primDegActSqrt 3 rc 0 secs    3.516 tconv    0.014 b      0.40398 se    
+COV 82 primDegActInv 1 rc 0 secs    3.903 tconv    0.094 b     -6.58917 se     
+COV 82 primDegActInv 2 rc 0 secs    4.099 tconv    0.066 b     -6.86024 se     
+COV 82 primDegActInv 3 rc 0 secs    3.974 tconv    0.043 b     -6.66766 se     
+COV 83 primDegActDiff 1 rc 0 secs    3.503 tconv    0.237 b      0.05919 se    
+COV 83 primDegActDiff 2 rc 0 secs    3.650 tconv    0.081 b      0.06051 se    
+COV 83 primDegActDiff 3 rc 0 secs    3.856 tconv    0.063 b      0.05620 se    
+COV 84 primDegActDiffSqrt 1 rc 0 secs    3.431 tconv    0.134 b      0.38263 se
+COV 84 primDegActDiffSqrt 2 rc 0 secs    3.590 tconv    0.113 b      0.38661 se
+COV 84 primDegActDiffSqrt 3 rc 0 secs    3.424 tconv    0.063 b      0.37610 se

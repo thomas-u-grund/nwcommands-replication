@@ -1,0 +1,5 @@
+command: OUTPFX=cnt3 python3 -I prof/count_planned2.py LANE 6 MODEL  (A=B1 B=B4 C=B5 D=B6 E=Lazega F=Mesa), LLMODES='1 0', seeds 1-7, taskset core 6, gdb breakpoints on MCMC_wrapper (ergm) and stata_call (nwergm)
+warm-up: the Stata side runs scripts/ergm_nw_count.do, which has NO untimed warm-up fit (scripts/ergm_nw.do has one, 'quietly nwergm ... seed(99)', and counts of it double count nwergm); checked: nwergm sampler_calls for B1 = 1, cnt3 nwergm counts equal cnt2_113_*/cnt2_151_L
+versions: nwcommands 3.36.1, nwergm 1.16.0, ergm 4.12.0, stata-mp 19.5; env9.sh
+columns: steps = burn-in + (draws-1) x interval per sampler call; planned = burn-in + draws x interval
+added later (lanes G=B2, H=B3): OUTPFX=cnt3 python3 -I prof/count_planned2.py G 6 B2 ; ... H 6 B3 (same protocol, run after the callgrind job, 2026-11-24). All 56 rows equal cnt2_113 (B2, B3).

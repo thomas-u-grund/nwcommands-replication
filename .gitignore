@@ -1,0 +1,13 @@
+*.aux
+*.log
+*.blg
+*.bbl
+*.out
+!results/*.out
+__pycache__/
+*.pyc
+.DS_Store
+data/sbmgrid/
+paper/main.pdf
+*.done
+prev_*.png

@@ -1,0 +1,3 @@
+networks 192
+restarts(10) vs restarts(20): median speed-up 1.44 (min 0.96 max 2.24), same Q 192/192, ICL lower >0.5: 0, largest loss 0.00, ARI vs ref: median 1.0000 min 1.0000 number below 1: 0
+median secs restarts(10) 1.117 restarts(20) 1.766

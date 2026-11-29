@@ -1,0 +1,4 @@
+Cross-package block-model agreement, B1..B4 = data/lsm/sbm_n50,100,200,300 (3 planted blocks, within .30 / between .04; planted block of actor i = (i-1) mod 3 + 1).
+Programs: nwsbm v1.1.0 (scr/nw8b/nwsbm; core nwcommands v3.36.0 = env7.sh), nwsbm bnet, maxblocks(5) seed(s) generate(blk); sbm 1.0.0 estimateSimpleSBM bernoulli directed=FALSE exploreMax=5 nbCores=1; blockmodels 1.2.1 BM_bernoulli SBM_sym explore_max=5 ncores=1 (best ICL). R 4.6.0, Stata MP 19.5. Seeds 1,2,3; core 6, one process at a time.
+Commands: source env7.sh; R_LIBS_USER=~/nwtest/Rlib_lsm:$R_LIBS_USER Rscript scripts/sbm_cross_R.R SEED ; SEED=s stata-mp -b do scripts/sbm_cross_nw.do (adopath as sbm_nw.do via plan_sbm_f3.py); python3 -I scripts/sbm_cross.py
+Outputs: sbm_cross.csv, sbm_cross.txt, sbm_cross_raw/ (memberships, pi matrices). pi differences: Hungarian match of labels on the confusion matrix, then max |pi_nwsbm - pi_other|.

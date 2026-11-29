@@ -1,0 +1,7 @@
+Table cg, callgrind of series models M2 (2 effects) and M6 (9 effects), seed 1, phase-3 length 20 vs 220 simulations, per simulation = difference / 200 (cgparse.py). Old (paper) -> new.
+                                         RSiena M2     nwsaom M2     RSiena M6     nwsaom M6
+ministeps per simulation (calls)         510 -> 509.6  510 -> 509.5  544 -> 543.7  563 -> 563.3
+instructions per simulation (millions)   18.4 -> 18.43 4.46 -> 4.47  50.8 -> 51.06 13.97 -> 13.98
+function calls per simulation (thousands) 998 -> 998   57 -> 57      3120 -> 3120  83 -> 83
+exp (millions of instructions)           1.32 -> 1.315 1.20 -> 1.20  1.41 -> 1.407 1.36 -> 1.36
+ratio of instructions                    4.1 -> 4.12                 3.6 -> 3.65

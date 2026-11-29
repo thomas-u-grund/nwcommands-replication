@@ -1,0 +1,813 @@
+\documentclass[article]{jss}
+\usepackage{booktabs,graphicx}
+% package names in italics (not bold) and run-in paragraph headings in italics
+\renewcommand{\pkg}[1]{\textit{#1}}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex \@plus 1ex \@minus .2ex}{-1em}{\normalfont\normalsize\itshape}}
+\makeatother
+\newcommand{\TODO}[1]{\textbf{[#1]}}
+\newcommand{\nwc}{\pkg{nwcommands}}
+
+\author{Thomas U.\ Grund\\Institute of Sociology, RWTH Aachen University}
+\Plainauthor{Thomas U. Grund}
+\title{Network Models in \proglang{Stata} with \pkg{nwcommands}}
+\Plaintitle{Network Models in Stata with nwcommands}
+\Shorttitle{Network Models in Stata}
+
+\Abstract{
+  The \nwc{} family of \proglang{Stata} packages fits exponential random graph models (ERGMs), stochastic actor-oriented models (SAOMs), dynamic network actor models (DyNAMs), latent space models and stochastic block models through a common \proglang{Stata} interface.
+  I describe the models, estimation methods and options that each command supports, and compare the commands with established \proglang{R} packages under one protocol (one pinned core, one thread, a warm-up fit, interleaved repeats).
+  In the primary benchmarks on Linux with the reference BLAS, the median ratios of \proglang{R} time to \proglang{Stata} time were 3.5 for ERGMs and 3.9 for SAOMs, and 3.2 to 114 for the other three families.
+  Across eight ERGMs and 27 SAOMs, the largest differences between mean estimates from converged fits were 0.07 and 0.09 of the corresponding \proglang{R} standard error.
+  The benchmarks also ask where the computing time goes, and the answer differs by model.
+  On the Lazega law-firm network the faster ERGM fit makes 16\% more Monte Carlo proposals than \pkg{ergm}, and in a separate fixed-model simulation its incremental time per proposal is lower.
+  On a school network the SAOM programs simulate similar numbers of ministeps, but \pkg{RSiena} executes about four times as many instructions per simulation.
+  In the other three families the time goes into preparing the event data in \proglang{R} for the DyNAMs, into the search for starting values for the latent space models and, for the block models, into the numerical library that the \proglang{R} packages use, whose choice reverses the comparison at 200 actors.
+  These results show how counts of work and profiles can explain differences that elapsed times alone leave open.
+}
+\Keywords{network models, benchmarking, \proglang{Stata}, \proglang{R}, exponential random graph models, stochastic actor-oriented models, dynamic network actor models, latent space models, stochastic block models}
+\Plainkeywords{network models, benchmarking, Stata, R, exponential random graph models, stochastic actor-oriented models, dynamic network actor models, latent space models, stochastic block models}
+\Address{
+  Thomas U.\ Grund\\
+  Institute of Sociology\\
+  RWTH Aachen University\\
+  Eilfschornsteinstr.\ 7, 52062 Aachen, Germany\\
+  E-mail: \email{tgrund@soziologie.rwth-aachen.de}\\
+  ORCID: \url{https://orcid.org/0000-0001-6751-5429}
+}
+
+\usepackage{float,array,longtable,needspace}
+\raggedbottom
+\renewcommand{\topfraction}{0.85}\renewcommand{\bottomfraction}{0.7}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\begin{document}
+\section{Introduction} \label{sec:intro}
+The \nwc{} family brings five classes of statistical network models into a common \proglang{Stata} workflow.
+This article describes what the commands support and compares their estimates, convergence and fit times with those of established \proglang{R} packages.
+The comparison gives \proglang{Stata} users a basis for deciding whether the commands cover the models they need and what performance to expect.
+
+Benchmark timings also raise a question for developers.
+When two programs fit the same model at different speeds, how much of the difference comes from the amount of work they do, and how much from the cost of doing it?
+On the Lazega network of 71 lawyers, \pkg{nwergm} fits about 3.6 times faster than \pkg{ergm} although it makes 16\% more Monte Carlo proposals; in a separate fixed-model simulation its incremental time per proposal is lower.
+On the Glasgow friendship data, the two SAOM implementations simulate similar numbers of ministeps, yet their fit times per ministep differ substantially.
+In the dynamic network actor models, most of the time of the compiled \pkg{goldfish} workflow goes into preparing the event data.
+I use comparisons like these to identify which parts of a fit are worth examining when performance matters.
+
+Established \proglang{R} implementations cover all five model families examined here: \pkg{ergm} \citep{ergm2008, ergm4} for ERGMs, \pkg{RSiena} \citep{rsiena} for SAOMs \citep{snijders2001}, \pkg{goldfish} \citep{goldfish, stadtfeld2017b} for dynamic network actor models (DyNAMs), \pkg{latentnet} \citep{latentnet2008} for latent space models \citep{hoff2002} and \pkg{sbm} \citep{sbmpkg} and \pkg{blockmodels} \citep{blockmodels2016} for stochastic block models \citep{nowicki2001}.
+These packages are the reference implementations in the comparisons of this paper.
+I developed the \nwc{} family of \proglang{Stata} packages to bring the same network models to \proglang{Stata} users: \pkg{nwergm}, \pkg{nwsaom}, \pkg{nwdynam}, \pkg{nwlsm} and \pkg{nwsbm}, which share the network objects and data management of the core package \pkg{nwcommands} and follow the model definitions of the \proglang{R} packages.
+They are distributed under the GNU General Public License.
+Tutorials for all of the \proglang{Stata} commands are available at \url{https://nwcommands.org}, and this paper does not repeat those workflows.
+
+Section~\ref{sec:commands} gives an overview of the models, estimation methods and options that each of the five modelling commands supports.
+Sections~\ref{sec:study} and~\ref{sec:results} compare them with the \proglang{R} packages under one protocol, with estimates, convergence and fit times.
+For each family Section~\ref{sec:costs} counts the work a fit performs and measures what that work costs, and Section~\ref{sec:advice} turns the findings into advice for developers and for those who benchmark software, states the limitations and summarises the results.
+The comparison is not a ranking of languages: both sides call compiled code for the heavy work, and the differences lie in implementation choices that apply to programs in either language, my own included.
+
+\section{The modelling commands} \label{sec:commands}
+\subsection{The five commands at a glance}
+Each family has one estimation command, with the model terms as options, and the usual \proglang{Stata} conventions for postestimation; tutorials for all commands are at \url{https://nwcommands.org}.
+All packages install from the project website; the first two lines install the core package and the third adds the model packages, and the examples below then run as printed.
+\begin{verbatim}
+net from "http://nwcommands.org/main"
+net install nwcommands
+nwinstall, everything
+\end{verbatim}
+The command \code{nwergm} fits ERGMs. An ERGM describes the probability of a network by counts of chosen structures (terms), such as edges, reciprocated pairs or closed triangles.
+The command supports maximum pseudolikelihood, Monte Carlo maximum likelihood and Bayesian estimation, constraints on the sample space, missing data, simulation and goodness of fit, for directed, undirected and two-mode networks.
+The model for the advice network of 71 lawyers \citep[Lazega;][]{lazega2001} that is used throughout this paper is
+\begin{verbatim}
+. nwwebuse lazega, nwclear
+. nwergm lazega_adv, edges mutual nodematch(office practice) ///
+>     nodeofactor(status) nodeifactor(status) gwesp(.5) seed(2026)
+Exponential-family random graph model
+Network:               =  lazega_adv
+Nodes:                 =  71
+Ties:                  =  892
+Directed:              =  Yes
+Estimation:            =  MCMLE
+-------------------------------------------------------------
+          lazega_adv | Coefficient  Std. err.      z    P>|z|
+---------------------+---------------------------------------
+               edges |  -4.664675   .1800081   -25.91   0.000
+              mutual |   1.018219   .1328925     7.66   0.000
+    nodematch_office |   1.009346   .0878758    11.49   0.000
+  nodematch_practice |   .7689729    .075627    10.17   0.000
+nodeofactor_status_2 |   .8255107   .0899988     9.17   0.000
+nodeifactor_status_2 |   .3931776    .091174     4.31   0.000
+            gwesp_.5 |   .5623004   .1071607     5.25   0.000
+-------------------------------------------------------------
+MCMLE converged after 10 iteration(s).
+Log-likelihood: -1954.4118 (df = 7)   AIC: 3922.8   BIC: 3968.4
+\end{verbatim}
+The model has the terms of the corresponding \code{ergm} formula.
+After the fit, \code{estat gof} compares the observed network with 100 networks simulated from the fitted model, for the model statistics and for the distributions of degrees, geodesic distances and edgewise shared partners; the first table is
+\begin{verbatim}
+. estat gof, seed(2026)
+[model statistics, degrees, edgewise shared partners: trimmed]
+Goodness of fit: minimum geodesic distance (100 simulated networks)
+------------------------------------------------------------------
+    Distance |  Observed       Min      Mean       Max  MC p-value
+-------------+----------------------------------------------------
+           1 |       892       824    892.96       948        1.00
+           2 |      3074      3061   3286.56      3413        0.02
+           3 |       991       499    724.94       895        0.00
+           4 |        13         0     21.30        75        0.84
+           5 |         0         0      0.94        48        1.00
+           6 |         0         0      0.02         2        1.00
+         Inf |         0         0     43.28       209        1.00
+------------------------------------------------------------------
+\end{verbatim}
+For the seven statistics in the model, the observed values lie within the range of the simulated values (Monte Carlo $p$-values 0.90 to 1.00).
+The distribution of geodesic distances, which the model does not contain, is more informative: the observed network has 991 pairs at distance 3, while the 100 simulated networks have 499 to 895.
+Further networks can be drawn from the fitted model with
+\begin{verbatim}
+. nwergm simulate, nsim(100) seed(2026) output(stats)
+. matrix S = r(stats)
+\end{verbatim}
+whose columns are the model statistics (\code{edges} and \code{mutual} first); the 100 draws have a mean of 894.96 edges (observed 892) and 190.17 reciprocated pairs (observed 192).
+The command \code{nwsaom} fits SAOMs. A SAOM describes how a network, and optionally the behaviour of the actors, changes between observations, as a sequence of small steps (ministeps) in which one actor at a time changes a tie or a behaviour; the choice follows an evaluation function, a weighted sum of effects, and the weights are estimated by a method of moments that simulates the process many times.
+The command follows the three phases of \pkg{RSiena}, with conditional and unconditional estimation, maximum likelihood and Bayesian estimation, several behaviours, undirected and two-mode networks and goodness of fit.
+A model for the three waves of the friendship network of 50 pupils in the Glasgow data, the example data set of \pkg{RSiena} \citep{rsiena}, is
+\begin{verbatim}
+. nwwebuse glasgow, nwclear
+. nwsaom, waves(glasgow1 glasgow2 glasgow3) ///
+>     outdegree reciprocity gwesp(.69) seed(2026)
+SAOM (Method of Moments, conditional), waves: glasgow1 glasgow2 glasgow3
+Actors: 50                             Periods: 2
+-----------------------------------------------------
+        SAOM | Coefficient  Std. err.      z    P>|z|
+-------------+---------------------------------------
+   outdegree |  -2.840787   .1343181   -21.15   0.000
+ reciprocity |   2.554088   .1956542    13.05   0.000
+   gwesp_.69 |   1.620864   .1704797     9.51   0.000
+-----------------------------------------------------
+Overall maximum convergence ratio: 0.177 (criterion: below 0.25; met)
+Convergence t-ratios (criterion: all below 0.1 in absolute value): met
+
+. display "e(tconv_max) = " %7.5f e(tconv_max)
+e(tconv_max) = 0.17658
+. matrix list e(tconv), format(%9.5f)
+e(tconv)[1,3]
+         outdegree  reciprocity    gwesp_.69
+tconv      0.09735      0.03675      0.03698
+\end{verbatim}
+Both convergence diagnostics meet the stated thresholds: the overall maximum convergence ratio is 0.177 (threshold 0.25, as in \pkg{RSiena}), and the out-degree effect has the largest absolute convergence $t$-ratio, 0.097 (threshold 0.1).
+The benchmarks use the overall ratio to classify runs.
+
+\code{nwdynam} fits dynamic network actor models to event sequences: a rate model for when actors act and a choice model for whom they choose.
+\code{nwlsm} fits latent space models, in which actors have positions in a low-dimensional space and the probability of a tie falls with distance, by Markov chain Monte Carlo.
+\code{nwsbm} fits stochastic block models, in which the actors fall into blocks and the probability of a tie depends on the blocks of the two actors, and chooses the number of blocks by the integrated classification likelihood (ICL).
+Their technical manuals are the reference.
+
+\subsection{Architecture}
+Each model package has three layers.
+An ado layer parses the command, prepares the data and calls the estimation routine.
+A \proglang{Mata} layer holds the model logic, the starting values, the summaries and, depending on the model, the optimiser.
+A native layer, a \proglang{C} plug-in, does the work that scales with the data: the Metropolis--Hastings sampler with its change statistics (\pkg{nwergm}), the simulation of ministeps and the estimation chains (\pkg{nwsaom}), the log likelihood with its gradient and analytic Hessian (\pkg{nwdynam}), the whole Markov chain Monte Carlo sampler (\pkg{nwlsm}) and the whole variational EM algorithm (\pkg{nwsbm}).
+The optimisers differ by model.
+\pkg{nwdynam} uses a damped Newton iteration on the exact Hessian, with \code{optimize()} (BFGS) and Nelder--Mead as fall-backs; \pkg{nwergm} takes Newton steps on a Monte Carlo approximation of the likelihood, with the sample covariance of the simulated statistics in place of a Hessian, and uses the exact gradient and Hessian for the pseudolikelihood of curved terms; \pkg{nwsaom} uses Robbins--Monro stochastic approximation; \pkg{nwlsm} has no Newton iteration, and \pkg{nwsbm} uses one only for the coefficients of covariates in its variational EM.
+The plug-in of \pkg{nwdynam} carries no state between calls.
+The data are written once per fit as a block of numbers into a variable of a \proglang{Stata} frame, and each evaluation passes only the parameter vector and receives the log likelihood, gradient and Hessian back.
+The optimiser, the convergence checks and the error handling remain ordinary, readable \proglang{Stata} code, while the work that grows with the data runs in \proglang{C}.
+The plug-ins are built by continuous integration for macOS, Windows and Linux and shipped with the package, so that \code{net install} delivers them with the ado files.
+For a given release and platform the same seed gives the same result, and the multi-threaded sampler of \pkg{nwlsm} gives bit-identical results for every thread count, so that a thread setting changes only the time.
+
+
+\subsection{Scope, testing and limits} \label{sec:features}
+Whether a \proglang{Stata} package is a serious alternative to its \proglang{R} counterpart, for a user who prefers \proglang{Stata}, depends on how much of the model's scope it covers.
+Table~\ref{tab:coverage} sets the scope of each package against that of its \proglang{R} reference.
+The counts compare the documentation of the current \proglang{R} package with the effects, terms or options of the \proglang{Stata} command; the versions of the \proglang{R} packages are those in the table.
+{\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{L{2.0cm}L{4.6cm}L{7.4cm}}
+\toprule
+Package & Scope of the \proglang{R} reference & Implemented\\
+\midrule
+\endfirsthead
+\toprule
+Package & Scope of the \proglang{R} reference & Implemented\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\caption{Scope of the \proglang{R} references and of the \proglang{Stata} packages, with the versions that were compared. The core package \pkg{nwcommands} was at version 3.39.0 in the benchmarks, \proglang{Stata} at 19.5 (MP) \citep{stata} and \proglang{R} at 4.6.0 \citep{rcore}. Counts from the documentation of the \proglang{R} packages and the inventories of the \proglang{Stata} packages. The percentages are shares of effect names or terms, not of what applied models use: they do not weight the effects by how often they occur in applications, and what is missing is listed in the text below the table.}\label{tab:coverage}\\
+\endlastfoot
+\pkg{nwergm} 1.16.1 & 139 terms of \pkg{ergm} 4.12.0 & 123 of the 139 terms as in \pkg{ergm} (88\%) and two in part (90\% counting these); maximum pseudolikelihood, Monte Carlo maximum likelihood and Bayesian estimation; sample-space constraints and missing data; simulation; goodness of fit; directed, undirected and two-mode networks\\[6pt]
+\pkg{nwsaom} 1.9.2 & the effects table of \pkg{RSiena} 1.6.14: 457 distinct effect names (824 rows in one data configuration; the effects differ by variable type and context) & at least one variant of 418 of the 457 effect names (91\%; 419, or 92\%, with \code{WXZX}, see Section~\ref{sec:coverage-note}), and every variant of 339 of them (74\%; 340 with \code{WXZX}); each compared with \pkg{RSiena} by its observed statistic and, with three exceptions, by estimates from at least two seeds; undirected and two-mode networks, several behaviours, conditional and unconditional estimation, maximum likelihood and Bayesian estimation, several groups with meta-analysis, goodness of fit\\[6pt]
+\pkg{nwdynam} 1.11.2 & the 23 effects of the effects catalogue of \pkg{goldfish} 1.6.12; models DyNAM, DyNAMi and REM with choice, rate and choice-coordination sub-models & all 23 effects (100\%), with windowed and weighted variants; DyNAM with the choice, rate and choice-coordination sub-models\\[6pt]
+\pkg{nwlsm} 1.0.6 & \pkg{latentnet} 2.12.0: four tie families (Bernoulli, binomial, Poisson, normal), distance or bilinear latent space, latent clusters, random sender, receiver and sociality effects, any \pkg{ergm} term as fixed effect, posterior-mode and maximum likelihood fits & the four families, both latent terms in one to ten dimensions, two to six clusters, the three random effects, edge covariates and absolute node differences; a latent space model for social influence that \pkg{latentnet} does not have\\[6pt]
+\pkg{nwsbm} 1.1.0 & \pkg{sbm} 1.0.0 and \pkg{blockmodels} 1.2.1: Bernoulli, Poisson and Gaussian block models for one-mode, two-mode, multiplex and multipartite networks, with covariates & the same three tie models for one-mode and two-mode networks, dyadic and node-difference covariates, degree correction (Poisson), selection of the number of blocks by the ICL of \pkg{blockmodels} or the exact ICL\\[6pt]
+\end{longtable}
+}
+\pkg{nwergm} implements 123 of the 139 terms of \pkg{ergm} 4.12.0 (88\%) and two in part; it lacks the 13 terms for valued networks and the operator \code{B}, temporal networks and directed two-mode networks.
+\pkg{nwsaom} implements at least one variant of 418 of the 457 effect names of \pkg{RSiena} 1.6.14 (91\%; 419 with \code{WXZX}); the missing parts are mostly the model for continuous behaviour, the generalized method of moments, the settings model and valued and signed networks.
+\pkg{nwdynam} offers all 23 effects of \pkg{goldfish} (100\%) but not its model for group interactions.
+\pkg{nwlsm} covers the four tie families and the latent terms of \pkg{latentnet}, with edge covariates and absolute node differences as the only fixed effects, and not its posterior-mode and maximum likelihood fits.
+\pkg{nwsbm} covers the three tie models of \pkg{sbm} and \pkg{blockmodels} for one-mode and two-mode networks, and not multiplex, multipartite or dynamic networks or zero-inflated models.
+
+The effects listing of \pkg{RSiena} 1.6.14 has 824 rows, which carry 457 distinct effect names, because the same name recurs for different variable types and contexts; Table~\ref{tab:coverage} counts names and gives the split by variant.
+The inventory of \pkg{nwsaom} lists 456 of these names.
+\label{sec:coverage-note}The 457th, \code{WXZX} (the closure of paths $i \to h \to k \to j$ by the tie $i \to j$, defined with two matrices), is not in the inventory, which was made with \pkg{RSiena} 1.6.6, and is therefore listed separately from the counts.
+The package implements it as the dyadic-covariate term \code{dyadx(wxzx:W:Z)}, and its test file for \pkg{RSiena} 1.6.14 (\code{test\_nwsaom\_r1614.do}) compares the statistic with that of \pkg{RSiena} in a two-mode and in a one-mode network; I ran the test and it passes, but I did not compare estimates.
+
+For estimates I checked the effects of \pkg{nwsaom} and the options of the other packages.
+Of the 84 effects that the inventory lists as implemented and that need no covariate, all 84 produced estimates in both programs on the three-wave Glasgow data (Section~\ref{sec:saom}), with the parameters noted below, and for 83 the median estimates over three seeds differ by at most half a standard error of \pkg{RSiena}.
+The exception, the popularity of isolates, is not identified on these data: only one tie in the two later waves counts towards it, in both programs the simulations fit about equally well for all strongly negative values, and the estimates of each program vary widely between seeds.
+Where such ties are more common, the programs agree: on two simulated data sets with 100 actors, three waves, and 23 and 15 such ties in the two later waves, their median estimates over three seeds differ by 0.11 and 0.06 standard errors of \pkg{RSiena}; on a third simulated data set, both programs failed.
+The effects \code{avDeg} and \code{outMore\_ego} are included with parameter~2, and \code{primCompress} with parameter~5.
+At \pkg{RSiena}'s default parameter of zero for \code{outMore\_ego}, neither program returns standard errors; at its default of~10 for \code{primCompress}, both programs fail, because no value within their limit of~50 reproduces the observed statistic.
+For \pkg{nwdynam}, \pkg{nwlsm} and \pkg{nwsbm} I ran the options of Table~\ref{tab:coverage} on small examples (22, 19 and 10 runs); all ran, and the effects of \pkg{nwdynam} that need further networks and its choice-coordination model are exercised by the test files of the package.
+
+Each package has a certification suite that is run before a release.
+For the releases used here, the suites were run on macOS, Linux and Windows; the few failures depended on the platform or on the test setup.
+
+What do these comparisons show about each package?
+\begin{itemize}
+\item \pkg{nwergm}: on eight models the coefficients agree with those of \pkg{ergm} within 0.07 standard errors.
+\item \pkg{nwsaom}: on 27 models the estimates agree with those of \pkg{RSiena} within 0.09 standard errors.
+\item \pkg{nwdynam}: the estimates agree with those of \pkg{goldfish} to the printed precision for the DyNAM and its sub-models; the group interactions (DyNAMi) are not implemented.
+\item \pkg{nwlsm}: the intercepts and the effective sample size per draw are similar to those of \pkg{latentnet} on the three undirected Bernoulli distance models L1 to L3 (Table~\ref{tab:lsm}).
+\item \pkg{nwsbm}: the number of blocks, the assignment of actors to blocks and the ICL are the same as those of \pkg{sbm} and \pkg{blockmodels} on the four networks B1 to B4.
+\end{itemize}
+These results describe the cases that I compared.
+Features that a \proglang{Stata} package does not implement are available in the \proglang{R} packages.
+
+
+
+\section{Design of the benchmarks} \label{sec:study}
+\subsection{Programs and data}
+Table~\ref{tab:coverage} lists the pairs compared with their versions.
+Both programs of a pair read the same data files and fit the same model.
+Appendix~\ref{app:tables} gives the specification of every benchmark model, and Section~\ref{sec:results} describes them in words where they first appear; the eight ERGM and 27 SAOM specifications also appear in the separate manuscripts on \pkg{nwergm} and \pkg{nwsaom} \citep{grundnwergm, grundnwsaom}.
+My protocol is identical for all five families and was run on one machine, with the \proglang{R} side rerun in the same session; a second machine repeated it (Section~\ref{sec:windows}).
+
+\subsection{Measurement protocol}
+All fits ran on one desktop computer (Intel Core i7-12700K, 8 performance and 4 efficiency cores, 25~MB of L3 cache, 125~GB of memory, Ubuntu 22.04; the type and speed of the memory were not recorded).
+The processor has a hybrid design, so every fit was pinned to one logical processor of a performance core, with its hyper-thread sibling left idle, and the number of threads of every numerical library was set to one.
+Each fit ran in its own process, after an untimed warm-up fit in the same process that loads the code and the compiled library; the timer covers the estimation call only, with the printing of results suppressed.
+The programs of a pair ran in turn, one repeat after the other, with up to five repeats per cell (seven for the ERGMs, fewer for fits over 60 seconds) and a timeout of 600 seconds, without further repeats of a program after a fit of more than 300 seconds (except for \pkg{RSiena} on S14, whose repeats I added afterwards); I report medians and, where the spread matters, ranges.
+
+To finish in reasonable time, up to three benchmarks ran at once, each on its own physical core.
+I chose one pinned core and one thread as the primary set-up for three reasons: it removes the noise from thread scheduling and from the two kinds of cores of the processor, it gives every program the same hardware, and it measures the efficiency of an implementation and not its parallelism (\proglang{Stata} MP and some \proglang{R} libraries would otherwise use several cores by default).
+This is not how every user runs these programs: with several threads or an optimised linear-algebra library the ratios change, as the thread study of \pkg{nwlsm} (Table~\ref{tab:lsmthr}) and the MKL runs (Table~\ref{tab:blas}) show, and I report the effects that I measured and do not extrapolate to settings that I did not.
+
+\subsection{Agreement and convergence} \label{sec:agreement}
+A program that stops early looks fast, so every comparison reports the estimates and the convergence next to the time.
+I measure the agreement of the estimates in units of the standard error: for each parameter, the absolute difference between the mean estimate of the \proglang{Stata} program and that of the \proglang{R} program over the fits of one model, divided by the mean standard error that the \proglang{R} program reports for that parameter; the table entry is the maximum over the parameters of the model (including rate parameters).
+For the ERGMs and SAOMs the difference is computed from the fits that met the convergence criterion of the \proglang{R} program (for the SAOMs, an overall maximum convergence ratio below 0.25); fits that did not converge are counted in the column ``conv.'' of the tables as converged fits out of all fits, and their times stay in the medians of the time.
+The measure is not a test: both programs estimate by simulation, so two runs of the same program differ slightly, and differences of a few hundredths of a standard error are expected.
+To see how large such chance differences are, I applied the same measure to two groups of fits of the same program (fits 1 to 3 against fits 4 to 7 for the ERGMs, the first two against the other converged fits for the SAOMs; a model with fewer than three converged fits of a program is left out of the median for that program).
+For the ERGMs the largest difference over the eight models is 0.09 standard errors within \pkg{ergm} and 0.09 within \pkg{nwergm}, against 0.07 between the programs; for the SAOMs the median over the models is 0.06 within \pkg{RSiena} and 0.05 within \pkg{nwsaom}.
+The groups are smaller than the full set of fits, so these differences overstate those between programs, and a difference between the programs of similar size is comparable to the variation between repeated fits of the same program.
+For the DyNAMs the estimates are compared to the printed precision; \pkg{nwdynam} has no convergence criterion, so for it the recorded status is ``returned without error'', and for \pkg{goldfish} ``met the convergence criterion''.
+
+\subsection{Checks on comparability} \label{sec:checks}
+Concurrency could bias the ratios. I re-ran 29 combinations of cell and program (11 cells across all five families) alone, one process at a time, on an otherwise idle machine.
+Comparing fits with the same seed and script (for \pkg{nwdynam} with the output printed in both), the median time changed by $-0.6\%$ (ratio of idle to concurrent times 0.994, range 0.94 to 1.02), alike for the \proglang{R} programs (0.993) and the \proglang{Stata} programs (0.997), so that the ratios in this paper are not an artefact of concurrency.
+The linear-algebra library could matter. \proglang{R} used the reference BLAS (basic linear algebra subprograms) and LAPACK of its distribution, \proglang{Stata} a vendor library.
+I repeated seven \proglang{R} fits with Intel's MKL library preloaded (one thread; Table~\ref{tab:blas}): the library is immaterial for \pkg{ergm}, \pkg{RSiena}, \pkg{goldfish} and \pkg{latentnet} and matters by a factor of 3.2 to 3.4 for \pkg{sbm} and \pkg{blockmodels}.
+\begin{table}[!tb]
+\centering\small
+\input{tables/blas.tex}
+\caption{Effect of the linear-algebra library on the \proglang{R} programs: median seconds of three fits with the reference BLAS/LAPACK and with MKL preloaded (one thread).}
+\label{tab:blas}
+\end{table}
+
+Two things were not controlled: The frequency scaling of the processor (powersave governor with turbo), and the different start-up of \proglang{Stata} MP and \proglang{R}, which the warm-up fit absorbs.
+
+\section{Benchmark results} \label{sec:results}
+Table~\ref{tab:summary} and Figure~\ref{fig:overview} summarise the ratios; the subsections give the models, the agreement and convergence, and the absolute times, with ERGMs and SAOMs first.
+In every cell of every comparison of complete fits on this machine the \proglang{Stata} program needed less time than the \proglang{R} program in the configuration of Section~\ref{sec:study}.
+The right-hand columns of Table~\ref{tab:summary} repeat the summary for the cells in which every fit of both programs converged; the medians change little (SAOMs 3.9 to 3.8, DyNAMs against the default engine 403 to 391), and the largest ratio of the default engine of \pkg{goldfish}, 1991 on the largest cell of the rate model D4, falls to 765 because none of the fits of \pkg{goldfish} converged there (open circle in Figure~\ref{fig:overview}).
+Two results go in the other direction: against \pkg{sbm} and \pkg{blockmodels} linked to MKL (the last two rows of Figure~\ref{fig:overview}, one size only), and the pseudolikelihood fit of \pkg{ergm}, which is faster than that of \pkg{nwergm} (Appendix~\ref{app:ergm}).
+\begin{table}[!tb]
+\centering\small
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}\input{tables/summary.tex}}
+\caption{Ratio of the \proglang{R} time to the \proglang{Stata} time (median over cells, and range). ``Cells'' counts the cells with at least three fits of each program; the columns ``conv. cells'' give the same summary for the cells in which every fit of both programs met the convergence criterion of the \proglang{R} program (SAOMs: 19 of 27 cells); \pkg{nwdynam} has no convergence criterion, so for the DyNAMs the criterion is that of \pkg{goldfish}, and a fit of \pkg{nwdynam} counts when it ended without an error. Agreement: ``identical'' means identical to the printed precision; SE: standard error; ESS: effective sample size.}
+\label{tab:summary}
+\end{table}
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_overview.pdf}
+\caption{Ratio of the \proglang{R} time to the \proglang{Stata} time for every cell (dots) and median (bar), logarithmic scale. Open circles: cells with a fit that did not converge. Last two rows: \proglang{R} with MKL.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{Exponential random graph models: nwergm and ergm} \label{sec:ergm}
+The eight models are E1 to E8: six simulated networks (E1 to E6: directed or undirected, 30 to 1000 actors, with terms for edges, reciprocity, attribute matching and geometrically weighted edgewise shared partners, gwesp, which measures how strongly ties close triangles; Appendix~\ref{app:tables}), the advice network of the 71 lawyers (E7, the Lazega network) and the friendship network of the 205 students of the Faux Mesa High school (E8), both from the data of \pkg{statnet}.
+Estimation is by Monte Carlo maximum likelihood (MCMLE), which starts from the maximum pseudolikelihood estimate (MPLE) and then simulates networks from the current model to improve it.
+All fits of both programs converged and the estimates agree to within 0.07 standard errors on every model (Table~\ref{tab:ergm}).
+\pkg{nwergm} needed 3.3 to 5.6 times less time than \pkg{ergm} at default settings and 2.1 to 5.1 times less when the evaluation of the log likelihood was switched off in both programs (Table~\ref{tab:ergm}).
+On Lazega a fit takes 3.5 seconds with \pkg{nwergm} and 12.5 with \pkg{ergm}, on the 1000-actor directed network 2.7 and 11.1 seconds.
+The times of \pkg{ergm} depend strongly on the seed for the sparse 1000-actor model (4.8 to 15.1 seconds over seven seeds, against 2.4 to 3.8 for \pkg{nwergm}), so that a median of five seeds is not stable there.
+\begin{table}[!ht]
+\centering\footnotesize
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}\input{tables/ergm.tex}}
+\caption{\pkg{nwergm} against \pkg{ergm}: median seconds of seven fits with default settings, and with the log-likelihood evaluation switched off in both programs (no ll); ratio of the times; largest difference between the mean estimates in units of the standard error of \pkg{ergm}; converged fits out of all fits (conv.).}
+\label{tab:ergm}
+\end{table}
+
+\subsection{Stochastic actor-oriented models: nwsaom and RSiena} \label{sec:saom}
+Twenty-seven benchmark models are named by letter and number (Appendix~\ref{app:tables}).
+Most use the three waves of the friendship network and of alcohol and smoking behaviour of 50 pupils from the Glasgow study that ships with \pkg{RSiena} (the Glasgow data): S1 to S6 have network effects only (for example S2: outdegree, reciprocity and gwesp), S7 and S8 undirected networks, S9 to S11 the co-evolution of network and behaviour, S12 to S15 larger networks of 100 to 500 pupils built from copies of the Glasgow data, and S16 to S20 richer sets of effects of the kind an applied analysis would use.
+S21 to S27 have other effect structures: two-mode networks, two networks at once and further structural effects.
+The estimates agree to within 0.09 standard errors on every one of the 27 models.
+The convergence criterion of \pkg{RSiena} was met by 126 of 135 \pkg{RSiena} fits and 132 of 135 \pkg{nwsaom} fits, and \pkg{RSiena} converged in only one of five fits of the two-mode model with 4-cycles (Table~\ref{tab:saomkey}); the five fits take the same time (5.15 to 5.17 seconds), so that the failures of the criterion do not come with longer runs, and the agreement for this model rests on the one converged fit.
+A time ratio is therefore not a ratio of times to the same quality of result in every cell, and the agreement is computed from the converged fits only (Section~\ref{sec:agreement}).
+\pkg{nwsaom} needed less time in every one of the 27 models: the median ratio is 3.9 (range 2.0 to 14.3), 4.2 on the 20 models of the regular set (S1 to S20) and 2.9 on the seven models S21 to S27 (Table~\ref{tab:saomkey}).
+A fit of S19, the 200-pupil version of S16, takes 31 seconds with \pkg{nwsaom} and 161 with \pkg{RSiena}.
+\begin{table}[!tb]
+\centering\small
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.05}\input{tables/saom.tex}}
+\caption{The 27 SAOM benchmark models: median seconds of up to five fits, ratio, converged fits out of all fits, and the largest difference between the mean estimates over the converged fits in units of the standard error. For S14 the first \pkg{RSiena} fit (425 seconds) followed the protocol, which skips further repeats of a program after a fit of more than 300 seconds; the other four fits (340 to 384 seconds) were run afterwards with that rule lifted for this cell, one at a time on the pinned core. S21 to S27 are the further effect structures.}
+\label{tab:saomkey}
+\end{table}
+
+\subsection{Dynamic network actor models: nwdynam and goldfish} \label{sec:dynam}
+A DyNAM describes a sequence of events in continuous time: its rate model describes when actors act and its choice model whom a sender chooses.
+Five effect sets were fitted to simulated event logs of 200 to 20{,}000 events among 20 to 100 actors: three choice models, D1 (repetition of earlier events, reciprocity and in-degree), D2 (D1 plus a same-group effect) and D3 (repetition and transitivity), and two rate models with an intercept, D4 (in- and out-degree) and D5 (D4 plus an actor covariate); the cells of the tables are the effect set with the number of events and of actors.
+\pkg{goldfish} offers several estimation engines; I use its compiled engine (\code{default\_c}) as the main reference, report its default engine for context, and omit the third engine (\code{gather\_compute}), which differs little from the compiled one.
+The estimates agree to the printed precision in all 29 cells for which the comparison was computed.
+All 150 fits of \pkg{nwdynam} ended without an error; the command reports no convergence criterion, so the tables record their status as ``returned without error'', and that of \pkg{goldfish} as ``met the convergence criterion''. Three of the 148 fits of each \pkg{goldfish} engine did not converge, the same three fits, in the largest cell of the rate model D4 (Table~\ref{tab:dynamkey}); \pkg{goldfish} stopped there after 21 iterations with a maximum absolute score of 0.007 (default engine) and 0.024 (compiled engine), at the log likelihood $-78{,}843.1933$, which that of \pkg{nwdynam} ($-78{,}843.1927$, same estimates to the printed digits) exceeds by 0.0006. The largest ratio of the default engine (1991) belongs to that cell and rests on fits that did not converge.
+\pkg{nwdynam} needed less time in every cell: the median ratio of the times is 114 against the compiled engine (range 20 to 249; 108 among the 29 cells in which all fits of \pkg{goldfish} met its convergence criterion and all fits of \pkg{nwdynam} ended without an error) and 403 against the default engine (range 39 to 1991), and a fit of the 20{,}000-event log among 100 actors takes 0.20 seconds with \pkg{nwdynam}, 27 seconds with the compiled engine and 102 seconds with the default engine of \pkg{goldfish}, in each case including the preprocessing of \pkg{goldfish} (Section~\ref{sec:costs-prep}); a fit of \pkg{goldfish} that reuses prepared statistics takes 0.76 seconds, about four times the time of \pkg{nwdynam}.
+The smallest ratios occur at 200 events, where \pkg{nwdynam} needs 7 to 10 milliseconds whatever the model, a fixed cost of starting the estimation.
+\begin{table}[!tb]
+\centering\small
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}\input{tables/dynam_key.tex}}
+\caption{Selected DyNAM cells (all cells in Appendix~\ref{app:tables}): median seconds of up to five fits for the default and the compiled engine of \pkg{goldfish} and for \pkg{nwdynam}, ratio of the compiled engine to \pkg{nwdynam} (\pkg{goldfish}, ``gf''; \pkg{nwdynam}, ``nw''), fits out of all fits that converged (\pkg{nwdynam}: ended without error), and the median time of the preprocessing step of the compiled engine alone (preproc.).}
+\label{tab:dynamkey}
+\end{table}
+
+\subsection{Latent space models: nwlsm and latentnet} \label{sec:lsm}
+A latent space model places the actors at unknown positions in a low-dimensional space and lets the probability of a tie fall with the distance between them; the positions and the other parameters are estimated by Markov chain Monte Carlo.
+The benchmark models L1, L2 and L3 use simulated undirected networks of 50, 100 and 200 actors with $\mathrm{logit}\, p_{ij} = 1 - d_{ij}$ and positions from a bivariate normal distribution; both programs fit two latent dimensions with 1000 retained draws after a burn-in of 2000 and a thinning interval of 10, set explicitly in both.
+The priors are the defaults of the two programs, which coincide: a normal prior with mean 0 and variance 9 for the intercept, and for the positions a normal prior whose variance has a scaled inverse chi-squared prior with scale $n^{2/d}/8$ and $\sqrt{n}$ degrees of freedom ($n$ actors, $d$ dimensions).
+I compared the posterior mean of the intercept, which is 1.113 in \pkg{latentnet} and 1.113 in \pkg{nwlsm} (50 actors), 1.154 and 1.159 (100) and 1.159 and 1.161 (200), and the effective sample size per draw, which is of the same order.
+Latent positions are determined only up to rotation and reflection and were not compared, and no other posterior summary was checked; the agreement claimed here is that of these two quantities.
+At the same number of draws \pkg{nwlsm} needs 20 to 28\% of the time of \pkg{latentnet} (14.2 against 51.5 seconds at 200 actors) and yields 3.1 to 4.7 times more effective draws per second, where the effective sample size (ESS) is that of the log likelihood (Table~\ref{tab:lsm}).
+The ESS of the log likelihood per draw is of the same order in the two programs, so the gain in ESS per second mainly reflects shorter fit times.
+The sampler of \pkg{nwlsm} can use several threads for one chain, but the gain is small: with four threads one chain takes about 15\% less time than with one at 200 actors, and more threads do not help (Appendix~\ref{app:technical}).
+\begin{table}[!tb]
+\centering\small
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}\input{tables/lsm.tex}}
+\caption{\pkg{nwlsm} (one thread) against \pkg{latentnet}: median seconds of five fits and effective sample size of the log likelihood per second.}
+\label{tab:lsm}
+\end{table}
+
+\subsection{Stochastic block models: nwsbm, sbm and blockmodels} \label{sec:sbm}
+A stochastic block model assumes that the actors fall into groups (blocks) and that the probability of a tie depends only on the blocks of the two actors; the number of blocks is chosen by the integrated classification likelihood (ICL).
+The benchmark models B1 to B4 use simulated undirected networks of 50, 100, 200 and 300 actors with three planted blocks of nearly equal size and a density of 0.30 within and 0.04 between blocks.
+All three programs choose three blocks on all four networks and agree on the ICL to the printed precision (Table~\ref{tab:sbm}).
+They also assign the actors to the same blocks: the adjusted Rand index (Section~\ref{sec:costs-sbm}) between \pkg{nwsbm} and each \proglang{R} package is 1, and so is that of each program against the planted blocks, for each of three seeds.
+After matching the labels, the largest difference between an estimated block probability of \pkg{nwsbm} and that of either \proglang{R} package is $1.4\times10^{-5}$ on B1 and at most $8\times10^{-10}$ on B2 to B4; the estimates differ from the planted probabilities by at most 0.037 (B1) to 0.006 (B4), the same in all three programs.
+\pkg{nwsbm} needed 2.7 to 4.2 times less time than both \proglang{R} packages (0.26 against 0.71 to 0.72 seconds at 200 actors).
+The absolute times are small, so that the practical gain at these sizes is modest, and the ratios depend on the linear-algebra library: with MKL preloaded, \pkg{sbm} needs 0.22 and \pkg{blockmodels} 0.21 seconds at 200 actors (Table~\ref{tab:blas}), which is slightly less than \pkg{nwsbm} (0.26 seconds).
+The ratios in Table~\ref{tab:sbm} are therefore ratios against \proglang{R} with its reference BLAS, not against an optimised \proglang{R}; I did not repeat the MKL run at the other sizes.
+\begin{table}[!tb]
+\centering\small
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}\input{tables/sbm.tex}}
+\caption{\pkg{nwsbm} against \pkg{sbm} and \pkg{blockmodels} (reference BLAS): median seconds of five fits, the number of blocks chosen, and the largest difference between the integrated classification likelihoods (ICL).}
+\label{tab:sbm}
+\end{table}
+
+\subsection{A second machine} \label{sec:windows}
+As a robustness check across two setups, the same protocol was run on a second desktop computer (Intel Core i7-12700 with 12 cores, a base clock of 2.1 GHz and 25~MB of L3 cache, 128~GB of DDR5 memory in four modules of 32~GB configured at 3600 MT/s, Windows 11, \proglang{Stata} 19.5 MP with one processor, \proglang{R} 4.6.2 with the reference BLAS, \pkg{RSiena} 1.6.14 and the same versions of the other \proglang{R} packages; the same releases of the \proglang{Stata} packages as on the first machine). Three benchmarks ran at once, each pinned to its own processor, and the machine was otherwise idle; the ERGMs had five fits per cell instead of seven.
+Table~\ref{tab:machines} gives the ratios of the two machines side by side; I do not pool them. The two setups differ in hardware, operating system and \proglang{R} version at once, so the comparison shows whether the direction and the order of the ratios persist, not which of these factors moves their size.
+\begin{table}[!tb]
+\centering\small
+\input{tables/machines.tex}
+\caption{Ratio of the \proglang{R} time to the \proglang{Stata} time on the two machines (median over cells and range; all cells with at least three fits of each program, convergence not restricted).}
+\label{tab:machines}
+\end{table}
+The \proglang{Stata} program was faster in every cell on both machines.
+The median ratios on the second machine, divided by those on the first, range from 0.54 to 1.39: they are larger on the second machine for the ERGMs (1.39), the SAOMs (1.14) and the latent space models (1.28), about the same for the block models (1.04 against \pkg{sbm} and 1.01 against \pkg{blockmodels}), and smaller for the DyNAMs (61 against 114, a factor of 0.54, with the smallest ratios, from 7.4, in the cells with the shortest fits; the DyNAM cell with 20{,}000 events and 100 actors in the model with indegree and outdegree is missing from the second machine, where one fit per program is recorded and the summary requires three; none of the three \pkg{goldfish} engines converged in that fit, as on the first machine).
+On both machines the DyNAM ratios are by far the largest and the block model ratios the smallest; the ERGMs and SAOMs, whose ratios are close, change places.
+The numerical library matters on the second machine too: with OpenBLAS, one thread, in a private copy of \proglang{R}, \pkg{sbm} and \pkg{blockmodels} need 1.5 to 2.9 times the time of \pkg{nwsbm} (1.5 to 1.6 at 200 and 300 actors against 2.3 to 2.9 at 50 and 100), against 3.4 and 3.3 in the median with the reference BLAS.
+
+\section{Where the computing time goes} \label{sec:costs}
+A fit takes long either because it performs a lot of work or because each unit of work is costly, and the two need different remedies.
+For each family I therefore measured how much work a fit performs (Monte Carlo proposals, ministeps, events processed) and what that work costs (time or instructions per unit), by counting calls with a debugger and with an instruction-level simulator (callgrind) and by sampling profiles of the \proglang{R} programs.
+For the \proglang{Stata} programs I measured how much of the time of a fit is spent inside the compiled plug-in, before the first call of the plug-in and between the calls (Section~\ref{sec:statadecomp}).
+Appendix~\ref{app:technical} gives the evidence and labels what is code reading and what is measurement.
+Where a cause is inferred from counts or profiles and was not tested by changing a program, the text says so, and proposed optimisations are hypotheses offered for the developers to weigh; I have not changed any \proglang{R} code.
+
+I take the two central cases first, an ERGM fit to the Lazega network (Section~\ref{sec:costs-ergm}) and a SAOM fit to the Glasgow data (Section~\ref{sec:costs-saom}), then the families in which preparation and initialisation (Section~\ref{sec:costs-prep}) or the numerical library (Section~\ref{sec:costs-sbm}) decide, and I close with an overview of all five families, including the time of the \proglang{Stata} programs (Section~\ref{sec:statadecomp}).
+
+\subsection{ERGMs on the Lazega network: a faster program that does slightly more work} \label{sec:costs-ergm}
+On Lazega \pkg{nwergm} fits 3.6 times faster than \pkg{ergm} (3.5 against 12.5 seconds, Table~\ref{tab:ergm}), yet it makes more proposals.
+I counted the Monte Carlo steps of complete fits with a debugger breakpoint on the entry of the sampler: burn-in plus samples times interval, summed over all sampler calls of the fit, including the adaptive runs of \pkg{nwergm} and the calls for the evaluation of the log likelihood (seven seeds, medians; Table~\ref{tab:mcsteps}).
+Each step is one Metropolis--Hastings proposal; I checked this on two models by counting the calls of the proposal functions with callgrind (the proposal function of \pkg{ergm}, \code{Mp\_SPDyad}, is called exactly as often as the counted steps, 531{,}968 against 531{,}968 for the 30-actor model and seed 1, and that of \pkg{nwergm} within 0.4\%).
+On Lazega \pkg{nwergm} makes 9.3 million proposals against 8.05 million for \pkg{ergm}, 1.16 times as many at the default settings and 1.18 times as many without the log-likelihood evaluation.
+Over the eight models the ratio ranges from 0.44 to 1.2 (fewer proposals on six of them).
+The adaptive sampling rule of \pkg{nwergm}, which estimates the burn-in from the sample and stops at an effective sample size, is a candidate reason for the smaller number of proposals on the large models; I did not test it separately.
+
+So the advantage of \pkg{nwergm} lies in the cost of a proposal.
+Dividing the time of the same fits without the log-likelihood evaluation (seeds 1 to 3) by the counted proposals gives 1.54 microseconds for \pkg{ergm} and 0.36 for \pkg{nwergm} on Lazega, a ratio of 4.3 (2.0 to 4.3 over the models); each of the two quantities overstates the time of the sampler, because the time of a fit includes the pseudolikelihood fit and the set-up, which weigh more in \pkg{nwergm}, so that the ratio is a measure of the fit time per proposal and not a bound on the ratio of the costs of the proposals.
+\begin{table}[!tb]
+\centering\small
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}\input{tables/mc_steps.tex}}
+\caption{Monte Carlo steps of one complete fit in millions (burn-in plus samples times interval, summed over all sampler calls; median of seven seeds; \pkg{nwergm} 1.16.1) at the default settings, with the log-likelihood evaluation, and with it switched off in both programs; fit time per step in microseconds without the log-likelihood evaluation (median of seeds 1 to 3; the time of a fit includes the pseudolikelihood fit and the set-up). In each group the columns give \pkg{ergm}, \pkg{nwergm} and the ratio (\pkg{nwergm}/\pkg{ergm} for steps, \pkg{ergm}/\pkg{nwergm} for the time per step).}
+\label{tab:mcsteps}
+\end{table}
+A separate experiment isolates the kernel: simulation from a fixed model (100 actors, undirected, from an empty start, 20 networks) at three intervals (2000, 52{,}000 and 102{,}000 steps), where the slope is the cost of one proposal without set-up (the native simulation of \pkg{nwergm} 1.16.1, against \code{simulate} of \pkg{ergm}; three repeats, one pinned core).
+\pkg{ergm} needs 0.38 microseconds per proposal with edges alone and 1.01 with geometrically weighted edgewise shared partners, \pkg{nwergm} 0.24 and 0.50, so the kernel of \pkg{nwergm} is 1.5 to 2.0 times faster per proposal, of the same order as the factor in complete fits.
+The two programs execute about the same number of instructions per proposal (2992 for \pkg{ergm} against 3145 for \pkg{nwergm} with edges alone, 6655 against 6912 with weighted shared partners and 3643 against 3543 with triangles), so \pkg{ergm} executes its instructions at about half the rate (7 to 8 instructions per nanosecond against 13 to 14).
+A possible explanation is that \pkg{ergm} mispredicts more branches, as a simulated branch predictor suggests (Appendix~\ref{app:ergm}); I did not change either program to test it.
+
+\subsection{SAOMs on the Glasgow data: similar ministep counts with fewer instructions} \label{sec:costs-saom}
+On the Glasgow models S1 to S11 and S16 to S18, \pkg{nwsaom} is 3.3 to 4.8 times faster than \pkg{RSiena} (3.6 for S2 and for S16), except on S8, where the factor is 14.3 (Table~\ref{tab:saomkey}).
+\pkg{nwsaom} implements the three-phase estimation procedure of \pkg{RSiena}, with the same subphase lengths and stopping rule (code reading against the deparsed \pkg{RSiena} source), so the numbers of simulated networks are similar: within about 30\% on the four models where phases 1 and 2 can be compared.
+A simulation consists of ministeps, and the two programs simulate similar numbers of them: 510 against 510 on a Glasgow model with two effects and 544 against 563 with nine (counted from the calls of the function that evaluates all alternatives of the acting actor in \pkg{nwsaom} and of the probability function in \pkg{RSiena}).
+The cost of one phase-3 simulation, measured as the slope of the fit time over the length of phase 3, is 4.5 to 9.6 times lower in \pkg{nwsaom}, and phases 1 and 2 take 2.7 to 4.0 times less (Table~\ref{tab:saomcost}).
+Exact instruction counts (callgrind, difference of two runs) show that \pkg{RSiena} executes 4.1 and 3.6 times as many instructions per simulation as \pkg{nwsaom} with two and with nine effects (Table~\ref{tab:cg}), close to the ratios of the times (4.4 and 3.4): the difference is the number of instructions, not slower instructions.
+
+Table~\ref{tab:saomwork} sets the work of complete fits next to what it costs, for four network-only models (callgrind counts of the functions that evaluate the alternatives of a ministep and that simulate one period, without the warm-up fit; three seeds, medians, timed fits of the same seeds).
+The programs simulate about the same number of ministeps in a complete fit, 0.94 to 1.17 times as many in \pkg{nwsaom}, and the time per ministep is 3.7 to 4.4 times lower, so that the ratio of the times of complete fits (3.4 to 4.4) is the cost of the ministep, with a small difference in the work.
+I did not count S8, for which the counted function was not called, and the co-evolution model.
+\begin{table}[!tb]
+\centering\small
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}\input{tables/saom_work.tex}}
+\caption{Work and cost of one complete SAOM fit (callgrind counts, median of three seeds): simulations (one simulation covers all periods) in thousands, ministeps in millions, the ratio of the ministeps (\pkg{nwsaom}/\pkg{RSiena}), the time of the fit, and the time per ministep in microseconds with the ratio \pkg{RSiena}/\pkg{nwsaom}.}
+\label{tab:saomwork}
+\end{table}
+
+The traces show where the instructions go.
+The exponential function takes about the same number of instructions in both programs.
+\pkg{RSiena} makes about 1.0 million function calls per simulation with two effects and 3.1 million with nine (2000 to 5700 per ministep), \pkg{nwsaom} 57 thousand and 83 thousand; part of the calls are accessors of three or fewer instructions called several times per alternative, which together with the per-effect calls take 14 to 16\% of the instructions.
+\pkg{RSiena} also passes over the alternatives three times per ministep, in separate functions, where \pkg{nwsaom} evaluates them in one, and spends 16 to 26\% of its instructions outside its own code (memory allocator, dynamic cast, the \proglang{R} test for missing values, the maths library) against 8\% in \pkg{nwsaom}.
+
+Two candidate explanations of the gap are the batching of simulations in the plug-in and the sharing of two-path counts between effects.
+The phase-specific timings show that batching can explain only part: the \proglang{R}-level overhead outside the simulation call is 24\% of the time of \pkg{RSiena} on the cheapest model (S8) and 3\% on S16, so it cannot explain a factor of 4.5 to 9.6 where the simulation is expensive.
+Sharing two-path counts does not distinguish the traced implementations: the ratio of the costs per simulation does not grow with the number of effects (4.4 to 4.7 with two to four effects, 3.2 to 3.4 with six and nine; Table~\ref{tab:saomseries}), it is already 4.6 on model S1, which has only outdegree and reciprocity and no shared two-paths, and both programs have such shared structures (the configuration tables of \pkg{RSiena} take 8\% of its instructions with nine effects, the two-path functions of \pkg{nwsaom} 3\%).
+The similar ratios of instructions and of time are consistent with the instruction volume accounting for the gap in these examples. They do not show how much of the gap a change such as fusing the passes or inlining the accessors would remove; that would be a change to the \proglang{C++} code of \pkg{RSiena}, and I did not test such a change.
+
+The two central examples have the same time ratio, 3.6, for different reasons.
+The complete Lazega fit of \pkg{nwergm} took less time despite making more proposals, and the separate fixed-model experiment found a lower incremental time per proposal; in the traced Glasgow fits the two programs simulated similar numbers of ministeps, and \pkg{RSiena} executed more instructions per simulation.
+Measuring both how much work a fit performs and what the work costs separates the causes, and it points the optimisation at different places: the inner loop of the proposal for the ERGMs, the number of instructions per ministep for the SAOMs.
+
+\subsection{DyNAMs and latent space models: preparation and initialisation} \label{sec:costs-prep}
+In two families the largest cost is not in the estimation loop that one would optimise first.
+With the compiled engine selected, 26.2 of 26.9 seconds of the largest fit (effect set D1, 20{,}000 events, 100 actors) go into preparing the event data in \proglang{R}; over all cells preprocessing takes a median of 99\% (range 81 to 100\%) of the time of the compiled engine of \pkg{goldfish}, so that a fit from scratch is almost entirely preparation (Table~\ref{tab:dynamkey}).
+The time grows in proportion to the number of events (slope 0.99 on a log--log scale from 200 to 5000 events) and hardly with the number of actors (slope at most 0.03 at 5000 events), the signature of per-event interpreter overhead.
+A profile puts 94\% of the samples in the \proglang{R} interpreter and 0.3\% in compiled code; within the preprocessing step the time goes into creating and subsetting data frames (\code{data.\allowbreak frame} 32\% of the total, \code{[.\allowbreak data.\allowbreak frame} 18\%), matching names (\code{\%in\%} 10\%) and deparsing expressions (10\%), inside a loop that updates the statistics event by event (code reading).
+\pkg{nwdynam} computes the same updates inside the plug-in.
+Replacing the per-event data-frame operations by vectors and indices computed once is a candidate for \pkg{goldfish}; I have not tested how much it would save.
+Table~\ref{tab:dynamwork} states the same in time per event: the compiled engine of \pkg{goldfish} needs about 1.3 milliseconds per event on every size (1290 to 1350 microseconds), of which preprocessing is 97 to 100\%, whereas \pkg{nwdynam} needs 5 to 35 microseconds per event, depending on the size (5, 6 and 11 microseconds at 5{,}000 events with 20, 50 and 100 actors).
+These are fits that preprocess from scratch.
+\pkg{goldfish} can also reuse prepared statistics, which changes what a user pays for a second fit: for effect set D1 with 20{,}000 events and 100 actors the one-time preprocessing takes 25.7 seconds, a fit that reuses it 0.76 seconds, and adding one effect to the prepared specification 2.0 seconds including the fit, against 26.2 seconds of preprocessing and 0.9 seconds of fit when the longer formula is prepared again (median of five runs, Appendix~\ref{app:dynam}).
+For a user who fits several models to one event log, statistics computed before can be reused, and the remaining difference between the fit times of \pkg{goldfish} and \pkg{nwdynam} is a factor of about 4 (0.76 against 0.20 seconds); a new effect still has to be prepared.
+\begin{table}[!tb]
+\centering\small
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}\input{tables/dynam_work.tex}}
+\caption{Cost of one complete DyNAM fit per event (median of the fits of the cell; effect set D1): time of the compiled engine of \pkg{goldfish} and of \pkg{nwdynam} in microseconds per event, iterations of \pkg{goldfish}, share of preprocessing in the time of \pkg{goldfish}, and the ratio of the times.}
+\label{tab:dynamwork}
+\end{table}
+
+
+For \pkg{latentnet} a profile of one warm-up and one timed fit of L2 (100 actors) puts 27\% of the time in the compiled sampler and 69\% in the search for starting values (\code{find.mpe}, an \code{optim} whose gradient is evaluated in \proglang{R} by \code{lapply} and \code{sapply} over pieces of the likelihood, 62\% of the total).
+At this size the sampler is therefore not where \pkg{latentnet} loses most of its time.
+To separate the two parts I fitted each network with four lengths of the Markov chain (400 to 12{,}000 iterations, three seeds) and regressed the time on the length (Table~\ref{tab:lsmwork}).
+The intercept, which holds the starting values, the set-up and the processing of the result, is 14 to 21 times larger in \pkg{latentnet} (2.5, 11.3 and 31.8 seconds at 50, 100 and 200 actors against 0.13, 0.53 and 2.2), whereas the cost of 1000 iterations is only 1.6 to 2.4 times larger.
+How the two parts weigh in a fit depends on the length of the chain that the user chooses: the longer the chain, the more the cost per iteration decides.
+The intercept is an extrapolation to a chain of length zero and does not say which step in it is slow; the profile points to the search for starting values in \pkg{latentnet}, which runs a posterior-mode step (\code{find.mpe}) before the sampling; \pkg{nwlsm} starts from a classical multidimensional scaling of the geodesic distances and a logistic regression, and by code reading has no such step.
+\begin{table}[!tb]
+\centering\small
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}\input{tables/lsm_work.tex}}
+\caption{Fixed cost and cost per 1000 MCMC iterations of latent space fits (intercept and slope of the median time over four chain lengths, three seeds, L1 to L3 with 50, 100 and 200 actors), and the ratios \pkg{latentnet}/\pkg{nwlsm}.}
+\label{tab:lsmwork}
+\end{table}
+
+\subsection{Block models: the numerical library} \label{sec:costs-sbm}
+The \proglang{R} block model packages spend most of their time in the BLAS: in sampling profiles of \pkg{sbm} and \pkg{blockmodels} 64 to 73\% of the samples fall in the library with the reference BLAS that \proglang{R} uses by default, and with MKL preloaded \pkg{sbm} and \pkg{blockmodels} (one thread) are 3.2 to 3.4 times faster at 200 actors, which reverses the comparison with \pkg{nwsbm} at that size.
+Users of the block model packages can gain from an optimised library without changing any code, and a comparison that does not state the library can reach the opposite conclusion.
+Counting the work shows a second difference (Table~\ref{tab:sbmwork}; the counts of \pkg{sbm} and \pkg{blockmodels} are identical, one column).
+\pkg{nwsbm} runs 1.4 to 2.1 times as many variational EM iterations as the \proglang{R} packages in a complete fit, because it runs more starts (78 to 80 runs against 42 to 65), and the total fit time per iteration (which includes the other parts of the fit) is 4.6 to 6.2 times lower with the reference BLAS, so that the ratio of the times (2.7 to 4.2) is the product of a lower time per iteration and a larger amount of work.
+Counts come from the entries of the M-step in \pkg{sbm} and \pkg{nwsbm} and from the number of runs of the search (callgrind, three seeds, no warm-up fit); with an optimised BLAS the time per iteration of the \proglang{R} packages falls and the advantage disappears.
+\begin{table}[!tb]
+\centering\small
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}\input{tables/sbm_work.tex}}
+\caption{Work and cost of one complete block model fit with the reference BLAS (median of three seeds): variational EM runs and iterations (R is \pkg{sbm}, and \pkg{blockmodels} has the same counts), time of the fit per iteration in milliseconds and the ratio R/\pkg{nwsbm}. B1 to B4 are the networks of 50, 100, 200 and 300 actors.}
+\label{tab:sbmwork}
+\end{table}
+
+A second choice concerns the search effort.
+The benchmarked release of \pkg{nwsbm} (1.1.0) runs two random starts per number of blocks for the plain one-mode Bernoulli model with up to 500 actors, in addition to spectral, split and merge starts; the other block models run ten.
+On 192 simulated networks with planted blocks, two random starts chose the same number of blocks as 20 starts (the reference) on all of them, at 2.1 times the speed of 20 starts (1.4 times for ten restarts), whereas dropping the merge pass as well (the option \code{fast}, 5.1 times the speed of 20 starts) returned another number of blocks than the 20-start search on three networks and an ICL more than 0.5 lower on five (Appendix~\ref{app:technical}). Compared by the assignment of actors to blocks, with the adjusted Rand index (ARI; 1 means the same partition up to relabelling, 0 the agreement expected by chance) against the 20-start reference, ten starts agreed exactly on all 192 networks and two starts on 191 (minimum ARI 0.970); \code{fast} agreed exactly on 186 and had a minimum ARI of 0.55, on a network with strong block structure (0.80 on the hardest level). The ARI against the planted blocks says little about the settings: none of them recovers the planted partition exactly on 148 to 149 of the 192 networks, and on most networks with mid or weak block structure the model selects one block, so the planted partition cannot be recovered by any of them.
+
+\subsection{Overview, and the time of the Stata programs} \label{sec:statadecomp}
+Figure~\ref{fig:where} gives the overview, with the \proglang{R} program and the \proglang{Stata} program side by side for one cell of each family.
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_where.pdf}
+\caption{Where the time goes in the \proglang{R} and in the \proglang{Stata} program of one model of each family (models in Appendix~\ref{app:fig2}), as a share of the time of the \proglang{R} program. Hatched bars: \proglang{Stata} programs, whose blue part is all the time inside the plug-in calls, so the sides are not like for like; the \proglang{R} bars are shares of profile samples, whereas Table~\ref{tab:dynamwork} gives time shares (Section~\ref{sec:statadecomp}). The hatched blocks include the set-up and the linear algebra that happen inside the plug-in.}
+\label{fig:where}
+\end{figure}
+The components of the \proglang{R} bars come from the preceding sections; for the \proglang{Stata} programs I measured how the time of a fit divides between the compiled plug-in and the code around it.
+A small shim loaded in front of \proglang{Stata} (\code{LD\_PRELOAD}) wraps every plug-in entry point and records the start and end of each call with the monotonic clock, and a one-line plug-in called from the benchmark script marks the start and end of the timed estimation on the same clock; no package was changed.
+The time of a fit then splits into the time before the first plug-in call (parsing the command, building the network, model and design, starting values), the time inside the plug-in, the time between calls (\proglang{Stata} and \proglang{Mata} code such as the optimiser and the updates between sampler calls) and the time after the last call (covariance, results).
+Table~\ref{tab:statadecomp} gives the shares for one or two cells of each family (median of seeds 1 to 3, one pinned core); the total times agree with those of the benchmark to within a few per cent, so the shim does not disturb the timing.
+\begin{table}[!tb]
+\centering\small
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}\input{tables/stata_decomp.tex}}
+\caption{Division of the time of one fit of the \proglang{Stata} programs between the phases around the compiled plug-in: share of the time before the first plug-in call, inside the plug-in, between calls and after the last call (median of three seeds), and the number of plug-in calls.}
+\label{tab:statadecomp}
+\end{table}
+The plug-in dominates in every family: 79 to 87\% of the time of \pkg{nwergm}, 84 to 86\% of that of \pkg{nwsaom}, 90\% for \pkg{nwdynam} on the 20{,}000-event log, 99\% for \pkg{nwlsm} and 97\% for \pkg{nwsbm}.
+What remains is mostly the time between calls (11 to 17\% for \pkg{nwergm}, which runs several sampler calls per fit, and 10 to 12\% for \pkg{nwsaom}) and, on the smallest \pkg{nwdynam} cell, fixed costs before and after the call (16\% and 11\% of 32 milliseconds).
+What the timing establishes is that little time passes before the first plug-in call: 0.6 to 6\% at the sizes of Figure~\ref{fig:where}, and 4\% for the \pkg{nwergm} fit that includes the MPLE; preparation that happens inside the plug-in is part of its share, and I did not separate it.
+I did not separate the linear algebra of the \proglang{Stata} programs: it happens inside the plug-in (and is counted there) or in \proglang{Mata} between the calls, and the figure therefore has no linear-algebra component for them.
+
+\section{Discussion} \label{sec:advice}
+\subsection{Advice for developers of network software}
+Profile preparation and initialisation before the core loop. In two of the five families the largest cost of the \proglang{R} program is not in the estimation loop that one would optimise first: the preprocessing of events in \pkg{goldfish} (99\% of the compiled engine) and the search for starting values in \pkg{latentnet} (69\% at 100 actors). A profile of a complete fit finds these costs; a benchmark of the sampler or optimiser alone does not.
+Measure both work and cost. Counting the proposals, ministeps or events of a fit, and the time or instructions per unit, separates a program that does less from one that does the same more cheaply, and it points at different remedies (Section~\ref{sec:costs-saom}).
+Check whether faster settings give fits of comparable quality. A cheaper search, as in \pkg{nwsbm} (two restarts instead of ten) or in \pkg{latentnet}, has to be validated on hard cases before it becomes a default: the option \code{fast} of \pkg{nwsbm} is 5.1 times as fast as a search with 20 restarts, against 2.1 times for two restarts, but returns a lower ICL or another number of blocks on a few networks (the ARI against the 20-start reference falls to 0.55 on one).
+State the numerical library. For the block models it changes the ranking of the programs; in the cases tested for the other four families it changed the measured time little.
+
+\subsection{Advice for those who benchmark software}
+Pin and state the threads and the cores, and the version of every package.
+Compare at equal quality of the result and report convergence counts and agreement next to the times.
+Do not time output: printing the estimation table inside the timed call can take about as long as a short fit itself.
+Make sure that counters see only the timed work: my first counts of the steps of \pkg{nwergm} were about twice those of an independent count, because the benchmark script ran an untimed warm-up fit of the same model in the same process and my counter saw both fits, and a comparison with an independent count caught the error.
+Test an explanation by giving each program the other's settings before acting on it: my first explanation of the \pkg{ergm} difference, the Monte Carlo defaults, failed this test.
+Expect fixed costs at small sizes, where the smallest ratios occur and the choice of language is immaterial.
+
+\subsection{Limitations} \label{sec:limits}
+The timings come from two desktop computers, one with Linux that is the basis of the paper and one with Windows (Section~\ref{sec:windows}), both with \proglang{Stata} MP, and all fits ran on one thread, except for the thread study of \pkg{nwlsm}; the ratios may differ on other hardware, with several cores or with larger models than those benchmarked.
+I chose the models and the sizes, and the networks are simulated except where stated, so that the ratios describe these cases and not network analysis in general.
+The ratios are not a ranking of the packages: scope, maturity, ecosystem and parallel computing favour the \proglang{R} packages in several respects, and an integrated \proglang{Stata} workflow favours the other side in others.
+
+Some findings are inferences and not tests.
+The fit time per Monte Carlo proposal includes the MPLE and the set-up and is not the cost of a proposal; the cost of a proposal itself is measured only in the kernel experiment.
+The explanations offered for the cost of a proposal in \pkg{ergm} and of a simulation in \pkg{RSiena} are inferences: I did not change either program to test them.
+The kernel experiment for the ERGMs uses a fixed model with 100 actors, and its transfer to the Lazega network is an assumption.
+The starting-value finding for \pkg{latentnet} and the comparison with an optimised linear-algebra library are for one size each, and I did not compare latent positions in the latent space models; the actor assignments of \pkg{nwsbm} were compared with those of the \proglang{R} packages on B1 to B4 only.
+The default search of \pkg{nwsbm} (two random starts instead of ten) applies to the plain one-mode Bernoulli model with up to 500 actors but was validated on networks of 50 to 300 actors; the other block models keep ten starts until a cheaper search has been validated on them.
+Relational event models (\pkg{nwrem} against \pkg{relevent}) were measured only for the first cells and are not part of the paper, and I did not study whether the adaptive sampling rule of \pkg{nwergm} affects the reliability of its estimates in difficult models.
+
+Speed is one dimension among several.
+The \proglang{R} packages are the reference implementations, have a larger community and cover more of the scope of the models than the \proglang{Stata} packages (Table~\ref{tab:coverage}).
+
+\subsection{Summary}
+The \nwc{} packages implement most of the terms of \pkg{ergm} and the effects of \pkg{RSiena}, every effect of \pkg{goldfish} and the common cases of \pkg{latentnet} and of the block model packages, and where the results can be compared they agree with those of the \proglang{R} packages (Section~\ref{sec:results}).
+The time of a fit divides differently in each family: into proposals and the cost of each proposal for the ERGMs, into instructions per simulation for the SAOMs, into preprocessing for the DyNAMs, into the search for starting values for the latent space models and, for the block models, into the numerical library that the \proglang{R} packages use (Section~\ref{sec:costs}).
+Whoever maintains network software can use these measurements to decide what to profile first.
+
+\section{Replication} \label{sec:repro}
+The scripts, the data generators and networks, the raw timings (one row per fit), the record of versions and commit hashes, and the code that builds every table and figure are in the replication archive at \url{https://github.com/thomas-u-grund/nwcommands-speed-replication} (release \code{v1.4}), which is also submitted with the manuscript.
+The archive offers three ways in: a rebuild of all tables, figures and the manuscript from the archived raw timings (\code{replicate.sh}, minutes), the full rerun of the benchmarks (days), and a quick check (\path{scripts/checks/quickcheck.sh}, about one minute on the benchmark machine) that fits one small model per family in both programs with the pinned packages and compares the estimates; the quick check shows that the setup works and is not a benchmark.
+
+\section*{Computational details}
+Results were obtained with \proglang{Stata} 19.5 MP, \proglang{R} 4.6.0 (reference BLAS and LAPACK 3.10), \pkg{ergm} 4.12.0, \pkg{RSiena} 1.6.14 (a development version, newer than the CRAN release), \pkg{goldfish} 1.6.12, \pkg{latentnet} 2.12.0, \pkg{sbm} 1.0.0, \pkg{blockmodels} 1.2.1, \pkg{nwcommands} 3.39.0, \pkg{nwergm} 1.16.1, \pkg{nwsaom} 1.9.2, \pkg{nwdynam} 1.11.2, \pkg{nwlsm} 1.0.6 and \pkg{nwsbm} 1.1.0, on Ubuntu 22.04. The search settings of \pkg{nwsbm} are studied in Appendix~\ref{app:sbm}.
+
+\section*{Conflict of interest}
+The author develops and maintains the \nwc{} packages (\pkg{nwcommands}, \pkg{nwergm}, \pkg{nwsaom}, \pkg{nwdynam}, \pkg{nwlsm}, \pkg{nwsbm}) that are benchmarked in this paper, and is not an author of the \proglang{R} packages with which they are compared (\pkg{ergm}, \pkg{RSiena}, \pkg{goldfish}, \pkg{latentnet}, \pkg{sbm}, \pkg{blockmodels}).
+The author chose the models, data sets and settings and ran all benchmarks.
+The author has a contract with Stata Press for a forthcoming book on these commands, \textit{Network Analysis with Stata}, and companion manuscripts on \pkg{nwergm} and \pkg{nwsaom} are under review at the \textit{Stata Journal}; Stata Press and the \textit{Stata Journal} are published by StataCorp.
+To make the comparison checkable, the replication archive contains the raw timings of every fit, the scripts and the exact software versions, and the paper reports the cases in which the \proglang{R} packages are faster.
+
+\section*{Funding}
+The author received no financial support for the research, authorship or publication of this article.
+
+\bibliography{refs}
+
+\appendix
+\section{Technical analysis} \label{app:technical}
+This appendix gives the evidence for Section~\ref{sec:costs}.
+Findings from reading code are labelled as such; every number is from the runs of this study.
+
+\subsection{ergm: a cheaper Monte Carlo step} \label{app:ergm}
+Both programs run a Metropolis--Hastings sampler in compiled code (I read the source of the plug-in of \pkg{nwergm}, and the profile of \pkg{ergm} shows its sampler functions).
+The candidates for a speed difference are then the Monte Carlo settings, the number of steps, the cost of a step, the log-likelihood evaluation and overhead outside the sampler.
+I tested them in turn. Both the number of steps and the cost of a step contribute.
+The programs differ in their defaults: \pkg{ergm} sets the burn-in in proportion to the interval (for the largest model 524{,}288 steps of burn-in and an interval of 16{,}384), \pkg{nwergm} starts at a burn-in of 16{,}384 and adapts the interval during the fit.
+Giving each program the other's starting settings did not remove the difference (Table~\ref{tab:ergmeq}): with the settings of \pkg{ergm}, \pkg{nwergm} still needed less time than \pkg{ergm} on all five models (by factors of 1.4 to 3.8), and \pkg{ergm} at the settings of \pkg{nwergm} remained slower than \pkg{nwergm} at its own (by factors of 2.1 to 7.7).
+The settings do change the times, most on E8, where \pkg{nwergm} needs three times as long with the settings of \pkg{ergm} (2.78 against 0.93 seconds); because the numbers of iterations also vary between repeats, I do not interpret the single cells further.
+\begin{table}[!tb]
+\centering\small
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}\input{tables/ergm_eq.tex}}
+\caption{Equalised Monte Carlo settings (\pkg{nwergm} 1.16.1 and \pkg{ergm} 4.12.0; median seconds of three repeats, idle machine). ``Ergm's settings'' gives \pkg{nwergm} the burn-in, interval and sample size that \pkg{ergm} ended with in the main run; ``nwergm's settings'' gives \pkg{ergm} a burn-in of 16{,}384, an interval of 1024 and the median sample size of \pkg{nwergm}.}
+\label{tab:ergmeq}
+\end{table}
+The maximum pseudolikelihood fit, which is also the starting value of every MCMLE fit, goes the other way: run alone on E4 to E8, it was faster in \pkg{ergm} than in \pkg{nwergm} on each of the five models, by factors of 1.1 to 3.3.
+A profile of \pkg{ergm} on two models puts 73 and 84\% of its time inside compiled code (Figure~\ref{fig:compiled}, the 500-actor undirected and the sparse 1000-actor models); the overhead of \proglang{R} cannot explain a factor of 3 to 5.
+For the step counts of Section~\ref{sec:costs-ergm} I checked the counting method on the 30-actor directed and the 100-actor undirected models (three seeds each): the proposal function of the default sampler of \pkg{ergm} (\code{Mp\_SPDyad}) is called exactly as often as the counted steps, and that of \pkg{nwergm} (\code{propose\_spdyad}) within 0.4\% (263{,}168 calls against 262{,}144 steps).
+Without the evaluation of the log likelihood \pkg{nwergm} takes 0.61 to 1.4 times as many steps as \pkg{ergm}.
+The fit time per step, which includes the pseudolikelihood fit and the set-up (Table~\ref{tab:mcsteps}), is 0.56 to 1.54 microseconds for \pkg{ergm} and 0.17 to 0.46 for \pkg{nwergm}, a ratio of 2.0 to 4.3.
+In the sampling profile of \pkg{ergm} on the sparse 1000-actor model, 23\% of all samples fall in one hash-table look-up of the dyad cache (\code{kh\_get\_StrictDyadMapUInt}) and a further 26\% in edge-tree functions; the plug-in of \pkg{nwergm} spends its time in counters of common neighbours and the kernel of the weighted terms.
+To measure the kernels in isolation I timed simulation from a fixed model (100 actors, undirected, from an empty start, 20 networks) at three intervals and took the slope, which is the cost of one step without set-up (\code{simulate} of \pkg{ergm} 4.12.0 against the native simulation of \pkg{nwergm} 1.16.1; median of three repeats, one pinned core): 0.38 against 0.24 microseconds for edges alone, 0.43 against 0.28 with two-stars, 0.42 against 0.26 with geometrically weighted degrees, 0.51 against 0.26 with triangles and 1.01 against 0.50 with geometrically weighted edgewise shared partners, so the kernel of \pkg{nwergm} is 1.5 to 2.0 times faster per step. The result does not depend on how the draws are returned: with the draws stored as networks, or only their statistics, the times agree to within 3\% for both programs. On a second machine (Windows 11, one logical processor, \pkg{nwergm} 1.16.1 with statistics as output, three repeats) the factors were 1.6 for edges, 1.5 for triangles and 1.7 for geometrically weighted edgewise shared partners.
+The factor in complete fits (2.0 to 4.3 per step) is of the same order, with larger values on models for which the time of the fit includes more set-up.
+I counted the instructions of one step in the same simulation experiment with callgrind (two runs with intervals of 2000 and 102{,}000, difference divided by the 1.9 million extra steps; Section~\ref{sec:costs-ergm}): the difference in time is not a difference in the number of instructions, in contrast to the \pkg{nwsaom} comparison.
+The cache and branch simulation of callgrind, which is a model and not a hardware counter, points at branches: per step it counts 57 mispredicted conditional branches in \pkg{ergm} against 24 in \pkg{nwergm} with edges alone and 136 against 31 with weighted shared partners, concentrated in the update of the dyad map (\code{IncUDyadMapUInt}), the shared-partner calculation (\code{espUTP\_gw\_calc}, \code{u\_\_utp\_wtnet}) and the dyad proposal (\code{Mp\_SPDyad}); the simulated number of first-level cache misses per step is smaller in \pkg{ergm} (5 against 21 with edges, 37 against 43 with shared partners), so cache misses do not account for the timing advantage of \pkg{nwergm}, and the last-level cache misses are close to zero in both at 100 actors.
+At roughly 15 to 20 cycles per misprediction, the difference in mispredictions (33 and 106 per step) accounts for about 0.1 and 0.3 to 0.4 microseconds at the clock rate of this machine, against measured differences of 0.14 and 0.52.
+The penalty per misprediction is an assumed value, not one measured on this machine, so this calculation gives only a sense of scale. I read the branch counts as an indication, not a proof: the simulated predictor is not that of the processor, and I did not change either program.
+
+\subsection{RSiena: a cheaper simulation step} \label{app:saom}
+This part adds to Section~\ref{sec:costs-saom} how the cost of a simulation was measured and where the instructions are spent.
+In the simulation calls counted with a debugger on five models (three seeds each), \pkg{RSiena} makes a median of 1763 to 3007 calls per fit, 1000 of them in phase 3, and \pkg{nwsaom} a median of 570 to 1960 plug-in calls; the number of plug-in calls does not depend on the length of phase 3, which runs in batches, and the count refers essentially to the steps of phase 2, which calls the plug-in once per step.
+I measured the cost of one simulation as the slope of the fit time over the length of phase 3 (100 to 2000 simulations at the same seed; Table~\ref{tab:saomcost}); model S8 is the cheapest, at 0.33 milliseconds in \pkg{RSiena}.
+When the number of effects rises from two to nine (Table~\ref{tab:saomseries}), the cost per simulation rises from 1.21 to 3.54 milliseconds in \pkg{RSiena} and from 0.27 to 1.05 in \pkg{nwsaom}.
+Counting the steps of the simulated process in \pkg{RSiena} (returned chains, 200 simulations per model) gives 508 to 591 ministeps per simulation on these models (two periods of 50 actors), so a ministep costs \pkg{RSiena} 2.4 microseconds with two effects and 6.5 with nine.
+
+Sampling profiles cannot separate the number of instructions from the speed at which they run, so I counted instructions exactly with an instruction-level simulator (callgrind, run on the same seed with a final phase of 20 and of 220 simulations; the difference of the two runs, divided by 200, is the cost of one phase-3 simulation and cancels everything else; Table~\ref{tab:cg}).
+The ministeps are the calls of the function that evaluates all alternatives of the acting actor in \pkg{nwsaom} and of the probability function in \pkg{RSiena}.
+The exponential function takes 1.2 to 1.4 million instructions per simulation in both programs, one call per alternative of each ministep, so that the difference lies in the rest, which is 5.3 and 3.9 times larger in \pkg{RSiena} with two and nine effects.
+The accessors that \pkg{RSiena} calls several times per alternative include \code{DependentVariable::stepType}, \code{Function::rEffects}, \code{EpochSimulation::pModel}, \code{Model::needChangeContributions} and \code{Network::n} (129{,}000 calls of \code{stepType} per simulation on the small model), and functions of the effect classes are called once per alternative and effect (25{,}000 calls of \code{ReciprocityEffect::calculateContribution} per simulation).
+The three passes over the alternatives are \code{calculateTieFlipContributions}, \code{calculateTieFlipProbabilities} and \code{accumulateScores} (12\%, 18\% and 8\% of the instructions with two effects, 11\%, 14\% and 13\% with nine); \pkg{nwsaom} evaluates the alternatives in \code{eval\_network\_alternatives\_l} (25\% and 49\% of the instructions, with the loop over the ministeps, \code{simulate\_period}, taking 40\% and 33\%).
+Outside its own code, \pkg{RSiena} spends its instructions in the memory allocator, the dynamic cast, the \proglang{R} test for missing values (\code{R\_IsNaN}, 53{,}000 calls per simulation with two effects) and the maths library.
+Per added effect, a ministep costs \pkg{RSiena} about 8{,}800 instructions and \pkg{nwsaom} about 2{,}500.
+I did not change either program to test whether these differences account for the gap.
+\begin{table}[!tb]
+\centering\small
+\input{tables/cg_saom.tex}
+\caption{Exact instruction counts of one phase-3 simulation (callgrind; seed 1; Glasgow waves), from the difference of runs with a final phase of 20 and of 220 simulations.}
+\label{tab:cg}
+\end{table}
+
+\begin{table}[!tb]
+\centering\small
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}\input{tables/saom_cost.tex}}
+\caption{Cost of one phase-3 simulation (milliseconds; median of three seeds) and time of phases 1 and 2.}
+\label{tab:saomcost}
+\end{table}
+
+\begin{table}[!tb]
+\centering\small
+\input{tables/saom_series.tex}
+\caption{Cost of one phase-3 simulation (milliseconds; slope over 100 to 2000 simulations, median of three seeds) for models with an increasing number of effects on the three Glasgow waves; the default model of \pkg{RSiena} already contains reciprocity.}
+\label{tab:saomseries}
+\end{table}
+
+\subsection{goldfish: interpreted overhead in an event loop} \label{app:dynam}
+{\sloppy
+The preprocessing of \pkg{goldfish} updates the statistics event by event in \proglang{R} (code reading, \code{functions\_\allowbreak preprocessing.R}, version 1.6.12): for every event, and every effect that the event affects, the loop looks up the data objects by name, classifies them, builds an argument list and dispatches the update function dynamically.
+I measured the consequence.
+Preprocessing takes a median of 99\% (range 81 to 100\%) of the time of the compiled engine, so the compiled estimation itself is nearly free; the time grows in proportion to the number of events (slope 0.99 on a log--log scale from 200 to 5000 events) and hardly with the number of actors (slope at most 0.03 from 20 to 100 actors at 5000 events), which is the signature of per-event interpreter overhead.
+A profile (\code{Rprof}) puts 98\% of the time in \code{preprocess}, and within it \code{data.\allowbreak frame} (32\% of the total), \code{[.\allowbreak data.\allowbreak frame} (18\%), \code{\%in\%} (10\%) and \code{deparse} (10\%): the time goes into creating and subsetting data frames, matching names and deparsing expressions inside the loop.
+}
+\pkg{nwdynam} computes the same updates inside the plug-in.
+
+
+
+Reuse of preprocessed statistics (Section~\ref{sec:costs-prep}) was measured in one R process per repeat, after an untimed warm-up fit on 200 events, with the compiled engine of \pkg{goldfish} 1.6.12 on one pinned core: a fit from scratch 26.43 seconds, preprocessing alone (\code{preprocessingOnly = TRUE}) 25.72, a fit with \code{preprocessingInit} 0.76 (0.755 to 0.762), and the longer formula with one added effect, prepared from the preprocessing of the shorter one by \code{preprocessingInit}, 2.00 seconds including the fit, with estimates identical to those of a fit that prepares everything (26.20 seconds of preparation and 0.88 seconds of fit for the longer formula from scratch).
+The script is \code{scripts/checks/gf\_cache.R} and the results are in \code{results/gfcache.txt}.
+
+\subsection{latentnet: starting values} \label{app:lsm}
+A profile of one warm-up and one timed fit of L2 shows that \pkg{latentnet} spends 27\% of its time in the compiled sampler (\code{ergmm.MCMC.C}) and 69\% in the search for starting values (\code{find.mpe}: an \code{optim} whose gradient is evaluated in \proglang{R} by \code{lapply} and \code{sapply} over pieces of the likelihood, 62\% of the total).
+The sampler is therefore not where \pkg{latentnet} loses most of its time at this size.
+\pkg{nwlsm} has no posterior-mode step before the sampling (code reading, no run). Both programs tune the step sizes of the sampler in pilot runs, with different code, and I did not compare the acceptance rates.
+
+
+The sampler of \pkg{nwlsm} can use several threads for one chain, but the gain is small (Table~\ref{tab:lsmthr}): four threads reduce the time of one thread by 15\% for L3 (200 actors), and eight threads or the default of all logical processors do no better; the effective sample size is identical at every thread count.
+With the default number of threads the speed-up over \pkg{latentnet} for L3 is 4.1 instead of 3.6 with one thread.
+\begin{table}[!tb]
+\centering\small
+\input{tables/lsm_threads.tex}
+\caption{\pkg{nwlsm} 1.0.6 for L3, one chain: median seconds of five fits for threads 1, 2, 4, 8 (pinned to that many physical cores) and the default (all 20 logical processors).}
+\label{tab:lsmthr}
+\end{table}
+
+
+\subsection{nwsbm: search settings} \label{app:sbm}
+I generated 192 undirected networks with planted blocks of nearly equal size, which differ by at most one actor (script \code{gen\_sbm\_grid.R}): 50, 100, 200 and 300 actors, two, three, four or six blocks, four contrasts between the density within and between blocks (0.30 and 0.04, 0.20 and 0.08, 0.15 and 0.09, 0.25 and 0.08) and three networks per cell.
+Each network was fitted (seed 1, up to ten blocks) with \code{restarts(2)}, which is the default for these networks, with \code{fast} and with \code{restarts(20)}, which is the reference; ten restarts were run in a second pass, in turn with the reference, and are compared with the reference of that pass (Table~\ref{tab:sbmgrid}).
+\begin{table}[!tb]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Setting & Same blocks & ICL lower (largest loss) & Speed-up\\
+\midrule
+ten restarts & 192 of 192 & 0 & 1.4\\
+\code{restarts(2)} (default) & 192 of 192 & 0 & 2.1\\
+\code{fast} & 189 of 192 & 5 (10.1) & 5.1\\
+\bottomrule
+\end{tabular}
+\caption{Search settings of \pkg{nwsbm} on 192 simulated networks with planted blocks, against 20 restarts (the reference): networks on which the setting chose the same number of blocks as the reference; networks on which its ICL was more than 0.5 lower than that of the reference (largest loss in parentheses); median speed-up (time of the reference divided by time of the setting). By size, \code{fast} chose the reference number of blocks on 46 of 48 networks with 50 actors, 48 of 48 with 100, 48 of 48 with 200 and 47 of 48 with 300; \code{restarts(2)} on all 48 at every size.}
+\label{tab:sbmgrid}
+\end{table}
+
+\subsection{Compiled code in the R programs}
+Figure~\ref{fig:compiled} shows how much of the \proglang{R} programs' time is spent in compiled code, which already separates the cases.
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_compiled_share.pdf}
+\caption{Share of the time of the \proglang{R} program spent in compiled code (self time of \code{.Call} and \code{.C} in an \code{Rprof} profile). For \pkg{goldfish} the bar is the upper bound given by its \proglang{R} preprocessing.}
+\label{fig:compiled}
+\end{figure}
+
+
+
+\section{Models and full tables} \label{app:tables}
+\subsection{Specification of the models}
+The names are those used in the tables.
+{\small
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{L{1.6cm}L{5.4cm}L{6.2cm}}
+\caption{Specification of the ERGM benchmark models E1 to E8.}\label{tab:specE}\\
+\toprule
+Name & Network & Terms\\
+\midrule
+\endfirsthead
+\toprule
+Name & Network & Terms\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+E1 & simulated, directed, 30 actors & edges, mutual\\
+E2 & simulated, directed, 100 actors, a group attribute & edges, mutual, nodematch(group)\\
+E3 & simulated, undirected, 100 actors & edges, gwesp(0.5)\\
+E4 & simulated, undirected, 500 actors, a group attribute & edges, nodematch(group), gwesp(0.5)\\
+E5 & simulated, directed, 1000 actors, a group attribute & edges, mutual, nodematch(group)\\
+E6 & simulated, undirected, sparse, 1000 actors & edges, gwesp(0.5), gwnsp(0.5)\\
+E7 & advice among the 71 lawyers of a law firm, directed & edges, mutual, nodematch(office), nodematch(practice), nodeofactor(status), nodeifactor(status), gwesp(0.5)\\
+E8 & friendships among 205 students of the Faux Mesa High school, undirected & edges, nodematch(grade), nodematch(race), gwesp(0.25)\\
+\end{longtable}
+}
+The Glasgow data are the friendship network and the alcohol and smoking behaviour of 50 pupils, observed in three waves, that ship with \pkg{RSiena}; models for two waves use the first two.
+Effects are named as in \pkg{RSiena}: outdegree (density), reciprocity, gwesp (with parameter 0.69), in-degree popularity and out-degree activity (square-root versions), same smoking and the ego, alter and similarity effects of alcohol; behaviour effects are the linear and quadratic shape and the average alter (or average similarity) effect.
+{\small
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{L{1.9cm}L{11.5cm}}
+\caption{Specification of the SAOM benchmark models S1 to S27.}\label{tab:specS}\\
+\toprule
+Model & Data and effects\\
+\midrule
+\endfirsthead
+\toprule
+Model & Data and effects\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+S1 & Glasgow, two waves: outdegree, reciprocity\\
+S2 & Glasgow: S1 and gwesp\\
+S3 & S2 and same smoking\\
+S4 & S2 and in-degree popularity, out-degree activity\\
+S5 & S2 and the ego, alter and similarity effects of alcohol\\
+S6 & S2, estimated by the unconditional method of moments\\
+S7 & friendships in either direction (undirected), two waves: degree\\
+S8 & S7 with the joint tie-change mechanism of two actors\\
+S9 & co-evolution of friendship and alcohol use: S2, behavioural similarity, linear and quadratic shape, average alter\\
+S10 & co-evolution of friendship and smoking: S2, behavioural similarity, linear and quadratic shape, average similarity\\
+S11 & as S9 for two waves, with linear shape and average alter\\
+S12--S14 & networks of 100, 200 and 500 pupils built from copies of the Glasgow data, three waves: outdegree, reciprocity, gwesp\\
+S15 & 200 pupils built from the Glasgow data with alcohol co-evolution: S13 effects, behavioural similarity, linear and quadratic shape, average alter\\
+S16 & Glasgow, network effects only: outdegree, reciprocity, gwesp, transitive reciprocated triplets, in-degree and out-degree popularity, same smoking, ego, alter and similarity of alcohol\\
+S17 & the network effects of S16 with alcohol co-evolution\\
+S18 & undirected, two waves: degree, gwesp, same smoking, similarity of alcohol\\
+S19--S20 & 200-pupil versions of S16 and S17\\
+S21 & two-mode network (40 actors, 20 events), three waves: outdegree, in-degree popularity, 4-cycles; unconditional\\
+S22 & two-mode network as S21 with further structural effects (out-degree activity, isolates)\\
+S23 & two networks of the same pupils at once, with reciprocity in each and a cross-network effect\\
+S24 & the two networks of S23 with smoking behaviour\\
+S25 & the two networks with smoking behaviour and cross-effects between network and behaviour\\
+S26 & two undirected networks with a cross-network effect\\
+S27 & Glasgow: gwesp, reciprocity and effects that combine covariates with triadic and activity structure\\
+\end{longtable}
+}
+D1, D2, D3, D4 and D5 are the effect sets described in Section~\ref{sec:dynam}; the event logs have 200, 1000, 5000 or 20{,}000 events among 20, 30, 50 or 100 actors, and the actor covariates are a group (for the same-group effect) and a numeric attribute.
+
+\Needspace{8\baselineskip}
+The latent space models L1 to L3 and the block models B1 to B4 are simulated undirected networks:
+\begin{center}\small
+\begin{tabular}{L{1.6cm}L{5.4cm}L{6.2cm}}
+\toprule
+Model & Network & Fit\\
+\midrule
+L1, L2, L3 & 50, 100 and 200 actors, $\mathrm{logit}\, p_{ij} = 1 - d_{ij}$, positions from a bivariate normal distribution & two latent dimensions, 1000 retained draws after a burn-in of 2000, thinning 10\\
+B1 to B4 & 50, 100, 200 and 300 actors, three planted blocks of nearly equal size, density 0.30 within and 0.04 between blocks & Bernoulli block model, up to ten blocks, number of blocks chosen by the ICL\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{14\baselineskip}
+\subsection{The models of Figure 2} \label{app:fig2}
+\begin{center}\small
+\begin{tabular}{L{2.0cm}L{3.0cm}L{4.4cm}L{3.9cm}}
+\toprule
+Family & Model & Data and terms & Programs\\
+\midrule
+ERGM & E6 & simulated undirected sparse network of 1000 actors; edges, gwesp(0.5), gwnsp(0.5) & \pkg{ergm} 4.12.0, \pkg{nwergm} 1.16.1\\
+SAOM & S16 & Glasgow data, 50 pupils, network effects only (S16 in the table above) & \pkg{RSiena} 1.6.14, \pkg{nwsaom} 1.9.2\\
+DyNAM & D1 with 20{,}000 events among 100 actors & simulated event log; choice model with repetition, reciprocity and in-degree & compiled engine of \pkg{goldfish} 1.6.12, \pkg{nwdynam} 1.11.2\\
+Latent space & L2, 100 actors & simulated undirected network, logit $p_{ij} = 1 - d_{ij}$; two latent dimensions, 1000 retained draws after a burn-in of 2000 and thinning 10 & \pkg{latentnet} 2.12.0, \pkg{nwlsm} 1.0.6, one thread\\
+Block model & B3, 200 actors & simulated undirected network, three planted blocks of nearly equal size, density 0.30 within and 0.04 between blocks & \pkg{sbm} 1.0.0, \pkg{nwsbm} 1.1.0, reference BLAS\\
+\bottomrule
+\end{tabular}
+\end{center}
+The shares of the \proglang{R} programs come from the profiles and timings of Sections~\ref{sec:costs-ergm} to~\ref{sec:costs-sbm}, the shares of the \proglang{Stata} programs from Table~\ref{tab:statadecomp}; each \proglang{Stata} bar is scaled by the ratio of the two times in the same cell (Table~\ref{tab:summary} and the tables of Section~\ref{sec:results}).
+
+\subsection{Full tables}
+
+\begin{table}[h!]
+\centering\scriptsize
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}\input{tables/dynam.tex}}
+\caption{\pkg{nwdynam} against \pkg{goldfish} (three engines; ``gather'' is the engine \code{gather\_compute}): median seconds of up to five fits and ratios of each \pkg{goldfish} engine to \pkg{nwdynam}; all cells. Three fits of each \pkg{goldfish} engine did not converge, all in the largest cell of D4; \pkg{nwdynam} reports no convergence criterion.}
+\label{tab:dynam}
+\end{table}
+\end{document}

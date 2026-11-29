@@ -1,0 +1,13 @@
+# package tests on the release trees (nwcommands 3.39.0, nwsaom 1.9.2, nwdynam 1.11.2), run 2026-11-27, result lines only
+## nwsaom cscripts/test_nwsaom_r1614.do (WXZX, XWX, WXX, toU, covariate x network effects)
+PASS r1614 cross-network statistics
+PASS r1614 covariates of the events
+PASS r1614 more events than actors
+PASS r1614 refusals
+PASS r1614 dyadx
+PASS r1614 dyadx refusals
+PASS r1614 degree effects
+## nwdynam cscripts/test_nwdynam_ado.do (includes submodel(choice_coordination) incl. refusal on a directed network)
+ALL TESTS PASSED
+## nwdynam cscripts/test_nwdynam_plugin_coord.do
+PASS: plugin choice_coordination equals the Mata reference

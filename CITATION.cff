@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this archive, please cite the paper and this repository."
+title: "Replication archive: Network Models in Stata with nwcommands"
+type: software
+authors:
+  - family-names: Grund
+    given-names: Thomas U.
+    affiliation: "Institute of Sociology, RWTH Aachen University"
+    orcid: "https://orcid.org/0000-0001-6751-5429"
+license: GPL-3.0-only
+repository-code: "https://github.com/thomas-u-grund/nwcommands-replication"

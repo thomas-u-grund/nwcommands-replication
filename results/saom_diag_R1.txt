@@ -1,0 +1,18 @@
+model R1 seed 1 
+fit seconds (with tracing/profiling) 8.32; simstats0c calls 2148; seconds inside simstats0c 8.08 (97%); ms per call 3.760
+ans$n = 2148  tconv.max = 0.1670097 
+by.self top 12 (seconds):
+                        self.time self.pct total.time total.pct
+".Call"                      7.90    94.27       7.90     94.27
+"doIterations"               0.11     1.31       4.28     51.07
+"gc"                         0.06     0.72       0.06      0.72
+"doPhase1or3Iterations"      0.04     0.48       3.96     47.26
+"colSums"                    0.04     0.48       0.05      0.60
+"ifelse"                     0.03     0.36       0.03      0.36
+"x$FRAN"                     0.02     0.24       7.98     95.23
+".doTrace"                   0.02     0.24       0.05      0.60
+"eval"                       0.02     0.24       0.05      0.60
+"Report"                     0.02     0.24       0.02      0.24
+"sys.call"                   0.02     0.24       0.02      0.24
+"[["                         0.01     0.12       0.04      0.48
+simulation only: 200 sims 7.396 s, 1000 sims 10.456 s -> 3.825 ms per simulation (slope)

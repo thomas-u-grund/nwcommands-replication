@@ -1,0 +1,6 @@
+sbm_ari.csv: ARI/NMI of each nwsbm setting's partition vs the 20-start reference (same version) and vs planted blocks (z_i = (i-1) mod K + 1); 192 networks (data/sbmgrid, gen_sbm_grid.R seed 20261122) x {default, fast, restarts(2), restarts(20)} x nwsbm {v102, v110}.
+sbm_ari_summary.txt: medians, minima, counts with ARI<1 (overall and by signal level).
+sbm_ari_raw/memb_<v>.csv.gz: actor-to-block memberships of every fit (file,opt,actor,block,Q,ICL,secs).
+Commands: scripts/run_sbm_ari.sh v102 scr/nw4b/nwsbm ; scripts/run_sbm_ari.sh v110 scr/nw8b/nwsbm  (do-file scripts/sbm_ari_grid.do: nwsbm bnet, maxblocks(10) seed(1) nodisplay generate(blk) replace <opt>; taskset -c 4, set processors 1, one warm-up fit); then python3 -I scripts/sbm_ari.py
+Versions: v102 = nwsbm v1.0.2-1-ga866720 (as in sbm_grid.txt); v110 = nwsbm v1.1.0 (default 2 restarts); nwcommands = scr/nw4 (as sbm_grid.sh); Stata MP 19.5; Python 3.11.4.
+Note: secs in the raw files are from a run that also writes memberships; timings are not those of sbm_grid.txt. Q=1 fits have ARI 0 against any planted partition with K>1.

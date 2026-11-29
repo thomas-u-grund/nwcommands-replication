@@ -1,0 +1,10 @@
+blocks() and maxblocks() cannot be combined
+invalid syntax
+
+. di "A rc " _rc
+A rc 198
+
+. capture noisily nwsbm bnet, seed(1) nodisplay blocks(3)
+
+. di "B rc " _rc " Q " e(Q)
+B rc 0 Q 3

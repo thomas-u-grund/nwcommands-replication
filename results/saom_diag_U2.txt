@@ -1,0 +1,18 @@
+model U2 seed 1 
+fit seconds (with tracing/profiling) 0.65; simstats0c calls 1763; seconds inside simstats0c 0.50 (76%); ms per call 0.282
+ans$n = 1763  tconv.max = 0.02015647 
+by.self top 12 (seconds):
+                        self.time self.pct total.time total.pct
+".Call"                      0.48    67.61       0.48     67.61
+"gc"                         0.06     8.45       0.06      8.45
+"doIterations"               0.03     4.23       0.27     38.03
+"colSums"                    0.03     4.23       0.03      4.23
+"x$FRAN"                     0.01     1.41       0.54     76.06
+"doPhase1or3Iterations"      0.01     1.41       0.36     50.70
+"eval.parent"                0.01     1.41       0.03      4.23
+"eval"                       0.01     1.41       0.02      2.82
+"$"                          0.01     1.41       0.01      1.41
+"dots.or.missing"            0.01     1.41       0.01      1.41
+"gsub"                       0.01     1.41       0.01      1.41
+"ifelse"                     0.01     1.41       0.01      1.41
+simulation only: 200 sims 0.300 s, 1000 sims 0.553 s -> 0.316 ms per simulation (slope)

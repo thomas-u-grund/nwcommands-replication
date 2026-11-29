@@ -1,0 +1,63 @@
+## dynam: new rows=584 (old 584), status={'ok': 584}
+   converged=0 (new): ['R1i_e20000_n100/gf_default#1', 'R1i_e20000_n100/gf_default_c#1', 'R1i_e20000_n100/gf_gather#1']
+   matched cell/impl/rep: estimates+SE byte-identical 584, differ 0; converged flag same 584, differ 0; unmatched/non-ok 0
+   cell/impl medians moving >10% vs old: 0 of 120
+      of which nw* implementations: 0, comparison programs (R side): 0
+
+## saom_main: new rows=184 (old 184), status={'ok': 183, 'timeout': 1}
+   converged=0 (new): ['C2/nwsaom#4', 'R2/RSiena#3', 'R4/RSiena#1', 'R5/RSiena#2']
+   matched cell/impl/rep: estimates+SE byte-identical 183, differ 0; converged flag same 183, differ 0; unmatched/non-ok 1
+   cell/impl medians moving >10% vs old: 29 of 39
+      of which nw* implementations: 12, comparison programs (R side): 17
+
+## saom_extra: new rows=80 (old 80), status={'ok': 80}
+   converged=0 (new): ['X1/RSiena#2', 'X1/RSiena#3', 'X1/RSiena#4', 'X1/RSiena#5', 'X3/nwsaom#3', 'X4/RSiena#5', 'X5/RSiena#5']
+   matched cell/impl/rep: estimates+SE byte-identical 80, differ 0; converged flag same 80, differ 0; unmatched/non-ok 0
+   cell/impl medians moving >10% vs old: 16 of 16
+      of which nw* implementations: 8, comparison programs (R side): 8
+
+## ergm: new rows=160 (old 160), status={'ok': 160}
+   converged=0 (new): []
+   matched cell/impl/rep: estimates+SE byte-identical 160, differ 0; converged flag same 160, differ 0; unmatched/non-ok 0
+   cell/impl medians moving >10% vs old: 12 of 32
+      of which nw* implementations: 5, comparison programs (R side): 7
+
+## lsm: new rows=30 (old 30), status={'ok': 30}
+   converged=0 (new): []
+   matched cell/impl/rep: estimates+SE byte-identical 30, differ 0; converged flag same 30, differ 0; unmatched/non-ok 0
+   cell/impl medians moving >10% vs old: 0 of 6
+      of which nw* implementations: 0, comparison programs (R side): 0
+
+## sbm: new rows=60 (old 60), status={'ok': 60}
+   converged=0 (new): []
+   matched cell/impl/rep: estimates+SE byte-identical 58, differ 2; converged flag same 60, differ 0; unmatched/non-ok 0
+   max relative difference (est/SE) by impl where different: {'nwsbm': '3.58e-07'}
+     DIFF ('est', ('sbm_n50', 'nwsbm', '2'), 2.1858949035314164e-07)
+     DIFF ('est', ('sbm_n50', 'nwsbm', '5'), 3.5848689266710767e-07)
+   cell/impl medians moving >10% vs old: 5 of 12
+      of which nw* implementations: 4, comparison programs (R side): 1
+
+## sbm_optblas: new rows=60 (old 60), status={'ok': 60}
+   converged=0 (new): []
+   matched cell/impl/rep: estimates+SE byte-identical 58, differ 2; converged flag same 60, differ 0; unmatched/non-ok 0
+   max relative difference (est/SE) by impl where different: {'nwsbm': '3.58e-07'}
+     DIFF ('est', ('sbm_n50', 'nwsbm', '2'), 2.1858949035314164e-07)
+     DIFF ('est', ('sbm_n50', 'nwsbm', '5'), 3.5848689266710767e-07)
+   cell/impl medians moving >10% vs old: 11 of 12
+      of which nw* implementations: 4, comparison programs (R side): 7
+
+
+# Ratio table: median(comparison program) / median(nw*) per cell; 'x' = nw* faster
+study / comparison program | cells | old geomean | new geomean | old min-max | new min-max | cells moving >10%
+dynam / gf_default | 30 | 178.36 | 172.96 | 14.24-1133.26 | 13.82-1087.10 | 1
+dynam / gf_default_c | 30 | 62.82 | 60.94 | 7.58-242.35 | 7.35-243.24 | 0
+dynam / gf_gather | 30 | 62.53 | 60.76 | 7.58-242.65 | 7.35-242.35 | 0
+ergm / ergm | 8 | 4.64 | 4.61 | 3.17-6.15 | 2.73-6.75 | 5
+ergm / ergm_noll | 8 | 3.81 | 3.88 | 2.48-6.09 | 2.71-5.67 | 4
+lsm / latentnet | 3 | 6.12 | 5.86 | 5.39-7.17 | 5.33-6.32 | 1
+saom_extra / RSiena | 8 | 2.90 | 2.90 | 1.66-5.42 | 1.75-5.12 | 0
+saom_main / RSiena | 19 | 5.01 | 4.95 | 2.91-9.70 | 2.99-10.25 | 3
+sbm / blockmodels | 4 | 2.33 | 3.39 | 1.81-2.64 | 2.95-4.17 | 4
+sbm / sbm | 4 | 2.37 | 3.43 | 1.86-2.73 | 2.72-4.39 | 4
+sbm_optblas / blockmodels | 4 | 1.37 | 2.03 | 0.89-2.03 | 1.51-2.87 | 4
+sbm_optblas / sbm | 4 | 1.35 | 1.93 | 0.85-2.03 | 1.51-2.47 | 4

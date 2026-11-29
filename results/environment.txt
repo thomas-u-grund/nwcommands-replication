@@ -1,0 +1,27 @@
+date: So 22. Nov 07:52:00 CET 2026
+kernel: Linux Server-Methoden 6.5.0-21-generic #21~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Feb  9 13:32:52 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+CPU(s):                             20
+Model name:                         12th Gen Intel(R) Core(TM) i7-12700K
+Thread(s) per core:                 2
+CPU max MHz:                        5000,0000
+L2 cache:                           12 MiB (9 instances)
+L3 cache:                           25 MiB (1 instance)
+governor: powersave no_turbo=0
+mem: Mem:             125           4           4           0         115         119
+Stata: 
+R version 4.6.0 (2026-04-24) 
+                                              BLAS 
+"/usr/lib/x86_64-linux-gnu/blas/libblas.so.3.10.0" 
+ergm 4.12.0 
+RSiena 1.6.14 
+relevent 1.2.1 
+goldfish 1.6.12 
+network 1.20.0 
+statnet.common 4.13.0 
+Rcpp 1.1.2 
+RcppArmadillo 15.6.2.1 
+nwcommands 1665ec30 v3.34.0-9-g1665ec30
+nwergm eb659ddb v1.12.0-1-geb659dd
+nwsaom b0c038f3 v1.9.1-1-gb0c038f
+nwrem bf92e5ab v1.7.0-2-gbf92e5a
+nwdynam a7d5fa94 v1.11.0-1-ga7d5fa9

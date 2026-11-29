@@ -1,0 +1,10 @@
+secs	26.6150
+prep	26.0040
+reuse	0.7550
+addone_prep	26.4980
+reuse_C2	0.8990
+addone_incremental	2.0070	ok	maxabsdiff_vs_full_C2=0
+ll	-86427.47357602	-86427.47357602
+ests_scratch	1.2328808	0.86274328	0.0011804129
+ests_reuse	1.2328808	0.86274328	0.0011804129
+version	goldfish 1.6.12 engine default_c

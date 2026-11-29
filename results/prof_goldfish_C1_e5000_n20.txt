@@ -1,0 +1,67 @@
+script scripts/benchmark/dynam_gf.R args e5000_n20 C1 default_c /tmp/p3.tsv elapsed (warm-up + timed fit) 13.35 s; total samples 13.34 s
+
+BY SELF (top 25)
+                 self.time self.pct total.time total.pct
+"[.data.frame"        0.76     5.70       2.43     18.22
+"data.frame"          0.69     5.17       4.26     31.93
+"preprocess"          0.49     3.67      13.11     98.28
+"%in%"                0.42     3.15       1.36     10.19
+"[[.data.frame"       0.38     2.85       1.00      7.50
+".deparseOpts"        0.35     2.62       0.70      5.25
+"apply"               0.35     2.62       0.51      3.82
+"sys.call"            0.28     2.10       0.28      2.10
+"vapply"              0.26     1.95       2.82     21.14
+"structure"           0.25     1.87       0.32      2.40
+"pmatch"              0.25     1.87       0.28      2.10
+"grepl"               0.25     1.87       0.26      1.95
+"<Anonymous>"         0.24     1.80       1.43     10.72
+"deparse"             0.24     1.80       1.34     10.04
+"c"                   0.23     1.72       0.23      1.72
+"getDataObjects"      0.22     1.65       5.52     41.38
+"paste"               0.22     1.65       1.56     11.69
+"$"                   0.22     1.65       0.22      1.65
+"length"              0.22     1.65       0.22      1.65
+"[["                  0.21     1.57       1.21      9.07
+"unlist"              0.21     1.57       0.47      3.52
+"FUN"                 0.20     1.50       4.40     32.98
+"strsplit"            0.20     1.50       0.20      1.50
+"as.data.frame"       0.18     1.35       2.48     18.59
+"getClassDef"         0.18     1.35       0.63      4.72
+
+BY TOTAL (top 35)
+                                total.time total.pct self.time self.pct
+"eval"                               13.34    100.00      0.04     0.30
+"source"                             13.34    100.00      0.00     0.00
+"withVisible"                        13.34    100.00      0.00     0.00
+"run"                                13.25     99.33      0.00     0.00
+"system.time"                        13.21     99.03      0.00     0.00
+"estimate.formula"                   13.16     98.65      0.00     0.00
+"estimate"                           13.16     98.65      0.00     0.00
+"preprocess"                         13.11     98.28      0.49     3.67
+"tryCatch"                            6.99     52.40      0.05     0.37
+"tryCatchList"                        6.97     52.25      0.06     0.45
+"doTryCatch"                          6.95     52.10      0.13     0.97
+"tryCatchOne"                         6.95     52.10      0.00     0.00
+"getDataObjects"                      5.52     41.38      0.22     1.65
+"FUN"                                 4.40     32.98      0.20     1.50
+"data.frame"                          4.26     31.93      0.69     5.17
+"Reduce"                              3.27     24.51      0.09     0.67
+"lapply"                              3.22     24.14      0.05     0.37
+"vapply"                              2.82     21.14      0.26     1.95
+"["                                   2.54     19.04      0.11     0.82
+"as.data.frame"                       2.48     18.59      0.18     1.35
+"[.data.frame"                        2.43     18.22      0.76     5.70
+"assignCatToObject"                   2.11     15.82      0.11     0.82
+"deparse1"                            1.60     11.99      0.04     0.30
+"paste"                               1.56     11.69      0.22     1.65
+"<Anonymous>"                         1.43     10.72      0.24     1.80
+"%in%"                                1.36     10.19      0.42     3.15
+"deparse"                             1.34     10.04      0.24     1.80
+"as.data.frame.character"             1.31      9.82      0.04     0.30
+"cbind"                               1.27      9.52      0.09     0.67
+"[["                                  1.21      9.07      0.21     1.57
+"Map"                                 1.20      9.00      0.04     0.30
+"mapply"                              1.16      8.70      0.05     0.37
+"getElementFromDataObjectTable"       1.13      8.47      0.11     0.82
+"[[.data.frame"                       1.00      7.50      0.38     2.85
+"methods::is"                         0.97      7.27      0.17     1.27

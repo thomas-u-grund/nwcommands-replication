@@ -1,0 +1,17 @@
+atleast
+atmost
+B
+cdf
+cyclicalweights
+equalto
+greaterthan
+ininterval
+match
+nodecovar
+nodeicovar
+nodemain
+nodeocovar
+nonzero 
+smallerthan
+sum
+transitiveweights

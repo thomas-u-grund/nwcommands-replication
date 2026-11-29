@@ -1,0 +1,19 @@
+LSM 1 [dim(2)] rc 0
+LSM 2 [dim(1)] rc 0
+LSM 3 [dim(3)] rc 0
+LSM 4 [bilinear] rc 0
+LSM 5 [clusters(2)] rc 0
+LSM 6 [sender] rc 0
+LSM 7 [receiver] rc 0
+LSM 8 [sociality] rc 0
+LSM 9 [family(poisson)] rc 0
+LSM 10 [family(binomial) trials(1)] rc 0
+LSM 11 [family(normal)] rc 0
+LSM 12 [chains(2)] rc 0
+LSM 13 [dim(2) savedraws(/tmp/lsm_cov_draws.dta)] rc 0
+LSM 14 undirected [dim(2)] rc 0
+LSM 15 undirected [bilinear] rc 0
+LSM 16 undirected [clusters(2)] rc 0
+LSM 17 undirected [sociality] rc 0
+LSM 18 undirected [family(poisson)] rc 0
+LSM 19 undirected [family(normal)] rc 0

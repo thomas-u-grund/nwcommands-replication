@@ -1,0 +1,12 @@
+cell,impl,old_median_s,new_median_s,new/old
+sbm_n100,blockmodels,0.3900,0.4300,1.103
+sbm_n100,nwsbm,0.2200,0.1500,0.682
+sbm_n200,blockmodels,0.4600,0.5300,1.152
+sbm_n200,nwsbm,0.5180,0.3350,0.647
+sbm_n200,sbm,0.4400,0.5400,1.227
+sbm_n300,blockmodels,1.0800,0.8100,0.750
+sbm_n300,nwsbm,0.9690,0.5360,0.553
+sbm_n300,sbm,1.1100,0.8100,0.730
+sbm_n50,blockmodels,0.1600,0.1300,0.812
+sbm_n50,nwsbm,0.0790,0.0520,0.658
+sbm_n50,sbm,0.1600,0.1200,0.750

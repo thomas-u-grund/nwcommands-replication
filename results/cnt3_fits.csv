@@ -1,0 +1,13 @@
+program,model,seed,event,total
+ergm,B1,1,Ir,10179045324
+ergm,B1,2,Ir,10131757906
+ergm,B1,3,Ir,10146140270
+ergm,B3,1,Ir,12130543461
+ergm,B3,2,Ir,10995576258
+ergm,B3,3,Ir,10984295365
+nwergm,B1,1,Ir,907806610
+nwergm,B1,2,Ir,912137573
+nwergm,B1,3,Ir,1740564204
+nwergm,B3,1,Ir,2151469680
+nwergm,B3,2,Ir,2153349660
+nwergm,B3,3,Ir,2141729871
