@@ -9,6 +9,7 @@ python3 make_figures.py >/dev/null; python3 make_figures_rev.py >/dev/null; pyth
 tables
 python3 make_supplement.py >/dev/null; python3 make_rev4.py >/dev/null
 python3 ../scripts/checks/sbm_ari.py >/dev/null
+python3 mark_software.py
 tex() { pdflatex -interaction=nonstopmode -halt-on-error "$1" >/dev/null || { echo "LaTeX failed: see the file $1.log"; exit 1; }; }
 rm -f main.aux appendix.aux
 # the paper and its online appendix refer to each other's numbers

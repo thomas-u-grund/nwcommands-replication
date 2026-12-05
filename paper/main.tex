@@ -1,9 +1,6 @@
 \RequirePackage{xr-hyper}
 \documentclass[article]{jss}
 \usepackage{booktabs,graphicx}
-% package names in italics (not bold)
-\renewcommand{\pkg}[1]{\textit{#1}}
-\newcommand{\TODO}[1]{\textbf{[#1]}}
 \newcommand{\nwc}{\pkg{nwcommands}}
 
 \author{Thomas U.\ Grund\\Institute of Sociology, RWTH Aachen University}
@@ -40,16 +37,18 @@ From profiles and counts of work I derive recommendations for faster implementat
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
 \begin{document}
 \section{Introduction} \label{sec:intro}
-The \nwc{} family has a core package and seven model packages, which together bring statistical network models into a common \proglang{Stata} workflow.
+The \nwc{} family has a core package and seven model packages, which together bring statistical network models into a common \proglang{Stata} \citep{stata} workflow.
 The same commands load, prepare and describe the networks, and each model is a command in the same \proglang{Stata} syntax, so that one does not need a separate program and data format for each class of models.
 A researcher can, for example, fit a model of the ties of one network, a model of how a network and the behaviour of its actors change between observations and a model of time-stamped events without leaving \proglang{Stata} (Table~\ref{tab:io}).
 The modelling packages draw on the methodological work and software developed by many colleagues in the network analysis community.
 An important aim has been to make these methods accessible within \proglang{Stata}, particularly for researchers who already use \proglang{Stata} for other parts of their empirical work.
 The packages share the network objects and data management of the core package \pkg{nwcommands}, follow the model definitions of established reference programs, are distributed under the GNU General Public License, version~3, and have tutorials at \url{https://nwcommands.org}.
-Table~\ref{tab:coverage} shows how many of the terms, effects and model specifications of each reference program the \proglang{Stata} package covers, and the main gaps.
+All packages whose names begin with \pkg{nw} are \proglang{Stata} packages.
+The programs with which they are compared are the \proglang{R} packages \pkg{ergm}, \pkg{latentnet}, \pkg{sbm}, \pkg{blockmodels}, \pkg{RSiena}, \pkg{goldfish}, \pkg{relevent} and \pkg{remverse} (with its packages \pkg{remify}, \pkg{remstats} and \pkg{remstimate}), and \pkg{ALAAMEE}, which is written in \proglang{Python}.
+Table~\ref{tab:coverage} pairs them and shows how many of the terms, effects and model specifications of each reference program the \proglang{Stata} package covers, and the main gaps.
 
 
-This article introduces the suite, establishes whether its commands and the reference programs agree on specified benchmark problems and how long they take, and investigates why the fit times differ.
+This article introduces the suite, establishes whether its commands and the reference programs, written for \proglang{R} \citep{rcore} and \proglang{Python} \citep{python}, agree on specified benchmark problems and how long they take, and investigates why the fit times differ.
 The last question is also of interest to readers who use neither \proglang{Stata} nor these particular models: when two programs fit the same model at different speeds, how much of the difference comes from the set-up, from the amount of work they do, from the cost of each operation and from the numerical libraries?
 The comparison is not a ranking of languages: the programs use compiled code to different extents, and the differences lie in implementation choices that apply to programs in any language.
 
@@ -93,12 +92,12 @@ Command & Input and question & Example\\
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{L{2.1cm}L{3.1cm}L{8.0cm}}
 \toprule
-Package & Reference & Covered, and main gaps\\
+\proglang{Stata} package & \proglang{R} or \proglang{Python} reference & Covered, and main gaps\\
 \midrule
 \pkg{nwergm} 1.17.1 & \pkg{ergm} 4.12.0 \citep{ergm4} & 123 of 139 terms (88\%) and two in part; not valued, temporal or directed two-mode networks\\
 \pkg{nwlsm} 1.0.8 & \pkg{latentnet} 2.12.0 \citep{latentnet2008} & four tie families, distance and bilinear space, clusters, random effects; fixed effects only for edge covariates and node differences; no posterior-mode or maximum likelihood fits\\
 \pkg{nwsbm} 1.1.2 & \pkg{sbm} 1.0.0 \citep{sbmpkg}, \pkg{blockmodels} 1.2.1 \citep{blockmodels2016} & three tie models for one-mode and two-mode networks, covariates; not multiplex, multipartite, dynamic or zero-inflated models\\
-\pkg{nwalaam} 1.4.2 & ALAAMEE (\proglang{Python}, commit 23b80aa) \citep{alaamee} & undirected, directed and two-mode networks; stochastic approximation, equilibrium expectation, pseudo-likelihood; scope not compared in detail\\
+\pkg{nwalaam} 1.4.2 & \pkg{ALAAMEE} (\proglang{Python}, commit 23b80aa) \citep{alaamee} & undirected, directed and two-mode networks; stochastic approximation, equilibrium expectation, pseudo-likelihood; scope not compared in detail\\
 \pkg{nwsaom} 1.10.2 & \pkg{RSiena} 1.6.14 \citep{rsiena} & at least one variant of 418 of 457 effect names (91\%), every variant of 339; not continuous behaviour, the generalized method of moments, the settings model, valued or signed networks\\
 \pkg{nwdynam} 1.11.3 & \pkg{goldfish} 1.6.12 \citep{goldfish} & all 23 effects, with choice, rate and choice-coordination models; not group interactions (DyNAMi)\\
 \pkg{nwrem} 1.7.3 & \pkg{relevent} 1.2.1 \citep{relevent}; timed also against \pkg{remverse} & ordinal and waiting-time likelihood, the main classes of effects; no simulation-based estimation, sampled risk sets, simulation, residuals or time-varying covariates\\
@@ -114,11 +113,13 @@ Each family has one estimation command, in which terms or effects specify the mo
 The packages install from the project website, the core package with the first two lines below and the model packages with the third.
 This gives the current releases; those used for the results are listed under Computational details.
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\begin{verbatim}
+\begin{CodeChunk}
+\begin{CodeInput}
 net from "http://nwcommands.org/main"
 net install nwcommands
 nwinstall, everything
-\end{verbatim}
+\end{CodeInput}
+\end{CodeChunk}
 \end{minipage}\par\smallskip
 
 \needspace{7\baselineskip}
@@ -129,10 +130,13 @@ The command \pkg{nwergm} fits it by maximum pseudolikelihood, Monte Carlo maximu
 The example is the advice network of 71 lawyers \citep[Lazega;][]{lazega2001}, which is also one of the benchmark models.
 The following lines load it and fit the model:
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\begin{verbatim}
+\begin{CodeChunk}
+\begin{CodeInput}
 . nwwebuse lazega, nwclear
 . nwergm lazega_adv, edges mutual nodematch(office practice) ///
 >     nodeofactor(status) nodeifactor(status) gwesp(.5) seed(2026)
+\end{CodeInput}
+\begin{CodeOutput}
 Exponential-family random graph model
 [header trimmed: 71 nodes, 892 ties, directed, MCMLE]
 -------------------------------------------------------------
@@ -148,15 +152,18 @@ nodeifactor_status_2 |   .3931776    .091174     4.31   0.000
 -------------------------------------------------------------
 MCMLE converged after 10 iteration(s).
 Log-likelihood: -1954.4118 (df = 7)   AIC: 3922.8   BIC: 3968.4
-\end{verbatim}
+\end{CodeOutput}
+\end{CodeChunk}
 \end{minipage}\par\smallskip
 The terms are those of the corresponding \code{ergm} formula, and the coefficients are changes in the log odds of a tie, given the rest of the network.
 Advice is more likely where it is returned (\code{mutual}, 1.02), between lawyers of the same office (1.01) and of the same practice (0.77), and where it closes triangles through shared partners (\code{gwesp}, 0.56); lawyers in the second category of status both send (0.83) and receive (0.39) more ties than those in the first.
 After the fit, \code{estat gof} compares the observed network with 100 networks simulated from the fitted model; with \code{plot} it also draws the comparison, here for the out-degrees and in-degrees of the lawyers, the number of shared partners of tied pairs and the geodesic distances (Figure~\ref*{fig:gof} in Online Appendix~\ref*{app:gof}).
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\begin{verbatim}
+\begin{CodeChunk}
+\begin{CodeInput}
 . estat gof, gof(odegree idegree esp distance) plot seed(2026)
-\end{verbatim}
+\end{CodeInput}
+\end{CodeChunk}
 \end{minipage}\par\smallskip
 Besides the figure, the command prints a table for each of these statistics and for the seven statistics in the model.
 The seven fitted statistics lie within the simulated ranges, but other features of the network do not.
@@ -178,12 +185,14 @@ Two commands model events that are observed as they occur, and both can use the 
 \pkg{nwrem} fits relational event models (REMs) \citep{butts2008}, which ask which pair of sender and receiver has the next event.
 Their data start as one row per event and are declared as an event network, as here for the e-mails of the first five days of a manufacturing company \citep{michalski2020, nurek2020}:
 \par\smallskip\noindent\begin{minipage}{\linewidth}
-\begin{verbatim}
+\begin{CodeChunk}
+\begin{CodeInput}
 . nwwebuse manufacturing, nwclear
 . keep if t < 5
 . nwset sender receiver, directed eventtime(t) name(mail)
 . nwrem mail, nodsnd nidrec
-\end{verbatim}
+\end{CodeInput}
+\end{CodeChunk}
 \end{minipage}\par\smallskip
 
 
@@ -206,7 +215,7 @@ Table~\ref{tab:coverage} summarises what each package covers of its reference, a
 That a package has a term or effect of the same name does not yet show that both programs give the same estimate for it.
 I therefore checked more of \pkg{nwsaom} than the benchmarks use, adding effects one at a time to a model with outdegree and reciprocity for the Glasgow data.
 The check includes the 84 implemented effects that can be specified from the friendship network alone; effects with covariates or further networks occur in several benchmark models but were not checked one by one.
-All 84 gave estimates in both programs, and for 83 the median estimates over three seeds differ by at most half a standard error of \pkg{RSiena}; the appendix discusses the exception and two effects for which neither program converged.
+All 84 gave estimates in both programs, and for 83 the median estimates over three seeds differ by at most half a standard error (SE) of \pkg{RSiena}; the appendix discusses the exception and two effects for which neither program converged.
 
 \section{Design of the benchmarks} \label{sec:study}
 All seven families were compared under one protocol, with the following terms.
@@ -221,7 +230,7 @@ The eight ERGM and 27 SAOM specifications also appear in separate manuscripts on
 \subsection{What is timed} \label{sec:timed}
 Each fit ran in its own process.
 An untimed warm-up fit in that process first loaded the code and any compiled library; the timer then covered the estimation call only, with the printing of results suppressed.
-Reading the data and building the network, data and effects objects happen before the timer starts, with two exceptions: the estimation call of ALAAMEE reads its input files itself (less than 0.1\% of the samples of its profile), and for \pkg{remverse} the preparation of the events is timed (Section~\ref{sec:rem}).
+Reading the data and building the network, data and effects objects happen before the timer starts, with two exceptions: the estimation call of \pkg{ALAAMEE} reads its input files itself (less than 0.1\% of the samples of its profile), and for \pkg{remverse} the preparation of the events is timed (Section~\ref{sec:rem}).
 All work done inside the estimation call is timed, such as the preprocessing of the events in \pkg{goldfish}, the search for starting values in \pkg{latentnet} or the pseudolikelihood fit that starts an ERGM.
 
 \needspace{7\baselineskip}
@@ -230,7 +239,7 @@ Every fit used one thread on one core of its own (Computational details), and up
 The programs of a cell ran in turn, one repeat after the other, with five repeats of every cell and a limit of 7200 seconds per fit.
 After a timeout a program was not repeated in that cell, and no cell was left out because of the result of another.
 I report medians and, where the spread matters, ranges.
-With equilibrium expectation, a fit consists of several runs, which both ALAAM programs performed in sequence within one fit; ALAAMEE computes the standard errors of these fits afterwards with an \proglang{R} script, which I timed separately and which is not part of the fit time.
+With equilibrium expectation, a fit consists of several runs, which both ALAAM programs performed in sequence within one fit; \pkg{ALAAMEE} computes the standard errors of these fits afterwards with an \proglang{R} script, which I timed separately and which is not part of the fit time.
 Relational event models are compared with two \proglang{R} implementations, the newer \pkg{remverse} packages (main comparison) and \pkg{relevent}, which was fitted both with and without the numerical Hessian.
 
 Using one core and one thread removes the noise of thread scheduling and measures the efficiency of an implementation rather than its parallelism.
@@ -251,8 +260,8 @@ Family & Evidence of agreement & From & Completion recorded\\
 ERGM & mean estimates of converged fits (reference SE); standard errors; simulated networks & timed fits; networks simulated separately & convergence criterion of each program\\
 Latent space & posterior intercept, effective sample size; tie probabilities, Gelman--Rubin & timed fits; four separate chains per program & completion only\\
 Block models & number of blocks, ICL; partitions, block probabilities, 192 further networks & timed fits; partitions and further networks separate & completion only\\
-ALAAM, SA & means over seeds (SE of ALAAMEE); exact estimates for one model & timed fits & $t$-ratio criterion of each program\\
-ALAAM, EE & means over seeds (SE of the script of ALAAMEE and Fisher SE) & timed fits; Fisher SE computed afterwards & no common criterion\\
+ALAAM, SA & means over seeds (SE of \pkg{ALAAMEE}); exact estimates for one model & timed fits & $t$-ratio criterion of each program\\
+ALAAM, EE & means over seeds (SE of the script of \pkg{ALAAMEE} and Fisher SE) & timed fits; Fisher SE computed afterwards & no common criterion\\
 SAOM & mean estimates of converged fits (reference SE); standard errors; $t$-ratios & timed fits; $t$-ratios from a rerun with the same seeds & overall maximum convergence ratio below 0.25\\
 DyNAM & coefficients; remaining Newton step and log likelihood, computed by one code & estimates of the timed fits; common check separate & criterion of \pkg{goldfish}; \pkg{nwdynam} returned without error\\
 REM & coefficients (SE of \pkg{nwrem} for \pkg{remverse}, of \pkg{relevent} for \pkg{relevent}); log likelihood on one scale; independent evaluation in six cells & timed fits; evaluation separate & criterion of \pkg{remverse}; finished or timed out (\pkg{relevent}); returned without error (\pkg{nwrem})\\
@@ -277,7 +286,7 @@ With three fits at once the reference programs were 2 to 4\% slower and the \pro
 The linear-algebra libraries differ between the two sides: \proglang{R} used the reference BLAS and LAPACK of its distribution, \proglang{Stata} a vendor library.
 I repeated seven \proglang{R} fits with Intel's MKL library (one thread): the times of \pkg{ergm}, \pkg{RSiena}, \pkg{goldfish} and \pkg{latentnet} changed by at most 6\%, while \pkg{sbm} and \pkg{blockmodels} became 3.2 to 3.3 times faster.
 
-\section{Overview: agreement, completion and fit times} \label{sec:results}
+\section{Overview: Agreement, completion and fit times} \label{sec:results}
 \begin{table}[!t]
 \centering
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}\input{tables/summary_short4.tex}}
@@ -287,19 +296,19 @@ I repeated seven \proglang{R} fits with Intel's MKL library (one thread): the ti
 \begin{figure}[!t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig_agreement.pdf}
-\caption{Do the programs give the same answers? Each dot is one estimated quantity of one model, such as one coefficient, as estimated by the reference program (horizontal) and by the \proglang{Stata} command (vertical). A panel pools these quantities over all models of a family; their number is given under its title. Coefficients (SAOMs: also rates) are means over the timed fits, for ERGMs and SAOMs over the converged ones; the references are \pkg{ergm}, \pkg{RSiena}, ALAAMEE (stochastic approximation), \pkg{goldfish} (compiled engine) and \pkg{remverse}. Latent space: posterior mean tie probability of every pair of actors (three networks, four chains per program); stochastic block: tie probabilities within and between blocks (four networks, \pkg{sbm}); both from separate runs without timing. Table~\ref{tab:summary} gives the size of the differences.}
+\caption{Do the programs give the same answers? Each dot is one estimated quantity of one model, such as one coefficient, as estimated by the reference program (horizontal) and by the \proglang{Stata} command (vertical). A panel pools these quantities over all models of a family; their number is given under its title. Coefficients (SAOMs: also rates) are means over the timed fits, for ERGMs and SAOMs over the converged ones; the references are \pkg{ergm}, \pkg{RSiena}, \pkg{ALAAMEE} (stochastic approximation), \pkg{goldfish} (compiled engine) and \pkg{remverse}. Latent space: posterior mean tie probability of every pair of actors (three networks, four chains per program); stochastic block: tie probabilities within and between blocks (four networks, \pkg{sbm}); both from separate runs without timing. Table~\ref{tab:summary} gives the size of the differences.}
 \label{fig:agreement}
 \end{figure}
 \begin{figure}[!t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig_times.pdf}
-\caption{How long do they take? Median time of one fit in the reference program (horizontal) and with the \proglang{Stata} command (vertical) for every model and size; all panels share the same logarithmic scales. Below the solid line the \proglang{Stata} command needed less time. The references are those of the main comparisons: \pkg{sbm} and \pkg{blockmodels} with \proglang{R}'s reference BLAS, ALAAMEE with stochastic approximation, the compiled engine of \pkg{goldfish} with fits from scratch, and \pkg{remverse}. Hollow points are two checks of a single case each, linked to the case that they change: \pkg{goldfish} reusing prepared statistics (one DyNAM with 20{,}000 events; Section~\ref{sec:dynam}) and \pkg{sbm} and \pkg{blockmodels} with MKL (200 actors; Section~\ref{sec:sbm}).}
+\caption{How long do they take? Median time of one fit in the reference program (horizontal) and with the \proglang{Stata} command (vertical) for every model and size; all panels share the same logarithmic scales. Below the solid line the \proglang{Stata} command needed less time. The references are those of the main comparisons: \pkg{sbm} and \pkg{blockmodels} with \proglang{R}'s reference BLAS, \pkg{ALAAMEE} with stochastic approximation, the compiled engine of \pkg{goldfish} with fits from scratch, and \pkg{remverse}. Hollow points are two checks of a single case each, linked to the case that they change: \pkg{goldfish} reusing prepared statistics (one DyNAM with 20{,}000 events; Section~\ref{sec:dynam}) and \pkg{sbm} and \pkg{blockmodels} with MKL (200 actors; Section~\ref{sec:sbm}).}
 \label{fig:times}
 \end{figure}
 Table~\ref{tab:summary} summarises all seven families, and Figures~\ref{fig:agreement} and~\ref{fig:times} show for all of them whether the programs give the same answers and how long they take.
 The time ratio is always the time of the reference program divided by the \proglang{Stata} time; a ratio above 1 means that the \proglang{Stata} command needed less time.
 ``Est.\ diff.\ (SE)'' in the tables is the largest difference between the mean estimates in standard errors of the reference program (for \pkg{remverse}, of \pkg{nwrem}).
-Because ALAAMEE is written in \proglang{Python}, I speak of the reference program where ALAAMs are included, and of the \proglang{R} program elsewhere.
+Because \pkg{ALAAMEE} is written in \proglang{Python}, I speak of the reference program where ALAAMs are included, and of the \proglang{R} program elsewhere.
 Online Appendix~\ref*{app:cells} gives the tables of the single cells.
 
 \subsection{Do the programs agree?}
@@ -319,7 +328,7 @@ Two results go in the other direction: \pkg{sbm} and \pkg{blockmodels} linked to
 A ratio can also be flattered by fits that stop early.
 Restricted to cells in which every fit of both programs met a convergence criterion, the median ratio is 3.9 for the ERGMs (all 8 cells) and 3.8 for the SAOMs (19 of 27).
 For the DyNAMs, restricted to the 29 cells in which every fit of \pkg{goldfish} met its criterion and every fit of \pkg{nwdynam} returned without error, it is 107 against the compiled engine and 384 against the default engine, whose largest ratio falls from 2036 to 777.
-For stochastic approximation of ALAAMs, without the karate club, where ALAAMEE gave estimates in one of five fits, it is 46.
+For stochastic approximation of ALAAMs, without the karate club, where \pkg{ALAAMEE} gave estimates in one of five fits, it is 46.
 For the relational event models, in the 21 cells in which every fit of \pkg{remverse} met its criterion, the median ratio against it is 49.
 The other comparisons have no convergence criterion that both programs had to meet.
 
@@ -331,7 +340,7 @@ I counted the work of fits (proposals, ministeps, evaluations, events) and its c
 Where a cause is inferred and was not tested by changing a program, the text says so; I have not changed any reference program.
 
 \needspace{7\baselineskip}
-\subsection{ERGMs: nwergm and ergm} \label{sec:ergm}
+\subsection[ERGMs: nwergm and ergm]{ERGMs: \pkg{nwergm} and \pkg{ergm}} \label{sec:ergm}
 An ERGM is usually estimated by Monte Carlo maximum likelihood (MCMLE).
 The estimation starts from the maximum pseudolikelihood estimate (MPLE), a quick approximation that treats the ties as if they were conditionally independent observations of a logistic regression, and then repeatedly simulates networks from the current model to improve the estimate.
 The simulation proceeds in small steps: the sampler proposes a change to the network, such as adding or removing one tie, and accepts or rejects it.
@@ -366,7 +375,7 @@ The time of a whole Lazega fit divided by its proposals, which also contains the
 \end{table}
 
 \needspace{7\baselineskip}
-\subsection{SAOMs: nwsaom and RSiena} \label{sec:saom}
+\subsection[SAOMs: nwsaom and RSiena]{SAOMs: \pkg{nwsaom} and \pkg{RSiena}} \label{sec:saom}
 A SAOM explains the change between two observations of a network by a long sequence of ministeps, which are not observed and therefore have to be simulated.
 Estimation repeats this simulation many times and adjusts the parameters until the simulated networks reproduce the observed statistics on average.
 \pkg{nwsaom} implements the three-phase procedure of \pkg{RSiena} for this, with the same subphase lengths and stopping rule (code reading).
@@ -398,34 +407,34 @@ I did not change either program to find out which instructions could be saved.
 \end{table}
 
 \needspace{7\baselineskip}
-\subsection{ALAAMs: nwalaam and ALAAMEE} \label{sec:alaam}
+\subsection[ALAAMs: nwalaam and ALAAMEE]{ALAAMs: \pkg{nwalaam} and \pkg{ALAAMEE}} \label{sec:alaam}
 An ALAAM explains which actors have a binary outcome, and the outcomes of connected actors may depend on each other.
 Because of this dependence the likelihood has a normalising constant, a sum over all possible combinations of outcomes, that cannot be computed for networks of realistic size, and the model is estimated by simulation: a sampler repeatedly proposes to change the outcome of an actor.
 The main comparison uses stochastic approximation (SA), which adjusts the parameters until simulated outcomes reproduce the observed statistics on average.
-The reference is ALAAMEE \citep{alaamee}, a \proglang{Python} program (3.11.4, \pkg{numpy} 1.24.3) without releases, at commit 23b80aa of 20 July 2025.
+The reference is \pkg{ALAAMEE} \citep{alaamee}, a \proglang{Python} program (3.11.4, \pkg{numpy} 1.24.3) without releases, at commit 23b80aa of 20 July 2025.
 There are seven models, each fitted with five seeds: the karate club (A1), for which the exact maximum likelihood estimates can be computed, the Lazega friendship network (A2), the first wave of the Glasgow data (A3) and four simulated networks of 50 to 500 actors (A4 to A7; Online Appendix~\ref*{app:tables}).
-SA runs with the defaults of \pkg{nwalaam} and, for ALAAMEE, its own loop of up to 20 runs until all $t$-ratios are below 0.1 in absolute value, without goodness of fit; ALAAMEE has no seed option, and I seeded the \proglang{Python} generator of each run.
+SA runs with the defaults of \pkg{nwalaam} and, for \pkg{ALAAMEE}, its own loop of up to 20 runs until all $t$-ratios are below 0.1 in absolute value, without goodness of fit; \pkg{ALAAMEE} has no seed option, and I seeded the \proglang{Python} generator of each run.
 
-ALAAMEE needed 8.4 to 137 seconds and \pkg{nwalaam} 0.30 to 2.3 seconds, a ratio of 12 to 167 with a median of 43 (Table~\ref*{tab:alaam}).
-The mean estimates differ by at most 0.13 standard errors of ALAAMEE, and the standard errors of \pkg{nwalaam} are 0.94 to 1.03 times those of ALAAMEE.
-On A1 all five fits of \pkg{nwalaam} converged and their mean estimates (0.534, $-0.838$ and 1.474) are close to the exact values (0.535, $-0.832$ and 1.461); SA of ALAAMEE gave estimates there in only one of five fits, the other four stopping with a singular covariance matrix.
+\pkg{ALAAMEE} needed 8.4 to 137 seconds and \pkg{nwalaam} 0.30 to 2.3 seconds, a ratio of 12 to 167 with a median of 43 (Table~\ref*{tab:alaam}).
+The mean estimates differ by at most 0.13 standard errors of \pkg{ALAAMEE}, and the standard errors of \pkg{nwalaam} are 0.94 to 1.03 times those of \pkg{ALAAMEE}.
+On A1 all five fits of \pkg{nwalaam} converged and their mean estimates (0.534, $-0.838$ and 1.474) are close to the exact values (0.535, $-0.832$ and 1.461); SA of \pkg{ALAAMEE} gave estimates there in only one of five fits, the other four stopping with a singular covariance matrix.
 
-Under SA the two programs do not do the same amount of work, and the ratio of the times therefore does not tell what one proposal costs: a repetition of \pkg{nwalaam} is $10^7$ proposals, with one to seven repetitions in the fits counted, and a fit of ALAAMEE takes one to 18 repetitions of its own loop, $1.5\times10^6$ to $2.6\times10^7$ proposals.
+Under SA the two programs do not do the same amount of work, and the ratio of the times therefore does not tell what one proposal costs: a repetition of \pkg{nwalaam} is $10^7$ proposals, with one to seven repetitions in the fits counted, and a fit of \pkg{ALAAMEE} takes one to 18 repetitions of its own loop, $1.5\times10^6$ to $2.6\times10^7$ proposals.
 The cost of a proposal can be measured more directly with a second estimator that both programs offer, equilibrium expectation (EE), which adjusts the parameters while a long simulated chain runs.
 Here both programs make 50{,}000 iterations of 1{,}000 proposals per run, which I verified in the output of all runs.
-A proposal costs 4.2 to 5.7 microseconds in ALAAMEE and 27 to 76 nanoseconds in \pkg{nwalaam}, from the karate club to the network of 500 actors, a factor of 74 to 153.
+A proposal costs 4.2 to 5.7 microseconds in \pkg{ALAAMEE} and 27 to 76 nanoseconds in \pkg{nwalaam}, from the karate club to the network of 500 actors, a factor of 74 to 153.
 
-A sampling profile shows where ALAAMEE spends this time (\pkg{py-spy}, one run each on A1, A2, A6 and A7).
+A sampling profile shows where \pkg{ALAAMEE} spends this time (\pkg{py-spy}, one run each on A1, A2, A6 and A7).
 Calls of \pkg{numpy} on arrays of three to six elements, made once per proposal, hold 46 to 58\% of the samples, the random number functions 14 to 18\%, the sampler loop in \proglang{Python} 13 to 15\%, the change statistics 9 to 22\% and the access to the graph 3 to 4\%; reading and writing files takes less than 0.1\%.
 Time inside \pkg{numpy} is attributed to the line of \proglang{Python} that calls it, so that these shares do not separate its compiled code from the interpreter, and they show where the samples fall, not what a change to the program would save.
-The estimates of EE agree less well than those of SA, and I therefore use it here only for this measurement: in the contagion estimate of A2 the programs differ (0.43 with \pkg{nwalaam}, 0.48 with ALAAMEE), the size of this difference in standard errors depends on which standard error is used, and I have not resolved why the two kinds of standard error disagree (Online Appendix~\ref*{app:cells}).
+The estimates of EE agree less well than those of SA, and I therefore use it here only for this measurement: in the contagion estimate of A2 the programs differ (0.43 with \pkg{nwalaam}, 0.48 with \pkg{ALAAMEE}), the size of this difference in standard errors depends on which standard error is used, and I have not resolved why the two kinds of standard error disagree (Online Appendix~\ref*{app:cells}).
 
 \section{How much time goes into preparation and initialisation?} \label{sec:prep}
 In two families much of the time of the reference program is spent before the estimation proper begins: preparing the event data in one and searching for starting values in the other.
 The ratio of the fit times then depends on whether that step is needed.
 
 \needspace{7\baselineskip}
-\subsection{DyNAMs: nwdynam and goldfish} \label{sec:dynam}
+\subsection[DyNAMs: nwdynam and goldfish]{DyNAMs: \pkg{nwdynam} and \pkg{goldfish}} \label{sec:dynam}
 A DyNAM describes a sequence of events in continuous time, such as phone calls: its rate model describes when actors act and its choice model whom a sender chooses.
 The choice depends on the history, for instance on whether the receiver has called the sender before, and the statistics of the possible receivers therefore change from event to event.
 Before it estimates, \pkg{goldfish} therefore goes through the whole sequence and prepares these statistics as they stood at each event.
@@ -448,6 +457,7 @@ On the model with repetition, reciprocity and in-degree and 20{,}000 events amon
 The ratio thus falls to about four, and adding one effect to the prepared specification takes 2.0 seconds including the fit.
 For one model fitted once, the comparison is that of the fits from scratch; for several specifications on the same event log, the reuse figures are the relevant ones.
 
+Table~\ref{tab:dynamkey} shows selected cells.
 The estimates of the two engines and of \pkg{nwdynam} differ by less than $10^{-5}$ in all 30 cells.
 The two programs report completion differently.
 \pkg{nwdynam} stops by its own rule and reports no convergence status; its 150 fits are therefore recorded only as returned without error.
@@ -465,7 +475,7 @@ The check uses the likelihood code of \pkg{nwdynam} and is therefore not indepen
 \end{table}
 
 \needspace{7\baselineskip}
-\subsection{Latent space models: nwlsm and latentnet} \label{sec:lsm}
+\subsection[Latent space models: nwlsm and latentnet]{Latent space models: \pkg{nwlsm} and \pkg{latentnet}} \label{sec:lsm}
 A latent space model places the actors at unknown positions in a low-dimensional space and lets the probability of a tie fall with the distance between them.
 The positions and the other parameters are estimated by Markov chain Monte Carlo: after a search for starting values, a chain of random draws explores the plausible values, and the first draws (the burn-in) are discarded.
 The benchmark models L1, L2 and L3 use simulated undirected networks of 50, 100 and 200 actors with $\mathrm{logit}\, p_{ij} = 1 - d_{ij}$ and positions from a bivariate normal distribution; both programs fit two latent dimensions with 1000 retained draws after a burn-in of 2000 and a thinning interval of 10, set explicitly in both (Online Appendix~\ref*{app:tables}).
@@ -492,7 +502,7 @@ In the last two families the comparison is largely one of numerical methods: how
 The relational event models show the largest differences in time of all comparisons.
 
 \needspace{7\baselineskip}
-\subsection{Relational event models: nwrem, remverse and relevent} \label{sec:rem}
+\subsection[Relational event models: nwrem, remverse and relevent]{Relational event models: \pkg{nwrem}, \pkg{remverse} and \pkg{relevent}} \label{sec:rem}
 A relational event model describes which pair of sender and receiver has the next event, as a function of the history of the events and of covariates.
 All three programs fit the ordinal likelihood, which uses the order of the events but not their exact times, by maximum likelihood to simulated event streams of 200 to 20{,}000 events among 20 to 100 actors.
 \pkg{remverse} stands for three packages: \pkg{remify} 4.1.0 \citep{remify} prepares the events, \pkg{remstats} 4.1.0 \citep{remstats} computes the statistics and \pkg{remstimate} 3.1.0 \citep{remstimate} estimates, here with its default settings; its time is that of all three steps, because \pkg{nwrem} builds the statistics inside its call.
@@ -561,7 +571,7 @@ They also grow with the size of the problem: from R1 with 200 events among 20 ac
 
 \needspace{7\baselineskip}
 
-\subsection{Stochastic block models: nwsbm, sbm and blockmodels} \label{sec:sbm}
+\subsection[Stochastic block models: nwsbm, sbm and blockmodels]{Stochastic block models: \pkg{nwsbm}, \pkg{sbm} and \pkg{blockmodels}} \label{sec:sbm}
 A stochastic block model assumes that the actors fall into groups (blocks) and that the probability of a tie depends only on the blocks of the two actors.
 The programs estimate it by a variational EM algorithm, which alternates between assigning actors to blocks and updating the tie probabilities, from several starting points, and they choose the number of blocks by the integrated classification likelihood (ICL), which weighs fit against the number of blocks.
 The benchmark models B1 to B4 use simulated undirected networks of 50, 100, 200 and 300 actors with three planted blocks of nearly equal size and a density of 0.30 within and 0.04 between blocks (Online Appendix~\ref*{app:tables}).
@@ -590,11 +600,11 @@ Counting the work shows a second difference: \pkg{nwsbm} runs 1.4 to 2.1 times a
 \needspace{7\baselineskip}
 \subsection{Where the reference programs spend their time}
 The operation that takes most of the time of the reference program differs between the families, and no single remedy would close all gaps.
-In one profiled cell for each program, it is the compiled sampler or simulation for \pkg{ergm} (75\%) and \pkg{RSiena} (97\%), the preparation of the events for \pkg{goldfish} (97\%), the search for starting values for \pkg{latentnet} (69\%), the reference BLAS for \pkg{sbm} (64\%), the compiled likelihood for \pkg{remverse} (93\%) and \proglang{Python} code, including its calls of \pkg{numpy}, for ALAAMEE (75\%).
+In one profiled cell for each program, it is the compiled sampler or simulation for \pkg{ergm} (75\%) and \pkg{RSiena} (97\%), the preparation of the events for \pkg{goldfish} (97\%), the search for starting values for \pkg{latentnet} (69\%), the reference BLAS for \pkg{sbm} (64\%), the compiled likelihood for \pkg{remverse} (93\%) and \proglang{Python} code, including its calls of \pkg{numpy}, for \pkg{ALAAMEE} (75\%).
 The shares come from different kinds of measurement; Figure~\ref*{s:wherefig} in Online Appendix~\ref*{app:where} shows them with the basis of each.
 
 \needspace{7\baselineskip}
-\subsection{The time of the Stata programs} \label{sec:statadecomp}
+\subsection[The time of the Stata programs]{The time of the \proglang{Stata} programs} \label{sec:statadecomp}
 Most of the time of the profiled \proglang{Stata} fits is spent inside the compiled plug-ins: 79 to 100\%, except in the two shortest fits, of 0.03 and 0.04 seconds (60\% for \pkg{nwdynam} and 68\% for \pkg{nwrem}).
 That share includes any preparation that happens inside a plug-in, which I did not separate.
 Online Appendix~\ref*{app:where} describes the measurement and gives the shares of each cell.
@@ -613,7 +623,7 @@ I did not change any reference program; these are recommendations drawn from mea
 \item Prepare event statistics in compiled code and let them be reused. The preparation takes most of a fit from scratch in \pkg{goldfish}, mostly inside a loop over data frames, and a fit that reuses the statistics is far quicker (Section~\ref{sec:dynam}).
 \item Exploit the structure of the likelihood and compute its derivatives analytically. For relational events, splitting the normalising sum avoids visiting every pair of actors at every event, and analytic derivatives with Newton steps need few evaluations, where finite differences need many; an array of all events, pairs and statistics costs time to traverse and copy, and memory (Section~\ref{sec:rem}).
 \item Look for cheaper starting values. \pkg{latentnet} spends most of the profiled fit searching for them, while \pkg{nwlsm} starts from multidimensional scaling and a logistic regression and arrives at similar tie probabilities (Section~\ref{sec:lsm}).
-\item Keep the work of one simulation step small. \pkg{RSiena} executes several times as many instructions as \pkg{nwsaom} for a simulation, and the profile of ALAAMEE shows many calls of \pkg{numpy} on very small arrays, once per proposal; both are places to examine (Sections~\ref{sec:saom} and~\ref{sec:alaam}).
+\item Keep the work of one simulation step small. \pkg{RSiena} executes several times as many instructions as \pkg{nwsaom} for a simulation, and the profile of \pkg{ALAAMEE} shows many calls of \pkg{numpy} on very small arrays, once per proposal; both are places to examine (Sections~\ref{sec:saom} and~\ref{sec:alaam}).
 \item Use an optimised linear-algebra library where matrix operations dominate: with MKL, \pkg{sbm} and \pkg{blockmodels} became more than three times faster at 200 actors (Section~\ref{sec:sbm}).
 \end{itemize}
 
@@ -632,7 +642,7 @@ Models and sizes are my choice and most networks are simulated; the ratios descr
 The evidence that the proposals of \pkg{nwergm} are cheaper comes from a separate experiment on another model than the Lazega fit, and the cost of a proposal for ALAAMs was measured under equilibrium expectation, where the estimates agree less well, and not under stochastic approximation, the main comparison.
 The explanations for the cost of a proposal in \pkg{ergm} and of a simulation in \pkg{RSiena} are incomplete.
 The findings on starting values and on the optimised library are for one size each.
-\pkg{remverse} did not meet its convergence criterion in nine of 30 relational event cells and \pkg{relevent} did not finish with the Hessian in two; ALAAMEE ran with 10 EE runs instead of 30, and the standard errors of its EE script are not comparable with the others.
+\pkg{remverse} did not meet its convergence criterion in nine of 30 relational event cells and \pkg{relevent} did not finish with the Hessian in two; \pkg{ALAAMEE} ran with 10 EE runs instead of 30, and the standard errors of its EE script are not comparable with the others.
 The ratios are not a ranking of the packages: the reference programs define the models, and the \proglang{R} packages have a larger community and cover more of their scope (Table~\ref{tab:coverage}).
 
 \section{Replication} \label{sec:repro}
@@ -644,13 +654,13 @@ The archive documents each of these and lists the source of every table and figu
 \section*{Computational details}
 The benchmarks ran on a desktop computer with an Intel Core i7-12700K, 125~GB of memory and Ubuntu 22.04.
 Every fit was pinned to its own performance core, with \proglang{Stata} and every numerical library set to one thread, and up to three fits ran at once; the frequency scaling of the processor was not controlled.
-Results were obtained with \proglang{Stata} 19.5 MP, \proglang{R} 4.6.0 (reference BLAS and LAPACK 3.10), \pkg{ergm} 4.12.0, \pkg{latentnet} 2.12.0, \pkg{sbm} 1.0.0, \pkg{blockmodels} 1.2.1, ALAAMEE (commit 23b80aa, \proglang{Python} 3.11.4), \pkg{RSiena} 1.6.14 (a development version, newer than the CRAN release), \pkg{goldfish} 1.6.12, \pkg{relevent} 1.2.1, \pkg{remify} 4.1.0, \pkg{remstats} 4.1.0, \pkg{remstimate} 3.1.0 (with \pkg{trust} 0.1.9), \pkg{nwcommands} 3.43.2, \pkg{nwergm} 1.17.1, \pkg{nwlsm} 1.0.8, \pkg{nwsbm} 1.1.2, \pkg{nwalaam} 1.4.2, \pkg{nwsaom} 1.10.2, \pkg{nwdynam} 1.11.3 and \pkg{nwrem} 1.7.3.
+Results were obtained with \proglang{Stata} 19.5 MP, \proglang{R} 4.6.0 (reference BLAS and LAPACK 3.10), \pkg{ergm} 4.12.0, \pkg{latentnet} 2.12.0, \pkg{sbm} 1.0.0, \pkg{blockmodels} 1.2.1, \pkg{ALAAMEE} (commit 23b80aa, \proglang{Python} 3.11.4), \pkg{RSiena} 1.6.14 (a development version, newer than the CRAN release), \pkg{goldfish} 1.6.12, \pkg{relevent} 1.2.1, \pkg{remify} 4.1.0, \pkg{remstats} 4.1.0, \pkg{remstimate} 3.1.0 (with \pkg{trust} 0.1.9), \pkg{nwcommands} 3.43.2, \pkg{nwergm} 1.17.1, \pkg{nwlsm} 1.0.8, \pkg{nwsbm} 1.1.2, \pkg{nwalaam} 1.4.2, \pkg{nwsaom} 1.10.2, \pkg{nwdynam} 1.11.3 and \pkg{nwrem} 1.7.3.
 Checks without timing, such as the further comparisons of estimates and the examples, were done on a Mac (Apple silicon, macOS 26.5) with the same releases; the \pkg{nwsbm} fits of the 192 further networks ran on the benchmark machine.
 The archive gives further details of both machines.
 
 \section*{Conflict of interest}
 The author develops and maintains the \nwc{} packages that are benchmarked here and is not an author of the programs with which they are compared.
-The author has a contract with Stata Press for a forthcoming book on these commands, \textit{Network Analysis with Stata}, and is not employed by StataCorp.
+The author has a contract with Stata Press for a forthcoming book on these commands, \textit{Network Analysis with \proglang{Stata}}, and is not employed by StataCorp.
 
 \section*{Funding}
 The author received no financial support for the research, authorship or publication of this article.

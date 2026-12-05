@@ -1,9 +1,6 @@
 \RequirePackage{xr-hyper}
-\documentclass[article,nojss]{jss}
+\documentclass[article,nojss,nofooter]{jss}
 \usepackage{booktabs,graphicx}
-% package names in italics (not bold)
-\renewcommand{\pkg}[1]{\textit{#1}}
-\newcommand{\TODO}[1]{\textbf{[#1]}}
 \newcommand{\nwc}{\pkg{nwcommands}}
 
 \author{Thomas U.\ Grund\\RWTH Aachen University}
@@ -62,7 +59,7 @@ Package & Scope of the \proglang{R} reference & Implemented\\
 \pkg{nwergm} 1.17.1 & 139 terms of \pkg{ergm} 4.12.0 & 123 of the 139 terms as in \pkg{ergm} (88\%) and two in part (90\% counting these); maximum pseudolikelihood, Monte Carlo maximum likelihood and Bayesian estimation; sample-space constraints and missing data; simulation; goodness of fit; directed, undirected and two-mode networks\\[6pt]
 \pkg{nwlsm} 1.0.8 & \pkg{latentnet} 2.12.0: four tie families (Bernoulli, binomial, Poisson, normal), distance or bilinear latent space, latent clusters, random sender, receiver and sociality effects, any \pkg{ergm} term as fixed effect, posterior-mode and maximum likelihood fits & the four families, both latent terms in one to ten dimensions, two to six clusters, the three random effects, edge covariates and absolute node differences; a latent space model for social influence that \pkg{latentnet} does not have\\[6pt]
 \pkg{nwsbm} 1.1.2 & \pkg{sbm} 1.0.0 and \pkg{blockmodels} 1.2.1: Bernoulli, Poisson and Gaussian block models for one-mode, two-mode, multiplex and multipartite networks, with covariates & the same three tie models for one-mode and two-mode networks, dyadic and node-difference covariates, degree correction (Poisson), selection of the number of blocks by the ICL of \pkg{blockmodels} or the exact ICL\\[6pt]
-\pkg{nwalaam} 1.4.2 & ALAAMEE (\proglang{Python}, commit 23b80aa): autologistic actor attribute models for undirected, directed and two-mode networks, estimated by equilibrium expectation or stochastic approximation & undirected, directed and two-mode networks; density, activity, contagion in several forms, stars, triangles, geometrically weighted effects, four-cycles and covariates; stochastic approximation (the default), the equilibrium-expectation update of ALAAMEE and pseudo-likelihood; three samplers; simulation, goodness of fit and convergence diagnostics; the change statistics agree with those of ALAAMEE to rounding error on random networks\\[6pt]
+\pkg{nwalaam} 1.4.2 & \pkg{ALAAMEE} (\proglang{Python}, commit 23b80aa): autologistic actor attribute models for undirected, directed and two-mode networks, estimated by equilibrium expectation or stochastic approximation & undirected, directed and two-mode networks; density, activity, contagion in several forms, stars, triangles, geometrically weighted effects, four-cycles and covariates; stochastic approximation (the default), the equilibrium-expectation update of \pkg{ALAAMEE} and pseudo-likelihood; three samplers; simulation, goodness of fit and convergence diagnostics; the change statistics agree with those of \pkg{ALAAMEE} to rounding error on random networks\\[6pt]
 \pkg{nwsaom} 1.10.2 & the effects table of \pkg{RSiena} 1.6.14: 457 distinct effect names (824 rows in one data configuration; the effects differ by variable type and context) & at least one variant of 418 of the 457 effect names (91\%), and every variant of 339 of them (74\%; without \code{WXZX}, see below); undirected and two-mode networks, several behaviours, conditional and unconditional estimation, maximum likelihood and Bayesian estimation, several groups with meta-analysis, goodness of fit\\[6pt]
 \pkg{nwdynam} 1.11.3 & the 23 effects of the effects catalogue of \pkg{goldfish} 1.6.12; models DyNAM, DyNAMi and REM with choice, rate and choice-coordination sub-models & all 23 effects (100\%), with windowed and weighted variants; DyNAM with the choice, rate and choice-coordination sub-models\\[6pt]
 \pkg{nwrem} 1.7.3 & \pkg{relevent} 1.2-1 (\code{rem.dyad}): ordinal and waiting-time likelihood; maximum likelihood, posterior mode and two simulation-based methods; sampled risk sets; degree, inertia, recency, triadic, shared-partner, covariate and fixed effects and participation shifts & the two likelihoods, maximum likelihood and posterior mode, restricted risk sets with entry and exit, and the effects named, with the definitions of \pkg{relevent} (except the shared out-partner statistic, which \pkg{relevent} computes asymmetrically); not the simulation-based estimation, sampled risk sets, simulation, residuals or time-varying covariates; \code{estat} commands for the rank of observed events, and for actors and time\\[6pt]
@@ -98,7 +95,7 @@ For \pkg{nwdynam}, \pkg{nwlsm} and \pkg{nwsbm} I ran the options of Table~\ref{s
 
 \section{Specification of the models} \label{app:tables}
 \subsection*{Exponential random graph models}
-The names are those used in the tables.
+Table~\ref{tab:specE} lists the models; the names are those used in the tables of results.
 {\small
 \renewcommand{\arraystretch}{1.1}
 \begin{table}[H]
@@ -122,7 +119,7 @@ E8 & friendships among 205 students of the Faux Mesa High school, undirected & e
 }
 \subsection*{Stochastic actor-oriented models}
 The Glasgow data are the friendship network and the alcohol and smoking behaviour of 50 pupils, observed in three waves, that ship with \pkg{RSiena}; models for two waves use the first two, and the larger networks are built from copies of these data.
-Effects are named as in \pkg{RSiena}, and gwesp has the parameter 0.69. S21 to S26 use the unconditional method of moments.
+Table~\ref{tab:specS} lists the models. Effects are named as in \pkg{RSiena}, and gwesp has the parameter 0.69. S21 to S26 use the unconditional method of moments.
 {\small
 \renewcommand{\arraystretch}{1.1}
 \begin{longtable}{L{1.6cm}L{5.4cm}L{6.2cm}}
@@ -167,7 +164,8 @@ S27 & Glasgow, 3 waves & outdegree, reciprocity, gwesp, transitive triplets with
 \end{longtable}
 }
 \subsection*{Autologistic actor attribute models}
-The simulated networks are ring lattices with six neighbours per actor and 10\% rewired ties (150, 300, 600 and 1{,}500 ties). Their covariate was drawn with probability 0.5, and their outcome with the sampler of ALAAMEE from \code{density} $-2.5$, \code{activity} 0.10, \code{contagion} 0.50, \code{triangle1} 0.05 and a covariate effect of 0.50.
+Table~\ref{tab:specA} lists the models.
+The simulated networks are ring lattices with six neighbours per actor and 10\% rewired ties (150, 300, 600 and 1{,}500 ties). Their covariate was drawn with probability 0.5, and their outcome with the sampler of \pkg{ALAAMEE} from \code{density} $-2.5$, \code{activity} 0.10, \code{contagion} 0.50, \code{triangle1} 0.05 and a covariate effect of 0.50.
 The networks and outcomes are in the archive (\path{more_families/data_alaam}).
 {\small
 \renewcommand{\arraystretch}{1.1}
@@ -187,7 +185,7 @@ A4--A7 & simulated, undirected, 50, 100, 200 and 500 actors; binary covariate & 
 \end{table}
 }
 \subsection*{Dynamic network actor models}
-Each effect set is fitted to simulated event logs of six sizes (events and actors: 200 and 20; 1{,}000 and 30; 5{,}000 and 20; 5{,}000 and 50; 5{,}000 and 100; 20{,}000 and 100), which gives 30 cells. The actors have a group and a numeric covariate.
+Each effect set is fitted to simulated event logs of six sizes (events and actors: 200 and 20; 1{,}000 and 30; 5{,}000 and 20; 5{,}000 and 50; 5{,}000 and 100; 20{,}000 and 100), which gives 30 cells. The actors have a group and a numeric covariate. Table~\ref{tab:specD} lists the effect sets.
 {\small
 \renewcommand{\arraystretch}{1.1}
 \begin{table}[H]
@@ -207,6 +205,7 @@ D5 & rate & as D4, and an actor covariate\\
 \end{table}
 }
 \subsection*{Latent space models}
+Table~\ref{tab:specL} lists the models.
 The networks were drawn with $\mathrm{logit}\, p_{ij} = 1 - d_{ij}$ and positions from a bivariate normal distribution. Both programs retain 1{,}000 draws after a burn-in of 2{,}000, with a thinning of 10.
 {\small
 \renewcommand{\arraystretch}{1.1}
@@ -248,6 +247,7 @@ R5 & as R1, and \code{covsnd}, \code{covrec}, \code{covint}\\
 \end{table}
 }
 \subsection*{Stochastic block models}
+Table~\ref{tab:specB} lists the benchmarks.
 The networks have three planted blocks of nearly equal size, with a density of 0.30 within and 0.04 between blocks. All programs search up to a limit of five blocks (\code{maxblocks(5)} in \pkg{nwsbm}).
 {\small
 \renewcommand{\arraystretch}{1.1}
@@ -285,22 +285,22 @@ The numbers of the text that summarise these cells come from the same files; the
 \begin{table}[H]
 \centering
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/alaam.tex}}}
-\caption{ALAAMs, \pkg{nwalaam} against ALAAMEE: median time over five seeds. For equilibrium expectation, the standard errors are those of the \proglang{R} script of ALAAMEE, there is no common convergence criterion, and the last column gives the time of \pkg{nwalaam} with its default 30 runs. A1: SA of ALAAMEE gave estimates in one of five seeds, so that the difference is from one fit, and its time is the median of all five.}
+\caption{ALAAMs, \pkg{nwalaam} against \pkg{ALAAMEE}: median time over five seeds. For equilibrium expectation, the standard errors are those of the \proglang{R} script of \pkg{ALAAMEE}, there is no common convergence criterion, and the last column gives the time of \pkg{nwalaam} with its default 30 runs. A1: SA of \pkg{ALAAMEE} gave estimates in one of five seeds, so that the difference is from one fit, and its time is the median of all five.}
 \label{tab:alaam}
 \end{table}
-\subsection*{ALAAMs: equilibrium expectation}
+\subsection*{ALAAMs: Equilibrium expectation}
 \label{s:ee}
-For the standard errors of EE, ALAAMEE uses an \proglang{R} script (\proglang{R} 4.6.0, \pkg{mcmcse} 1.4-1, to which I added one line so that it compiles with the compiler of the machine), which I timed separately; it is not part of the fit time.
-\pkg{nwalaam} ran EE with 50,000 iterations on one thread, with 10 runs (the number that I used for ALAAMEE) and with 30 runs (its default).
-ALAAMEE ran EE with 50,000 iterations and its default learning rate in 10 runs per fit, not in the 30 of its usual practice, because a fit with 10 runs already takes more than half an hour.
-With EE the largest difference is in the contagion estimate of A2, 0.43 with \pkg{nwalaam} and 0.48 with ALAAMEE, which also varies more between seeds with \pkg{nwalaam} (standard deviation 0.049 against 0.011).
-This difference is 0.28 standard errors of the \proglang{R} script of ALAAMEE and 1.05 standard errors that follow from the Fisher information of the statistics that ALAAMEE writes out; in all other models the means differ by at most 0.002 standard errors of the script.
+For the standard errors of EE, \pkg{ALAAMEE} uses an \proglang{R} script (\proglang{R} 4.6.0, \pkg{mcmcse} 1.4-1, to which I added one line so that it compiles with the compiler of the machine), which I timed separately; it is not part of the fit time.
+\pkg{nwalaam} ran EE with 50,000 iterations on one thread, with 10 runs (the number that I used for \pkg{ALAAMEE}) and with 30 runs (its default).
+\pkg{ALAAMEE} ran EE with 50,000 iterations and its default learning rate in 10 runs per fit, not in the 30 of its usual practice, because a fit with 10 runs already takes more than half an hour.
+With EE the largest difference is in the contagion estimate of A2, 0.43 with \pkg{nwalaam} and 0.48 with \pkg{ALAAMEE}, which also varies more between seeds with \pkg{nwalaam} (standard deviation 0.049 against 0.011).
+This difference is 0.28 standard errors of the \proglang{R} script of \pkg{ALAAMEE} and 1.05 standard errors that follow from the Fisher information of the statistics that \pkg{ALAAMEE} writes out; in all other models the means differ by at most 0.002 standard errors of the script.
 The standard errors of the script are 3.6 to 7.9 times larger than those from the Fisher information, and the standard errors of \pkg{nwalaam} are 0.53 to 1.21 times the latter.
 I did not find out why the script's standard errors are larger and did not change it.
 
-With 10 runs, ALAAMEE took 2{,}080 to 2{,}840 seconds and \pkg{nwalaam} 14 to 38 seconds (74 to 153 times as fast); with its default 30 runs \pkg{nwalaam} needed 41 to 114 seconds, 25 to 51 times less than ALAAMEE with 10 runs.
+With 10 runs, \pkg{ALAAMEE} took 2{,}080 to 2{,}840 seconds and \pkg{nwalaam} 14 to 38 seconds (74 to 153 times as fast); with its default 30 runs \pkg{nwalaam} needed 41 to 114 seconds, 25 to 51 times less than \pkg{ALAAMEE} with 10 runs.
 SA and EE do not give the same estimates in either program (in A2 the contagion is 0.30 with SA and 0.43 to 0.48 with EE), so I compare the programs within each estimator.
-I did not run ALAAMEE with 30 EE runs, directed triangle effects, goodness of fit or other thread counts.
+I did not run \pkg{ALAAMEE} with 30 EE runs, directed triangle effects, goodness of fit or other thread counts.
 \begin{table}[H]
 \centering
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/dynam_all.tex}}}
@@ -331,8 +331,8 @@ I did not run ALAAMEE with 30 EE runs, directed triangle effects, goodness of fi
 \subsection*{The reference programs} \label{s:where}
 Figure~\ref{s:wherefig} shows, for one cell of each family, the division of the time of the reference program by operation (models as in Appendix~\ref{app:tables}).
 The basis differs between the rows and is named in each.
-The shares of \pkg{goldfish} are shares of elapsed time (preprocessing and the rest), those of \pkg{remverse} from the times of its steps and of its likelihood calls, and those of the others from profiles ( \pkg{py-spy} samples of an equilibrium-expectation run for ALAAMEE, sampling profiles elsewhere).
-For \pkg{remverse} the kernel is its compiled likelihood and the preparation the building and copying of the statistics; for ALAAMEE the kernel is the change statistics and the access to the graph.
+The shares of \pkg{goldfish} are shares of elapsed time (preprocessing and the rest), those of \pkg{remverse} from the times of its steps and of its likelihood calls, and those of the others from profiles ( \pkg{py-spy} samples of an equilibrium-expectation run for \pkg{ALAAMEE}, sampling profiles elsewhere).
+For \pkg{remverse} the kernel is its compiled likelihood and the preparation the building and copying of the statistics; for \pkg{ALAAMEE} the kernel is the change statistics and the access to the graph.
 The bars therefore describe each program; they do not compare the rows as one measurement would, and they say nothing about the absolute times, which the tables give.
 \begin{figure}[H]
 \centering
