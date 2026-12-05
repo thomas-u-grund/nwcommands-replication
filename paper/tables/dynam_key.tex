@@ -1,10 +1,12 @@
-\begin{tabular}{L{3.4cm}R{1.1cm}R{1.2cm}R{1.2cm}R{0.9cm}R{1.2cm}R{1.0cm}R{1.0cm}}
-\hline
-effect set; event log & default (s) & compiled (s) & nwdynam (s) & ratio & preproc. (s) & gf conv. & nw no error \\
-\hline
-D1 (choice model); 200 events, 20 actors & 0.487 & 0.266 & 0.0070 & 38.0 & 0.265 & 5/5 & 5/5 \\
-D1 (choice model); 5{,}000 events, 50 actors & 14.6 & 6.59 & 0.032 & 206 & 6.57 & 5/5 & 5/5 \\
-D1 (choice model); 20{,}000 events, 100 actors & 102 & 26.9 & 0.201 & 134 & 26.2 & 5/5 & 5/5 \\
-D4 (rate model); 20{,}000 events, 100 actors & 358 & 24.6 & 0.180 & 137 & 19.9 & 0/3 & 5/5 \\
-\hline
+\begin{tabular}{@{}L{2.90cm}R{1.11cm}R{1.11cm}R{1.11cm}R{1.11cm}R{1.11cm}R{1.11cm}R{1.11cm}R{1.11cm}R{1.11cm}R{1.11cm}@{}}
+\toprule
+ & \multicolumn{3}{c}{\scriptsize Time (s)} & \multicolumn{2}{c}{\scriptsize Time ratio} & \multicolumn{1}{c}{\scriptsize Est. diff.} & \multicolumn{3}{c}{\scriptsize Converged} & \multicolumn{1}{c}{\scriptsize Preproc.} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-7}\cmidrule(lr){8-10}\cmidrule(lr){11-11}
+Model; events / actors & {\scriptsize default} & {\scriptsize comp.} & {\scriptsize nwdynam} & {\scriptsize default} & {\scriptsize comp.} & {\scriptsize (SE)} & {\scriptsize default} & {\scriptsize comp.} & {\scriptsize nwdynam} & {\scriptsize (s)} \\
+\midrule
+D1; 200 / 20 & 0.489 & 0.269 & 0.0080 & 61.1 & 33.6 & <0.01 & 5/5 & 5/5 & 5/5 & 0.271 \\
+D1; 5{,}000 / 50 & 14.6 & 6.53 & 0.031 & 470 & 211 & <0.01 & 5/5 & 5/5 & 5/5 & 6.58 \\
+D1; 20{,}000 / 100 & 107 & 27.8 & 0.203 & 528 & 137 & <0.01 & 5/5 & 5/5 & 5/5 & 27.2 \\
+D4; 20{,}000 / 100 & 373 & 25.8 & 0.183 & 2\,036 & 141 & <0.01 & 0/5 & 0/5 & 5/5 & 21.0 \\
+\bottomrule
 \end{tabular}

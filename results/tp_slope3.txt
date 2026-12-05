@@ -1,8 +1,5 @@
-command: scripts/tp_run3.sh (Rscript scripts/ergm_tp.R 100 THETA FORMULA; stata -b do scripts/ergm_tp3.do; taskset -c 6; 3 repeats; intervals 2000 and 102000, burn-in 200000, nsim 20, 100 actors, undirected, seed 1)
-versions: nwcommands 3.36.1, nwergm 1.16.0, ergm 4.12.0, stata-mp 19.5; env9.sh
+command: scripts/profiling/tp_run3.sh (Rscript scripts/profiling/ergm_tp.R 100 THETA FORMULA; stata -b do scripts/profiling/ergm_tp3.do; taskset -c 6; 3 repeats; intervals 2000 and 102000, burn-in 200000, nsim 20, 100 actors, undirected, seed 1)
+versions: nwcommands 3.43.2, nwergm 1.17.1, ergm 4.12.0, stata-mp 19.5; env9.sh
 columns: mode = net (generate() networks, as in the old tp_slope.csv), stats (output(stats), as the R side); t2000, t102000 = mean of the two timed calls at that interval (nwergm) or the single call (ergm); us_per_step = 1e6 (t102000 - t2000) / (20 x 100000)
-start 2026-11-24T10:34:49+01:00
-end 2026-11-24T10:37:40+01:00
-NOTE (2026-11-24): the first push of tp_slope3.csv (commit b29c32a, scripts/ergm_tp.do without warm-up) had a negative nwergm gwesp slope (-0.24); it is superseded by this version. Cause: the first simulate call of a Stata process costs about 1 s more than later calls.
-OPEN: for gwesp in mode net, nwergm gives 0.26 microseconds per step, half of mode stats (0.50, which equals the 1.15.1 value 0.49 and the 15 Ir/ns of the instruction counts). 6913 Ir per step (cnt3_kernel.csv, run in mode net) at 0.26 microseconds would be 27 Ir/ns, which the machine cannot do. Not explained; the mode net gwesp slope should not be used until it is. Edges and triangle agree between the modes (0.23-0.24 and 0.25-0.26).
-UPDATE: the OPEN item above is explained, see results/nwergm_simulate_replace_bug.txt: mode net numbers are invalid (nwergm 1.16.0 bug on repeated generate() names); use mode stats rows only.
+start 2026-12-04T12:54:32+01:00
+end 2026-12-04T12:57:38+01:00

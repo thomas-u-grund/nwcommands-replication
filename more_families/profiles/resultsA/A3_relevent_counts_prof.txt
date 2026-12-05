@@ -1,0 +1,4 @@
+cell,S1_nodsnd_nidrec_e5000,hess,TRUE,elapsed,17.004,objective_calls,50,objective_secs,14.677,per_call_ms,293.54,optim_fn,10,optim_gr,6,compute.time,17.003,nparm,2
+cell,S3_degree4_inertia_e1000,hess,TRUE,elapsed,112.539,objective_calls,261,objective_secs,112.388,per_call_ms,430.61,optim_fn,21,optim_gr,8,compute.time,112.538,nparm,6
+cell,S5_covariates_e5000,hess,TRUE,elapsed,84.599,objective_calls,243,objective_secs,82.277,per_call_ms,338.59,optim_fn,43,optim_gr,10,compute.time,84.599,nparm,5
+cell,S1_nodsnd_nidrec_e20000,hess,TRUE,elapsed,426.747,objective_calls,85,objective_secs,395.254,per_call_ms,4650.05,optim_fn,29,optim_gr,10,compute.time,426.746,nparm,2

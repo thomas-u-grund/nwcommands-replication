@@ -1,33 +1,35 @@
-\begin{tabular}{L{6.5cm}R{1.05cm}R{1.05cm}R{0.8cm}R{1.05cm}R{1.05cm}R{1.05cm}}
-\hline
-model & RSiena (s) & nwsaom (s) & ratio & RSiena conv. & nwsaom conv. & max diff (SE) \\
-\hline
-S1: outdegree, reciprocity & 1.43 & 0.367 & 3.9 & 5/5 & 5/5 & 0.06 \\
-S2: S1 and gwesp & 3.24 & 0.909 & 3.6 & 5/5 & 5/5 & 0.02 \\
-S3: S2 and same smoking & 3.98 & 1.02 & 3.9 & 5/5 & 5/5 & 0.07 \\
-S4: S2, in-degree popularity, activity & 5.10 & 1.54 & 3.3 & 5/5 & 5/5 & 0.09 \\
-S5: S2, alcohol ego, alter, similarity & 6.03 & 1.62 & 3.7 & 5/5 & 5/5 & 0.05 \\
-S6: S2, unconditional estimation & 4.17 & 1.12 & 3.7 & 5/5 & 5/5 & 0.04 \\
-S7: undirected: degree & 0.625 & 0.131 & 4.8 & 5/5 & 5/5 & 0.02 \\
-S8: undirected: degree, joint change & 1.63 & 0.114 & 14.3 & 5/5 & 5/5 & 0.06 \\
-S9: co-evolution, friendship and alcohol & 8.25 & 1.94 & 4.2 & 5/5 & 5/5 & 0.03 \\
-S10: co-evolution, friendship and smoking & 9.37 & 2.02 & 4.6 & 5/5 & 4/5 & 0.04 \\
-S11: as S9 for 2 waves & 3.23 & 0.737 & 4.4 & 5/5 & 5/5 & 0.04 \\
-S12: 100 pupils: outdegree, reciprocity, gwesp & 12.3 & 3.22 & 3.8 & 5/5 & 5/5 & 0.05 \\
-S13: 200 pupils: outdegree, reciprocity, gwesp & 51.7 & 12.1 & 4.3 & 5/5 & 5/5 & 0.04 \\
-S14: 500 pupils: outdegree, reciprocity, gwesp & 348 & 83.2 & 4.2 & 5/5 & 5/5 & 0.05 \\
-S15: 200 pupils with alcohol co-evolution & 114 & 20.7 & 5.5 & 5/5 & 5/5 & 0.07 \\
-S16: network effects with covariates & 9.40 & 2.59 & 3.6 & 5/5 & 5/5 & 0.06 \\
-S17: S16 with alcohol co-evolution & 13.4 & 3.17 & 4.2 & 4/5 & 5/5 & 0.05 \\
-S18: undirected: degree, gwesp, covariates & 1.40 & 0.382 & 3.7 & 5/5 & 5/5 & 0.01 \\
-S19: S16 with 200 pupils & 161 & 30.9 & 5.2 & 4/5 & 5/5 & 0.07 \\
-S20: S17 with 200 pupils & 190 & 33.9 & 5.6 & 4/5 & 4/5 & 0.08 \\
-S21: two-mode, 4-cycles, unconditional & 5.16 & 1.21 & 4.3 & 1/5 & 5/5 & 0.09 \\
-S22: two-mode, more structural effects & 1.09 & 0.539 & 2.0 & 5/5 & 5/5 & 0.04 \\
-S23: two networks, cross effect & 7.34 & 2.71 & 2.7 & 5/5 & 4/5 & 0.02 \\
-S24: S23 with smoking behaviour & 15.1 & 2.41 & 6.3 & 4/5 & 5/5 & 0.04 \\
-S25: S24 with cross effects & 21.5 & 5.55 & 3.9 & 4/5 & 5/5 & 0.03 \\
-S26: two undirected networks, cross effect & 5.94 & 2.15 & 2.8 & 5/5 & 5/5 & 0.05 \\
-S27: gwesp, reciprocity, covariate-triad & 8.53 & 2.97 & 2.9 & 5/5 & 5/5 & 0.05 \\
-\hline
+\begin{tabular}{@{}L{6.40cm}R{1.29cm}R{1.29cm}R{1.29cm}R{1.29cm}R{1.29cm}R{1.29cm}@{}}
+\toprule
+ & \multicolumn{2}{c}{\scriptsize Time (s)} & \multicolumn{1}{c}{\scriptsize Time ratio} & \multicolumn{1}{c}{\scriptsize Est. diff.} & \multicolumn{2}{c}{\scriptsize Converged} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}
+Model & {\scriptsize RSiena} & {\scriptsize nwsaom} & {\scriptsize RSiena} & {\scriptsize (SE)} & {\scriptsize RSiena} & {\scriptsize nwsaom} \\
+\midrule
+S1: outdegree, reciprocity & 1.42 & 0.366 & 3.9 & 0.06 & 5/5 & 5/5 \\
+S2: S1 and gwesp & 3.23 & 0.910 & 3.6 & 0.02 & 5/5 & 5/5 \\
+S3: S2 and same smoking & 3.97 & 1.02 & 3.9 & 0.07 & 5/5 & 5/5 \\
+S4: S2, in-degree popularity, activity & 5.14 & 1.55 & 3.3 & 0.09 & 5/5 & 5/5 \\
+S5: S2, alcohol ego, alter, similarity & 6.03 & 1.64 & 3.7 & 0.05 & 5/5 & 5/5 \\
+S6: S2, unconditional estimation & 4.19 & 1.12 & 3.7 & 0.04 & 5/5 & 5/5 \\
+S7: undirected: degree & 0.626 & 0.133 & 4.7 & 0.02 & 5/5 & 5/5 \\
+S8: undirected: degree, joint change & 1.62 & 0.118 & 13.7 & 0.06 & 5/5 & 5/5 \\
+S9: co-evolution, friendship and alcohol & 8.29 & 1.97 & 4.2 & 0.03 & 5/5 & 5/5 \\
+S10: co-evolution, friendship and smoking & 9.44 & 2.05 & 4.6 & 0.04 & 5/5 & 4/5 \\
+S11: alcohol co-evolution, 2 waves & 3.22 & 0.766 & 4.2 & 0.04 & 5/5 & 5/5 \\
+S12: 100 pupils: outdegree, reciprocity, gwesp & 12.2 & 3.22 & 3.8 & 0.05 & 5/5 & 5/5 \\
+S13: 200 pupils: outdegree, reciprocity, gwesp & 51.0 & 12.2 & 4.2 & 0.04 & 5/5 & 5/5 \\
+S14: 500 pupils: outdegree, reciprocity, gwesp & 354 & 84.7 & 4.2 & 0.05 & 5/5 & 5/5 \\
+S15: 200 pupils with alcohol co-evolution & 113 & 20.9 & 5.4 & 0.07 & 5/5 & 5/5 \\
+S16: network effects with covariates & 9.41 & 2.60 & 3.6 & 0.06 & 5/5 & 5/5 \\
+S17: network effects, alcohol co-evolution & 13.4 & 3.19 & 4.2 & 0.05 & 4/5 & 5/5 \\
+S18: undirected: degree, gwesp, covariates & 1.39 & 0.404 & 3.4 & 0.01 & 5/5 & 5/5 \\
+S19: S16 with 200 pupils & 160 & 31.5 & 5.1 & 0.07 & 4/5 & 5/5 \\
+S20: S17 with 200 pupils & 189 & 34.4 & 5.5 & 0.08 & 4/5 & 4/5 \\
+S21: two-mode, 4-cycles, unconditional & 5.17 & 1.24 & 4.2 & 0.09$^{\dagger}$ & 1/5 & 5/5 \\
+S22: two-mode, more structural effects & 1.10 & 0.570 & 1.9 & 0.04 & 5/5 & 5/5 \\
+S23: two networks, cross effect & 7.34 & 2.76 & 2.7 & 0.02 & 5/5 & 4/5 \\
+S24: two networks and smoking & 15.0 & 2.52 & 6.0 & 0.04 & 4/5 & 5/5 \\
+S25: S24 with other effects & 21.5 & 5.70 & 3.8 & 0.03 & 4/5 & 5/5 \\
+S26: undirected and directed network & 5.94 & 2.19 & 2.7 & 0.05 & 5/5 & 5/5 \\
+S27: gwesp, reciprocity, covariate-triad & 8.53 & 3.04 & 2.8 & 0.05 & 5/5 & 5/5 \\
+\bottomrule
 \end{tabular}

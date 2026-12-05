@@ -1,0 +1,4 @@
+idx,short,opt
+1,avDeg,avdeg(2)
+2,outMore_ego,ownx(outmoreego:2)
+3,primCompress,ownx(primcompress:10)

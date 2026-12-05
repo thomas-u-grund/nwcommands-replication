@@ -1,6 +1,0 @@
-command: python scripts/tp_run_win.py (Rscript scripts/ergm_tp_win.R 100 THETA FORMULA; StataMP-64 /e do scripts/ergm_tp3_win.do; one logical CPU (8) via SetProcessAffinityMask; 3 repeats; intervals 2000 and 102000, burn-in 200000, nsim 20, 100 actors, undirected, seed 1)
-versions: nwcommands 3.39.0 (5d520d65), nwergm 1.16.1 (f5e4cef9), ergm 4.12.0, R 4.6.2 (reference BLAS), StataNow 19.5 MP; Windows 11, i7-12700, High performance power plan
-columns: mode = net (generate() networks), stats (output(stats), as the R side); t2000, t102000 = mean of the two timed calls at that interval (nwergm) or the single call (ergm); us_per_step = 1e6 (t102000 - t2000) / (20 x 100000)
-stats file: mean simulated statistics per network (20 networks) at each interval; net-mode statistics computed in Mata from the stored networks (gwesp decay 0.5, fixed)
-start 2026-11-27T00:34:23
-end 2026-11-27T00:41:30

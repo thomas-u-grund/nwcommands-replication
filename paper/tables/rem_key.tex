@@ -1,0 +1,22 @@
+\begin{tabular}{@{}L{4.2cm}R{2.1cm}R{1.0cm}R{1.1cm}R{1.0cm}R{1.3cm}R{1.0cm}R{1.4cm}@{}}
+\toprule
+ & & \pkg{nwrem} & \multicolumn{2}{c}{\pkg{remverse}} & \multicolumn{2}{c}{\pkg{relevent}} & \pkg{remverse} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+effect set & events / actors & time & time & ratio & time & ratio & converged \\
+\midrule
+R1: 2 degree effects & 200 / 20 & 0.006 & 0.057 & 9.5 & 0.136 & 22.7 & 5/5 \\
+ & 20,000 / 100 & 0.205 & 130 & 633 & 427 & 2{,}084 & 5/5 \\
+\addlinespace[2pt]
+R2: 4 degree effects & 200 / 20 & 0.007 & 0.103 & 14.7 & 0.298 & 42.6 & 5/5 \\
+ & 20,000 / 100 & 0.249 & 280 & 1{,}123 & 907 & 3{,}644 & 5/5 \\
+\addlinespace[2pt]
+R3: R2 + 2 inertia effects & 200 / 20 & 0.011 & 0.116 & 10.5 & 7.10 & 646 & 5/5 \\
+ & 20,000 / 100 & 9.35 & 454 & 48.5 & timeout & -- & 5/5 \\
+\addlinespace[2pt]
+R4: 2 degree + 2 recency effects & 200 / 20 & 0.009 & 0.069 & 7.7 & 0.412 & 45.8 & 5/5 \\
+ & 20,000 / 100 & 6.67 & 228 & 34.1 & 969 & 145 & 5/5 \\
+\addlinespace[2pt]
+R5: 2 degree + 3 covariate effects & 200 / 20 & 0.009 & 0.093 & 10.3 & 0.571 & 63.4 & 5/5 \\
+ & 20,000 / 100 & 0.337 & 288 & 853 & 1{,}389 & 4{,}121 & 5/5 \\
+\bottomrule
+\end{tabular}

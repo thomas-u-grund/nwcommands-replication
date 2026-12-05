@@ -1,0 +1,23 @@
+\begin{tabular}{@{}L{4.8cm}R{0.9cm}R{1.1cm}R{1.5cm}L{4.9cm}@{}}
+\toprule
+ & & \multicolumn{2}{c}{Time ratio} & \\
+\cmidrule(lr){3-4}
+Comparison & Cells & median & range & Agreement of estimates \\
+\midrule
+ergm vs nwergm, default settings & 8/8 & 3.9 & 3.4--5.8 & mean estimates within 0.09 SE \\
+latentnet vs nwlsm (1 thread) & 3/3 & 4.6 & 3.6--5.0 & tie probabilities within 0.03 (separate chains) \\
+sbm vs nwsbm, reference BLAS & 4/4 & 3.3 & 2.8--4.2 & same number of blocks, ICL and partition \\
+blockmodels vs nwsbm, reference BLAS & 4/4 & 3.3 & 2.8--4.2 & same number of blocks, ICL and partition \\
+\quad sensitivity: sbm, R with MKL (B3) & 1/1 & 0.8 & -- & times only \\
+\quad sensitivity: blockmodels, R with MKL (B3) & 1/1 & 0.8 & -- & times only \\
+ALAAMEE vs nwalaam, stochastic approximation & 7/7 & 42.7 & 11.8--167 & means within 0.13 SE of ALAAMEE (A1: one fit of ALAAMEE) \\
+ALAAMEE vs nwalaam, equilibrium expectation (10 runs) & 7/7 & 84.2 & 73.9--153 & A2 contagion: 0.28 SE of the script, 1.05 Fisher SE; other models within 0.002 SE of the script \\
+RSiena vs nwsaom & 27/27 & 3.9 & 1.9--13.7 & within 0.09 SE (converged fits) \\
+goldfish compiled engine vs nwdynam & 30/30 & 116 & 17.8--259 & coefficients within $5\times10^{-7}$ (common check) \\
+\quad sensitivity: goldfish default engine & 30/30 & 405 & 33.3--2036 & differ by less than $10^{-5}$ (30 cells) \\
+\quad sensitivity: compiled engine, prepared statistics reused & 1/1 & 3.8 & -- & same fit of goldfish \\
+remverse vs nwrem & 30/30 & 82 & 7.7--1493 & coefficients within 0.0025 SE of nwrem \\
+relevent (Hessian) vs nwrem & 28/30 & 535 & 22.7--4276 & within 0.036 SE (28 cells) \\
+relevent (no Hessian) vs nwrem & 29/30 & 316 & 17.3--3778 & within 0.036 SE of the Hessian fits (28 cells); 1 further cell within 0.12\% \\
+\bottomrule
+\end{tabular}

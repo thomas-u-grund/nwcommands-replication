@@ -1,0 +1,57 @@
+5250 samples
+   75.1%  ergm.so
+   14.5%  libR.so
+    8.3%  libm.so.6
+    1.3%  libc.so.6
+    0.2%  libdeflate.so.0
+    0.2%  libtirpc.so.3.0.0
+    0.1%  libicui18n.so.70.1
+    0.1%  stats.so
+
+libR.so: 759 samples (14.5% of all)  top functions:
+   18.3% of lib    2.6% of all  R_BadLongVector
+   10.3% of lib    1.5% of all  R_ParseString
+    7.5% of lib    1.1% of all  unif_rand
+    5.5% of lib    0.8% of all  R_makePartialMatchWarningCondition
+    5.4% of lib    0.8% of all  Rf_findVarInFrame3
+    4.5% of lib    0.6% of all  Rf_allocVector3
+    3.0% of lib    0.4% of all  R_subassign3_dflt
+    2.9% of lib    0.4% of all  Rf_pmatch
+    2.6% of lib    0.4% of all  R_RestoreGlobalEnvFromFile
+    1.8% of lib    0.3% of all  Rf_getAttrib
+    1.8% of lib    0.3% of all  Rf_cons
+    1.8% of lib    0.3% of all  Rf_log1mexp
+    1.7% of lib    0.2% of all  Rf_allocLang
+    1.7% of lib    0.2% of all  Rf_allocArray
+    1.3% of lib    0.2% of all  R_removeVarFromFrame
+    1.3% of lib    0.2% of all  Rf_mkCharLenCE
+    1.3% of lib    0.2% of all  R_pow_di
+    1.3% of lib    0.2% of all  Rf_eval
+
+network.so: 3 samples (0.1% of all)  top functions:
+   66.7% of lib    0.0% of all  ??
+   33.3% of lib    0.0% of all  setVertexAttribute_R
+
+ergm.so: 3945 samples (75.1% of all)  top functions:
+   30.8% of lib   23.2% of all  kh_get_StrictDyadMapUInt
+   11.6% of lib    8.7% of all  EdgetreeSearch
+   11.5% of lib    8.6% of all  EdgetreeSuccessor
+   10.7% of lib    8.0% of all  EdgetreeMinimum
+    6.5% of lib    4.9% of all  dspUTP_gw_calc
+    5.1% of lib    3.8% of all  kh_put_StrictDyadMapUInt
+    4.1% of lib    3.1% of all  espUTP_gw_calc
+    3.8% of lib    2.8% of all  Mp_SPDyad
+    2.7% of lib    2.0% of all  u__utp_wtnet
+    2.2% of lib    1.7% of all  IncUDyadMapUInt
+    2.0% of lib    1.5% of all  kh_resize_StrictDyadMapUInt
+    0.9% of lib    0.7% of all  AddHalfedgeToTree
+    0.8% of lib    0.6% of all  ChangeStatsDo
+    0.7% of lib    0.5% of all  DeleteHalfedgeFromTreeAt
+    0.6% of lib    0.5% of all  ??
+    0.6% of lib    0.5% of all  GetRandEdge
+    0.6% of lib    0.4% of all  MetropolisHastings
+    0.6% of lib    0.4% of all  c_dgwnsp
+
+libblas.so.3.10.0: 3 samples (0.1% of all)  top functions:
+   66.7% of lib    0.0% of all  ddot_
+   33.3% of lib    0.0% of all  daxpy_

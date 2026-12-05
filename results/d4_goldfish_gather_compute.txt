@@ -1,4 +1,4 @@
-engine gather_compute secs 22.747 
+engine gather_compute secs 22.336 
 List of 2
  $ isConverged: logi FALSE
  $ maxAbsScore: num 0.00685

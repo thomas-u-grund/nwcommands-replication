@@ -1,0 +1,4 @@
+# linux_more2: where the time goes for nwrem/relevent and nwalaam/ALAAMEE (Linux box)
+Notes: `resultsA/NOTE_A.md` (REM: likelihood check, timers, evaluation counts, cost per evaluation, profile) and `resultsB/NOTE_B.md` (ALAAM: counts, profiles, shim split, time per iteration).
+Scripts in `scripts/` (use `$BENCH`, default `$HOME/nwtest/more`; data and trees of `linux_more/`): brute.py (independent likelihood), rel_count.R / rel_evalcost.R / sum_relprof.R (relevent counts, cost per call, Rprof shares), run_shim_rem.py + rem_nw_shim.do and run_shim_alaam.py + alaam_nw_shim.do (LD_PRELOAD shim split; shim sources in `shim/`), count_alaamee_sa.py, prof_alaamee*.sh, spy_alaamee.sh, sum_cprof.py, sum_pyspy.py, b3_periter.py.
+No package was changed; nothing here was run on the other repositories. py-spy 0.4.x was installed in a scratch venv only.

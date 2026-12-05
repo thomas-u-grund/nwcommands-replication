@@ -1,0 +1,56 @@
+6144 samples
+   65.7%  ergm.so
+   22.7%  libR.so
+    8.3%  libm.so.6
+    2.0%  libc.so.6
+    0.5%  libblas.so.3.10.0
+    0.3%  stats.so
+    0.1%  libdeflate.so.0
+    0.1%  libtirpc.so.3.0.0
+
+libR.so: 1396 samples (22.7% of all)  top functions:
+   13.5% of lib    3.1% of all  R_ParseString
+    8.2% of lib    1.9% of all  R_BadLongVector
+    6.4% of lib    1.5% of all  Rf_findVarInFrame3
+    6.4% of lib    1.4% of all  Rf_allocVector3
+    4.9% of lib    1.1% of all  R_makePartialMatchWarningCondition
+    4.7% of lib    1.1% of all  R_subassign3_dflt
+    3.8% of lib    0.9% of all  unif_rand
+    3.4% of lib    0.8% of all  Rf_allocLang
+    2.8% of lib    0.6% of all  Rf_pmatch
+    2.4% of lib    0.6% of all  Rf_getAttrib
+    2.4% of lib    0.5% of all  Rf_eval
+    2.4% of lib    0.5% of all  R_removeVarFromFrame
+    2.0% of lib    0.5% of all  Rf_NewEnvironment
+    1.8% of lib    0.4% of all  R_pow_di
+    1.6% of lib    0.4% of all  Rf_cons
+    1.4% of lib    0.3% of all  Rf_install
+    1.4% of lib    0.3% of all  R_mkClosure
+    1.4% of lib    0.3% of all  Rf_eval_with_gd
+
+ergm.so: 4035 samples (65.7% of all)  top functions:
+   24.8% of lib   16.3% of all  EdgetreeSearch
+   18.2% of lib   12.0% of all  kh_get_StrictDyadMapUInt
+   13.3% of lib    8.7% of all  EdgetreeSuccessor
+   11.7% of lib    7.7% of all  EdgetreeMinimum
+    8.0% of lib    5.2% of all  espOTP_gw_calc
+    4.9% of lib    3.2% of all  Mp_SPDyad
+    2.8% of lib    1.8% of all  IncDDyadMapUInt
+    2.6% of lib    1.7% of all  u__otp_wtnet
+    2.3% of lib    1.5% of all  kh_put_StrictDyadMapUInt
+    1.9% of lib    1.2% of all  ChangeStatsDo
+    1.0% of lib    0.6% of all  kh_getval_StrictDyadMapUInt
+    0.8% of lib    0.6% of all  c_nodematch
+    0.7% of lib    0.5% of all  AddHalfedgeToTree
+    0.7% of lib    0.5% of all  DeleteHalfedgeFromTreeAt
+    0.7% of lib    0.4% of all  Mp_TNT
+    0.6% of lib    0.4% of all  MetropolisHastings
+    0.5% of lib    0.3% of all  DeleteEdgeFromTrees
+    0.4% of lib    0.3% of all  GetRandEdge
+
+libblas.so.3.10.0: 29 samples (0.5% of all)  top functions:
+   55.2% of lib    0.3% of all  dgemm_
+   24.1% of lib    0.1% of all  dnrm2_
+   10.3% of lib    0.0% of all  ddot_
+    6.9% of lib    0.0% of all  daxpy_
+    3.4% of lib    0.0% of all  dgemv_

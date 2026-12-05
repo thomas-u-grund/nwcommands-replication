@@ -1,0 +1,113 @@
+py-spy> Sampling process 100 times a second. Press Control-C to exit.
+
+graph nodes =  200
+graph edges =  600
+graph density =  0.03015075376884422
+Binary attribute x has 0 NA values
+No continuous attributes
+No categorical attributes
+No snowball zones
+positive outcome attribute =  64.0 %
+Zobs =  [128. 774. 275. 876.  76.]
+Running stochastic approximation (run 1  of at most 20 )...
+Phase 1 steps =  22 iters per step =  2000
+Zmean =  [[101.27272727 608.72727273 156.40909091 689.86363636  51.45454545]]
+D = 
+[[  71.83471074  439.07438017  206.84297521  494.62809917   45.87603306]
+ [ 439.07438017 2700.74380165 1272.83884298 3034.69008264  275.48760331]
+ [ 206.84297521 1272.83884298  632.78719008 1419.23760331  128.58677686]
+ [ 494.62809917 3034.69008264 1419.23760331 3450.57231405  315.19834711]
+ [  45.87603306  275.48760331  128.58677686  315.19834711   43.88429752]]
+Phase 1 took 0.2535085678100586 s
+Phase 2 subphases =  5  iters per step =  2000
+subphase 0 a =  0.01 NkMin =  12 NkMax =  212 theta =  [[0. 0. 0. 0. 0.]]
+  subphase 0 finished after 212 iterations (acceptance rate = 0.6085 )
+subphase 1 a =  0.01 NkMin =  30 NkMax =  230 theta =  [[-0.85313583 -0.0976315   0.46918932 -0.0041858   0.42691967]]
+  subphase 1 finished after 230 iterations (acceptance rate = 0.566 )
+subphase 2 a =  0.01 NkMin =  76 NkMax =  276 theta =  [[-1.27168001 -0.07465383  0.55817878 -0.0177263   0.65590691]]
+  subphase 2 finished after 159 iterations (acceptance rate = 0.597 )
+subphase 3 a =  0.005 NkMin =  192 NkMax =  392 theta =  [[-1.29743022 -0.08267436  0.56785642 -0.01841942  0.75005866]]
+  subphase 3 finished after 392 iterations (acceptance rate = 0.591 )
+subphase 4 a =  0.0025 NkMin =  484 NkMax =  684 theta =  [[-1.35677284 -0.06885167  0.57264519 -0.02823992  0.81342127]]
+  subphase 4 finished after 568 iterations (acceptance rate = 0.575 )
+Phase 2 took 18.77554702758789 s
+Phase 3 steps =  1000 iters per step =  2000 burnin =  200000
+XXX Zmatrix = 
+[[126. 761. 263. 840.  71.]
+ [138. 836. 312. 937.  76.]
+ [129. 776. 267. 891.  75.]
+ ...
+ [128. 777. 281. 884.  76.]
+ [130. 788. 270. 908.  77.]
+ [110. 676. 223. 784.  65.]]
+Phase 3 Zmean =  [[126.973 768.003 271.748 868.705  75.024]]
+Phase 3 covariance matrix D = 
+[[ 135.942271  819.178081  485.032196  933.638035   64.162648]
+ [ 819.178081 4956.562991 2934.784756 5665.841885  387.629928]
+ [ 485.032196 2934.784756 1805.280496 3351.45266   227.542048]
+ [ 933.638035 5665.841885 3351.45266  6662.021975  441.17208 ]
+ [  64.162648  387.629928  227.542048  441.17208    40.109424]]
+Phase 3 took 13.329638719558716 s
+Stochastic approximation took 32.35875940322876 s
+            ['Density', 'Activity', 'Contagion', 'TriangleT1', 'oOb.x']
+theta     = [-1.3855656  -0.06642514  0.57004528 -0.02661887  0.84215427]
+std_error = [1.39501929 0.28016656 0.12206192 0.07641549 0.32098339]
+t_ratio   = [-0.08808322 -0.0851812  -0.07653819 -0.08937628 -0.1541085 ]
+Running stochastic approximation (run 2  of at most 20 )...
+Phase 1 steps =  22 iters per step =  2000
+Zmean =  [[130.09090909 787.         284.45454545 890.86363636  75.04545455]]
+D = 
+[[ 149.08264463  893.81818182  556.45867769  969.01239669   80.49586777]
+ [ 893.81818182 5382.45454545 3352.31818182 5863.13636364  476.86363636]
+ [ 556.45867769 3352.31818182 2159.52066116 3681.42561983  294.61570248]
+ [ 969.01239669 5863.13636364 3681.42561983 6541.1177686   508.91528926]
+ [  80.49586777  476.86363636  294.61570248  508.91528926   50.49793388]]
+Phase 1 took 0.2472543716430664 s
+Phase 2 subphases =  5  iters per step =  2000
+subphase 0 a =  0.01 NkMin =  12 NkMax =  212 theta =  [[-1.3855656  -0.06642514  0.57004528 -0.02661887  0.84215427]]
+  subphase 0 finished after 20 iterations (acceptance rate = 0.5315 )
+subphase 1 a =  0.01 NkMin =  30 NkMax =  230 theta =  [[-1.28155528 -0.08159217  0.56510615 -0.02436932  0.82725302]]
+  subphase 1 finished after 114 iterations (acceptance rate = 0.6115 )
+subphase 2 a =  0.01 NkMin =  76 NkMax =  276 theta =  [[-1.29137522 -0.07933981  0.56287167 -0.02495052  0.8559316 ]]
+  subphase 2 finished after 276 iterations (acceptance rate = 0.5445 )
+subphase 3 a =  0.005 NkMin =  192 NkMax =  392 theta =  [[-1.26112852 -0.0799453   0.55870864 -0.02649053  0.85774302]]
+  subphase 3 finished after 392 iterations (acceptance rate = 0.6065 )
+subphase 4 a =  0.0025 NkMin =  484 NkMax =  684 theta =  [[-1.31859065 -0.07612059  0.55820318 -0.02398273  0.89207985]]
+  subphase 4 finished after 684 iterations (acceptance rate = 0.5865 )
+Phase 2 took 17.73374319076538 s
+Phase 3 steps =  1000 iters per step =  2000 burnin =  200000
+XXX Zmatrix = 
+[[142. 862. 323. 965.  85.]
+ [138. 834. 308. 942.  85.]
+ [132. 784. 281. 877.  81.]
+ ...
+ [133. 806. 290. 926.  83.]
+ [136. 822. 290. 927.  76.]
+ [130. 785. 284. 851.  78.]]
+Phase 3 Zmean =  [[127.532 771.373 273.284 873.098  75.55 ]]
+Phase 3 covariance matrix D = 
+[[ 126.746976  763.077564  452.069912  867.522864   61.3314  ]
+ [ 763.077564 4615.477871 2730.483068 5265.664446  370.42885 ]
+ [ 452.069912 2730.483068 1683.939344 3103.646168  217.5668  ]
+ [ 867.522864 5265.664446 3103.646168 6196.706396  424.9741  ]
+ [  61.3314    370.42885   217.5668    424.9741     40.0495  ]]
+Phase 3 took 13.118120670318604 s
+Stochastic approximation took 31.099153757095337 s
+            ['Density', 'Activity', 'Contagion', 'TriangleT1', 'oOb.x']
+theta     = [-1.31617399 -0.07951188  0.56284707 -0.02336823  0.88690249]
+std_error = [1.36938502 0.27151898 0.12190115 0.07630018 0.31272389]
+t_ratio   = [-0.04156972 -0.038668   -0.04181711 -0.03686523 -0.07110726]
+Total estimation time ( 2 runs) was 63.45815062522888 s
+Converged.
+                                          Estimate  Std.Error t-ratio
+                                 Density  -1.316     1.369    -0.042  
+                                Activity  -0.080     0.272    -0.039  
+                               Contagion   0.563     0.122    -0.042 *
+                              TriangleT1  -0.023     0.076    -0.037  
+                                   oOb.x   0.887     0.313    -0.071 *
+
+Running goodness-of-fit test...
+
+py-spy> Stopped sampling because process exited
+py-spy> Wrote raw flamegraph data to '/home/USER/nwtest/more/resultsB/pyspy/S200_sa.raw'. Samples: 6369 Errors: 0
+py-spy> You can use the flamegraph.pl script from https://github.com/brendangregg/flamegraph to generate a SVG

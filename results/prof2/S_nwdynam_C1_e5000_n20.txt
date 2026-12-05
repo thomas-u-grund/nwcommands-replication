@@ -1,16 +1,14 @@
-1204 samples
-   46.5%  stata-mp
-   29.4%  dynam_sim_unix.plugin
-   16.5%  libc.so.6
-    4.9%  libjvm.so
-    1.7%  [anon]
-    0.7%  libz.so.1.2.11
-    0.2%  ld-linux-x86-64.so.2
-    0.1%  [vdso]
+1251 samples
+   48.2%  stata-mp
+   26.3%  dynam_sim_unix.plugin
+   18.3%  libc.so.6
+    4.6%  libjvm.so
+    2.0%  [anon]
+    0.6%  libz.so.1.2.11
 
-dynam_sim_unix.plugin: 354 samples (29.4% of all)  top functions:
-   89.5% of lib   26.3% of all  stata_call
-    5.1% of lib    1.5% of all  ??
-    4.0% of lib    1.2% of all  apply_cell.isra.0
-    0.8% of lib    0.2% of all  expire
+dynam_sim_unix.plugin: 329 samples (26.3% of all)  top functions:
+   90.0% of lib   23.7% of all  stata_call
+    4.6% of lib    1.2% of all  ??
+    3.6% of lib    1.0% of all  apply_cell.isra.0
+    1.2% of lib    0.3% of all  expire
     0.6% of lib    0.2% of all  apply_event.isra.0

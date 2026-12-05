@@ -1,0 +1,25 @@
+\begin{tabular}{@{}L{4.15cm}R{1.40cm}R{1.40cm}R{1.40cm}R{1.40cm}R{1.40cm}R{1.40cm}R{1.40cm}@{}}
+\toprule
+ & \multicolumn{2}{c}{\scriptsize Time (s)} & \multicolumn{1}{c}{\scriptsize Time ratio} & \multicolumn{1}{c}{\scriptsize Est. diff.} & \multicolumn{2}{c}{\scriptsize Converged} & \multicolumn{1}{c}{\scriptsize Time (s)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}\cmidrule(lr){8-8}
+Model & {\scriptsize ALAAM\-EE} & {\scriptsize nwalaam} & {\scriptsize ALAAM\-EE} & {\scriptsize (SE)} & {\scriptsize ALAAM\-EE} & {\scriptsize nwalaam} & {\scriptsize nwalaam 30 runs} \\
+\midrule
+\multicolumn{8}{l}{\textit{Stochastic approximation}} \\
+A1: karate club, 34 actors & 12.9 & 0.303 & 42.7 & 0.13 & 1/5 & 5/5 & -- \\
+A2: Lazega, 71 lawyers, directed & 71.3 & 2.33 & 30.5 & 0.06 & 5/5 & 5/5 & -- \\
+A3: Glasgow, 50 pupils, directed & 13.4 & 0.419 & 32.0 & 0.11 & 5/5 & 5/5 & -- \\
+A4: simulated, 50 actors & 8.44 & 0.718 & 11.8 & 0.06 & 5/5 & 5/5 & -- \\
+A5: simulated, 100 actors & 41.5 & 0.703 & 59.0 & 0.03 & 5/5 & 5/5 & -- \\
+A6: simulated, 200 actors & 53.6 & 0.799 & 67.0 & 0.07 & 5/5 & 5/5 & -- \\
+A7: simulated, 500 actors & 137 & 0.821 & 167 & 0.04 & 5/5 & 5/5 & -- \\
+\addlinespace[3pt]
+\multicolumn{8}{l}{\textit{Equilibrium expectation, 10 runs}} \\
+A1: karate club, 34 actors & 2\,076 & 13.6 & 153 & <0.01 & -- & -- & 40.6 \\
+A2: Lazega, 71 lawyers, directed & 2\,636 & 26.6 & 99.1 & 0.28 & -- & -- & 80.0 \\
+A3: Glasgow, 50 pupils, directed & 2\,264 & 19.9 & 114 & <0.01 & -- & -- & 59.8 \\
+A4: simulated, 50 actors & 2\,684 & 31.9 & 84.2 & <0.01 & -- & -- & 95.1 \\
+A5: simulated, 100 actors & 2\,748 & 33.4 & 82.3 & <0.01 & -- & -- & 100 \\
+A6: simulated, 200 actors & 2\,757 & 37.3 & 73.9 & <0.01 & -- & -- & 112 \\
+A7: simulated, 500 actors & 2\,840 & 38.0 & 74.7 & <0.01 & -- & -- & 114 \\
+\bottomrule
+\end{tabular}

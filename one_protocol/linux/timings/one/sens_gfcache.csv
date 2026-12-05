@@ -1,0 +1,6 @@
+pkg,cell,group,rank,impl,rep,status,load1,n_other,wall,secs,converged,iters,ll,names,ests,ses,info,start
+gfcache,C1_e20000_n100,gfcache,0,gf_cache_default_c,1,ok,3.16,2,84.84,27.0050,,,-86427.47357602	-86427.47357602,,,,goldfish 1.6.12 engine default_c,2026-12-03 14:33:34
+gfcache,C1_e20000_n100,gfcache,0,gf_cache_default_c,2,ok,3.08,2,85.00,27.1190,,,-86427.47357602	-86427.47357602,,,,goldfish 1.6.12 engine default_c,2026-12-03 14:34:59
+gfcache,C1_e20000_n100,gfcache,0,gf_cache_default_c,3,ok,3.1,2,84.70,27.0610,,,-86427.47357602	-86427.47357602,,,,goldfish 1.6.12 engine default_c,2026-12-03 14:36:24
+gfcache,C1_e20000_n100,gfcache,0,gf_cache_default_c,4,ok,3.27,2,84.81,27.1340,,,-86427.47357602	-86427.47357602,,,,goldfish 1.6.12 engine default_c,2026-12-03 14:37:49
+gfcache,C1_e20000_n100,gfcache,0,gf_cache_default_c,5,ok,3.1,2,84.78,27.0380,,,-86427.47357602	-86427.47357602,,,,goldfish 1.6.12 engine default_c,2026-12-03 14:39:14

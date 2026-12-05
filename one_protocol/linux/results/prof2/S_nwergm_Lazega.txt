@@ -1,0 +1,24 @@
+8316 samples
+   82.6%  ergm_mcmc_unix.plugin
+   15.1%  stata-mp
+    2.3%  libc.so.6
+
+ergm_mcmc_unix.plugin: 6871 samples (82.6% of all)  top functions:
+   16.0% of lib   13.2% of all  spc_inc
+   15.0% of lib   12.4% of all  change_gwesp_otp
+   11.1% of lib    9.2% of all  has_edge
+    9.9% of lib    8.1% of all  gw_kernel
+    8.4% of lib    6.9% of all  spc_get
+    7.2% of lib    6.0% of all  common_neighbors_otp
+    6.9% of lib    5.7% of all  change_term
+    6.7% of lib    5.5% of all  stata_call
+    4.2% of lib    3.5% of all  propose_spdyad
+    3.0% of lib    2.5% of all  toggle_core.isra.0
+    2.7% of lib    2.2% of all  toggle.isra.0
+    2.4% of lib    2.0% of all  change_slot
+    2.1% of lib    1.7% of all  propose_tnt
+    1.9% of lib    1.6% of all  ht_get
+    0.8% of lib    0.7% of all  propose_uniform
+    0.5% of lib    0.4% of all  ht_put
+    0.5% of lib    0.4% of all  ht_update_val
+    0.4% of lib    0.3% of all  rng_next

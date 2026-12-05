@@ -1,0 +1,44 @@
+engine default secs 343.584 
+List of 2
+ $ isConverged: logi FALSE
+ $ maxAbsScore: num 0.00685
+NULL
+nIterations 21 
+ll -78843.1932728 
+parameters -3.178888 -0.03108815 0.03472187 
+SE 0.01898365 0.0008977358 0.0007702823 
+
+Call:
+estimate(x = dep ~ 1 + indeg + outdeg, model = "DyNAM", subModel = "rate", 
+    estimationInit = list(engine = engine))
+
+
+Effects details:
+          Object
+Intercept       
+indeg     net   
+outdeg    net   
+
+Coefficients:
+             Estimate  Std. Error  z-value  Pr(>|z|)    
+Intercept -3.17888771  0.01898365 -167.454 < 2.2e-16 ***
+indeg     -0.03108815  0.00089774  -34.630 < 2.2e-16 ***
+outdeg     0.03472187  0.00077028   45.077 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+  Not converged with max abs. score of 0.00685 
+  Log-Likelihood: -78843
+  AIC:  157690 
+  AICc: 157690 
+  BIC:  157720 
+  model: “DyNAM” subModel: “rate” 
+finalScore/convergence fields:
+$convergence
+$convergence$isConverged
+[1] FALSE
+
+$convergence$maxAbsScore
+[1] 0.006851499
+
+

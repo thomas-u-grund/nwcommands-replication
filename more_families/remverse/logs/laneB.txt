@@ -1,0 +1,15 @@
+rv S5_covariates_e20000 remverse     rep 1 ok       290.8690 s  load 0.96  other 1
+rv S5_covariates_e20000 remverse     rep 2 ok       288.7980 s  load 3.44  other 2
+rv S5_covariates_e20000 remverse     rep 3 ok       286.9350 s  load 3.13  other 2
+rv S5_covariates_e20000 remverse     rep 4 ok       287.6180 s  load 2.36  other 1
+rv S5_covariates_e20000 remverse     rep 5 ok       286.3480 s  load 2.25  other 1
+rv S5_covariates_e5000 remverse     rep 1 ok        22.4110 s  load 2.19  other 1
+rv S5_covariates_e5000 remverse     rep 2 ok        22.3020 s  load 2.13  other 1
+rv S5_covariates_e5000 remverse     rep 3 ok        22.2780 s  load 2.09  other 1
+rv S5_covariates_e5000 remverse     rep 4 ok        22.3170 s  load 2.13  other 1
+rv S5_covariates_e5000 remverse     rep 5 ok        22.3670 s  load 2.08  other 1
+rv S5_covariates_e200 remverse     rep 1 ok         0.0940 s  load 2.06  other 1
+rv S5_covariates_e200 remverse     rep 2 ok         0.0930 s  load 2.06  other 1
+rv S5_covariates_e200 remverse     rep 3 ok         0.0930 s  load 2.06  other 1
+rv S5_covariates_e200 remverse     rep 4 ok         0.0940 s  load 2.06  other 1
+rv S5_covariates_e200 remverse     rep 5 ok         0.0930 s  load 2.05  other 1

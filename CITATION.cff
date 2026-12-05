@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this archive, please cite the paper and this repository."
-title: "Replication archive: Network Models in Stata with nwcommands"
+title: "Replication archive: Fitting Statistical Network Models in Stata with nwcommands"
 type: software
 authors:
   - family-names: Grund

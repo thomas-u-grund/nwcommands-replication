@@ -1,0 +1,107 @@
+Digraph nodes =  50
+Digraph arcs =  113
+Digraph density =  0.046122448979591835
+No binary attributes
+Continuous attribute alc_c has 0 NA values
+No categorical attributes
+No snowball zones
+positive outcome attribute =  24.0 %
+Zobs =  [12.   14.   26.   30.   13.44]
+Running stochastic approximation (run 1  of at most 20 )...
+Phase 1 steps =  22 iters per step =  500
+Zmean =  [[23.         24.72727273 51.59090909 51.81818182 -0.24      ]]
+D = 
+[[ 15.90909091  36.          38.59090909  34.09090909   1.09090909]
+ [ 36.         127.47107438 111.20661157 107.67768595  11.13818182]
+ [ 38.59090909 111.20661157 114.87809917  97.65289256  12.22181818]
+ [ 34.09090909 107.67768595  97.65289256 102.78512397  15.18181818]
+ [  1.09090909  11.13818182  12.22181818  15.18181818  25.66909091]]
+Phase 1 took 0.05937671661376953 s
+Phase 2 subphases =  5  iters per step =  500
+subphase 0 a =  0.01 NkMin =  12 NkMax =  212 theta =  [[0. 0. 0. 0. 0.]]
+  subphase 0 finished after 212 iterations (acceptance rate = 0.366 )
+subphase 1 a =  0.01 NkMin =  30 NkMax =  230 theta =  [[ 0.04061959  0.55122083 -0.38751177 -0.36316716  0.49824918]]
+  subphase 1 finished after 230 iterations (acceptance rate = 0.368 )
+subphase 2 a =  0.01 NkMin =  76 NkMax =  276 theta =  [[-0.29495846  0.6113997  -0.41968076 -0.32561139  0.69982488]]
+  subphase 2 finished after 276 iterations (acceptance rate = 0.312 )
+subphase 3 a =  0.005 NkMin =  192 NkMax =  392 theta =  [[-0.532536    0.59386994 -0.41882431 -0.27312387  0.8640781 ]]
+  subphase 3 finished after 392 iterations (acceptance rate = 0.376 )
+subphase 4 a =  0.0025 NkMin =  484 NkMax =  684 theta =  [[-0.62795177  0.59129299 -0.42648131 -0.26054626  0.96350372]]
+  subphase 4 finished after 684 iterations (acceptance rate = 0.382 )
+Phase 2 took 4.989415884017944 s
+Phase 3 steps =  1000 iters per step =  500 burnin =  50000
+XXX Zmatrix = 
+[[13.   12.   27.   30.   10.56]
+ [ 9.    3.   16.   15.    9.08]
+ [12.   17.   28.   37.   11.44]
+ ...
+ [ 9.    7.   22.   20.    8.08]
+ [ 9.    6.   16.   17.    4.08]
+ [14.   11.   29.   39.   11.68]]
+Phase 3 Zmean =  [[13.312   16.178   28.376   31.62    11.43644]]
+Phase 3 covariance matrix D = 
+[[11.062656   21.142464   26.237688   29.01956     7.05075072]
+ [21.142464   56.732316   55.554072   65.62364    18.18675368]
+ [26.237688   55.554072   70.798624   77.32788    18.17805856]
+ [29.01956    65.62364    77.32788    96.1976     23.1141672 ]
+ [ 7.05075072 18.18675368 18.17805856 23.1141672  11.64795693]]
+Phase 3 took 3.046950101852417 s
+Stochastic approximation took 8.095804929733276 s
+            ['Density', 'Contagion', 'Sender', 'Receiver', 'oOc.alc_c']
+theta     = [-0.6936982   0.58361725 -0.43103236 -0.24811479  1.04097388]
+std_error = [0.87349029 0.31761912 0.45818512 0.32755463 0.42731613]
+t_ratio   = [ 0.39446105  0.28916293  0.28238006  0.16517066 -0.58705322]
+Running stochastic approximation (run 2  of at most 20 )...
+Phase 1 steps =  22 iters per step =  500
+Zmean =  [[13.09090909 17.27272727 28.22727273 30.90909091 11.52545455]]
+D = 
+[[ 7.80991736 16.0661157  18.70661157 21.46280992  5.57768595]
+ [16.0661157  53.10743802 48.02892562 59.57024793 18.53123967]
+ [18.70661157 48.02892562 52.63016529 61.33884298 18.11876033]
+ [21.46280992 59.57024793 61.33884298 80.3553719  24.43504132]
+ [ 5.57768595 18.53123967 18.11876033 24.43504132 10.17866116]]
+Phase 1 took 0.056565046310424805 s
+Phase 2 subphases =  5  iters per step =  500
+subphase 0 a =  0.01 NkMin =  12 NkMax =  212 theta =  [[-0.6936982   0.58361725 -0.43103236 -0.24811479  1.04097388]]
+  subphase 0 finished after 212 iterations (acceptance rate = 0.292 )
+subphase 1 a =  0.01 NkMin =  30 NkMax =  230 theta =  [[-0.84544417  0.49024473 -0.40653847 -0.29652998  1.47557394]]
+  subphase 1 finished after 230 iterations (acceptance rate = 0.288 )
+subphase 2 a =  0.01 NkMin =  76 NkMax =  276 theta =  [[-0.94448037  0.431179   -0.38647643 -0.29668013  1.66885249]]
+  subphase 2 finished after 276 iterations (acceptance rate = 0.318 )
+subphase 3 a =  0.005 NkMin =  192 NkMax =  392 theta =  [[-1.03560074  0.39885396 -0.4109133  -0.23794906  1.73260381]]
+  subphase 3 finished after 381 iterations (acceptance rate = 0.332 )
+subphase 4 a =  0.0025 NkMin =  484 NkMax =  684 theta =  [[-1.08700471  0.39596415 -0.40199307 -0.23341036  1.74284085]]
+  subphase 4 finished after 684 iterations (acceptance rate = 0.334 )
+Phase 2 took 4.906804323196411 s
+Phase 3 steps =  1000 iters per step =  500 burnin =  50000
+XXX Zmatrix = 
+[[12.   15.   24.   27.   13.44]
+ [12.   12.   24.   29.   13.44]
+ [14.   14.   32.   38.   12.68]
+ ...
+ [14.   19.   31.   39.   16.68]
+ [14.   16.   29.   34.   16.68]
+ [15.   27.   34.   40.   17.8 ]]
+Phase 3 Zmean =  [[12.131   14.301   26.148   30.188   13.37172]]
+Phase 3 covariance matrix D = 
+[[ 7.097839   12.876569   15.919612   18.207372    5.74174468]
+ [12.876569   37.476399   32.671452   40.955412   13.38647228]
+ [15.919612   32.671452   41.388096   47.019176   14.11278544]
+ [18.207372   40.955412   47.019176   63.218656   18.27067664]
+ [ 5.74174468 13.38647228 14.11278544 18.27067664  7.82075384]]
+Phase 3 took 3.0198869705200195 s
+Stochastic approximation took 7.983288526535034 s
+            ['Density', 'Contagion', 'Sender', 'Receiver', 'oOc.alc_c']
+theta     = [-1.11244915  0.40390975 -0.39210165 -0.24498393  1.77528675]
+std_error = [1.031893   0.32582493 0.55169538 0.36153337 0.6668803 ]
+t_ratio   = [ 0.04917091  0.04916857  0.02300509  0.02364478 -0.0244157 ]
+Total estimation time ( 2 runs) was 16.079341888427734 s
+Converged.
+                                          Estimate  Std.Error t-ratio
+                                 Density  -1.112     1.032     0.049  
+                               Contagion   0.404     0.326     0.049  
+                                  Sender  -0.392     0.552     0.023  
+                                Receiver  -0.245     0.362     0.024  
+                               oOc.alc_c   1.775     0.667    -0.024 *
+
+Running goodness-of-fit test...

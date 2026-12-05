@@ -1,0 +1,8 @@
+model,alaamee_runs,alaamee_ms_per_iter_median,alaamee_ms_per_iter_min,alaamee_ms_per_iter_max,alaamee_eeiter_all_50000,alaamee_theta_rows,alaamee_last_t,nwalaam_fits,nwalaam_us_per_iter_median,nwalaam_us_per_iter_min,nwalaam_us_per_iter_max,ratio_alaamee_over_nwalaam
+G1,50,5.18,5.13,5.36,True,[601],['49900'],5,39.8,39.8,39.9,130
+K1,50,4.75,4.21,4.91,True,[601],['49900'],5,27.1,27.0,29.1,175
+L1,50,6.02,5.95,6.13,True,[601],['49900'],5,53.1,50.5,56.9,113
+S100,50,6.27,6.19,6.46,True,[601],['49900'],5,68.7,68.6,69.0,91
+S200,50,6.29,6.22,6.52,True,[601],['49900'],5,77.6,74.2,77.9,81
+S50,50,6.15,6.06,6.26,True,[601],['49900'],5,64.8,64.0,65.1,95
+S500,50,6.44,5.94,6.71,True,[601],['49900'],5,78.8,75.7,79.0,82

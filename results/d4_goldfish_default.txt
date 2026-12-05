@@ -1,4 +1,4 @@
-engine default secs 348.077 
+engine default secs 343.584 
 List of 2
  $ isConverged: logi FALSE
  $ maxAbsScore: num 0.00685

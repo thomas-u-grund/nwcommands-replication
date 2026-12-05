@@ -16,7 +16,7 @@ def ari_nmi(a, b):
     return ari, nmi
 idx = {r["file"]: r for r in csv.DictReader(open(f"{B}/data/sbmgrid_index.csv"))}
 rows = []; summ = []
-for tag in ["v110"]:
+for tag in ["v112"]:
     p = f"{B}/results/sbm_ari_raw/memb_{tag}.csv"
     if os.path.exists(p + ".gz"): p += ".gz"
     if not os.path.exists(p): continue
@@ -38,7 +38,7 @@ with open(f"{B}/results/sbm_ari.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
 out = []
 def S(sel, label):
-    for tag in ["v110"]:
+    for tag in ["v112"]:
         for opt in ["default", "fast", "restarts(2)", "restarts(20)"]:
             R = [r for r in rows if r["version"] == tag and r["opt"] == opt and sel(r)]
             if not R: continue

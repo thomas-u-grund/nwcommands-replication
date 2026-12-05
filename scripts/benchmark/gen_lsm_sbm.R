@@ -1,4 +1,4 @@
-# Simulated networks of the latent space and block model benchmarks (settings of the Windows study), written once as adjacency-matrix CSV files.
+# Simulated networks of the latent space and block model benchmarks (settings of an earlier study), written once as adjacency-matrix CSV files.
 # LSM: logit p_ij = 1 - dist(z_i, z_j), z ~ N(0, I_2), undirected, n = 50/100/200.  SBM: 3 planted blocks (equal sizes), within .30, between .04, n = 50/100/200/300.
 B <- Sys.getenv("BENCH"); dir.create(file.path(B, "data", "lsm"), recursive = TRUE, showWarnings = FALSE)
 wr <- function(A, f) write.table(A, f, sep = ",", row.names = FALSE, col.names = FALSE)

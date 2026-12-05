@@ -1,0 +1,117 @@
+graph nodes =  500
+graph edges =  1500
+graph density =  0.012024048096192385
+Binary attribute x has 0 NA values
+No continuous attributes
+No categorical attributes
+No snowball zones
+positive outcome attribute =  64.0 %
+Zobs =  [ 320. 1955.  684. 2202.  175.]
+Running stochastic approximation (run 1  of at most 20 )...
+Phase 1 steps =  22 iters per step =  5000
+Zmean =  [[ 247.81818182 1485.18181818  367.13636364 1669.68181818  124.95454545]]
+D = 
+[[ 123.23966942  760.30578512  384.38842975  837.94214876   69.26446281]
+ [ 760.30578512 4768.14876033 2423.24793388 5249.23966942  423.82644628]
+ [ 384.38842975 2423.24793388 1310.48140496 2680.72520661  198.77892562]
+ [ 837.94214876 5249.23966942 2680.72520661 6076.58057851  473.48553719]
+ [  69.26446281  423.82644628  198.77892562  473.48553719   81.04338843]]
+Phase 1 took 0.7122776508331299 s
+Phase 2 subphases =  5  iters per step =  5000
+subphase 0 a =  0.01 NkMin =  12 NkMax =  212 theta =  [[0. 0. 0. 0. 0.]]
+  subphase 0 finished after 212 iterations (acceptance rate = 0.612 )
+subphase 1 a =  0.01 NkMin =  30 NkMax =  230 theta =  [[-1.23061271e+00  5.83221399e-03  4.02686233e-01  6.27701568e-04
+   3.13088472e-01]]
+  subphase 1 finished after 230 iterations (acceptance rate = 0.611 )
+subphase 2 a =  0.01 NkMin =  76 NkMax =  276 theta =  [[-2.18085105  0.12651282  0.46392754  0.00301852  0.44015151]]
+  subphase 2 finished after 276 iterations (acceptance rate = 0.6002 )
+subphase 3 a =  0.005 NkMin =  192 NkMax =  392 theta =  [[-2.64697179e+00  1.98803637e-01  4.71572218e-01  1.15555862e-03
+   5.00797744e-01]]
+  subphase 3 finished after 193 iterations (acceptance rate = 0.6188 )
+subphase 4 a =  0.0025 NkMin =  484 NkMax =  684 theta =  [[-2.77639809e+00  2.21936874e-01  4.70668807e-01 -5.20745416e-04
+   5.15042723e-01]]
+  subphase 4 finished after 684 iterations (acceptance rate = 0.6116 )
+Phase 2 took 54.09644174575806 s
+Phase 3 steps =  1000 iters per step =  5000 burnin =  500000
+XXX Zmatrix = 
+[[ 328. 2001.  737. 2242.  187.]
+ [ 325. 1973.  696. 2224.  174.]
+ [ 325. 1988.  710. 2252.  172.]
+ ...
+ [ 286. 1750.  548. 1973.  164.]
+ [ 338. 2060.  736. 2296.  186.]
+ [ 328. 1994.  696. 2212.  180.]]
+Phase 3 Zmean =  [[ 318.806 1946.317  679.914 2193.118  174.038]]
+Phase 3 covariance matrix D = 
+[[  240.928364  1437.183498   875.945316  1606.258892   112.227372]
+ [ 1437.183498  8626.248511  5259.967262  9654.429594   670.291954]
+ [  875.945316  5259.967262  3350.494604  5901.519148   407.795268]
+ [ 1606.258892  9654.429594  5901.519148 11211.160076   757.259516]
+ [  112.227372   670.291954   407.795268   757.259516    77.376556]]
+Phase 3 took 37.4521598815918 s
+Stochastic approximation took 92.26097011566162 s
+            ['Density', 'Activity', 'Contagion', 'TriangleT1', 'oOb.x']
+theta     = [-2.9308226   0.25141687  0.4697823  -0.00398659  0.53414209]
+std_error = [0.82803353 0.16137352 0.08376384 0.05007813 0.20030573]
+t_ratio   = [-0.07692373 -0.09348863 -0.07059012 -0.08388523 -0.10936299]
+Running stochastic approximation (run 2  of at most 20 )...
+Phase 1 steps =  22 iters per step =  5000
+Zmean =  [[ 316.95454545 1937.22727273  674.68181818 2190.22727273  174.77272727]]
+D = 
+[[  333.95247934  1960.46487603  1160.71280992  2142.87396694
+    144.26239669]
+ [ 1960.46487603 11542.5392562   6828.84504132 12612.99380165
+    851.82438017]
+ [ 1160.71280992  6828.84504132  4105.48966942  7495.6177686
+    512.51859504]
+ [ 2142.87396694 12612.99380165  7495.6177686  14308.26652893
+    949.09710744]
+ [  144.26239669   851.82438017   512.51859504   949.09710744
+     85.44834711]]
+Phase 1 took 0.7032632827758789 s
+Phase 2 subphases =  5  iters per step =  5000
+subphase 0 a =  0.01 NkMin =  12 NkMax =  212 theta =  [[-2.9308226   0.25141687  0.4697823  -0.00398659  0.53414209]]
+  subphase 0 finished after 22 iterations (acceptance rate = 0.6028 )
+subphase 1 a =  0.01 NkMin =  30 NkMax =  230 theta =  [[-2.96213464e+00  2.54485190e-01  4.71094761e-01 -2.58240362e-03
+   5.34736958e-01]]
+  subphase 1 finished after 230 iterations (acceptance rate = 0.5844 )
+subphase 2 a =  0.01 NkMin =  76 NkMax =  276 theta =  [[-3.16549022e+00  2.87443259e-01  4.72142717e-01 -2.45800218e-03
+   5.39974785e-01]]
+  subphase 2 finished after 86 iterations (acceptance rate = 0.6032 )
+subphase 3 a =  0.005 NkMin =  192 NkMax =  392 theta =  [[-3.12900064  0.28719667  0.46979835 -0.00656832  0.53526633]]
+  subphase 3 finished after 392 iterations (acceptance rate = 0.6272 )
+subphase 4 a =  0.0025 NkMin =  484 NkMax =  684 theta =  [[-3.14939327  0.29067223  0.4689675  -0.00580833  0.54232061]]
+  subphase 4 finished after 684 iterations (acceptance rate = 0.6314 )
+Phase 2 took 48.20738339424133 s
+Phase 3 steps =  1000 iters per step =  5000 burnin =  500000
+XXX Zmatrix = 
+[[ 321. 1952.  690. 2201.  179.]
+ [ 305. 1871.  625. 2112.  177.]
+ [ 310. 1903.  652. 2158.  164.]
+ ...
+ [ 293. 1786.  598. 2038.  167.]
+ [ 314. 1927.  652. 2198.  169.]
+ [ 335. 2052.  733. 2321.  194.]]
+Phase 3 Zmean =  [[ 319.235 1949.926  681.56  2197.492  174.594]]
+Phase 3 covariance matrix D = 
+[[  232.877775  1387.35339    840.7134    1547.35338    105.08841 ]
+ [ 1387.35339   8321.400524  5038.17544   9296.842408   626.777956]
+ [  840.7134    5038.17544   3184.3884    5631.37748    378.13236 ]
+ [ 1547.35338   9296.842408  5631.37748  10773.223936   708.196752]
+ [  105.08841    626.777956   378.13236    708.196752    72.939164]]
+Phase 3 took 37.33243417739868 s
+Stochastic approximation took 86.24312686920166 s
+            ['Density', 'Activity', 'Contagion', 'TriangleT1', 'oOb.x']
+theta     = [-3.14455565  0.29306446  0.46427901 -0.00614928  0.54616403]
+std_error = [0.80640793 0.15753028 0.08653899 0.0513702  0.19890146]
+t_ratio   = [-0.05012997 -0.05562272 -0.04323912 -0.04343212 -0.04753852]
+Total estimation time ( 2 runs) was 178.50436782836914 s
+Converged.
+                                          Estimate  Std.Error t-ratio
+                                 Density  -3.145     0.806    -0.050 *
+                                Activity   0.293     0.158    -0.056  
+                               Contagion   0.464     0.087    -0.043 *
+                              TriangleT1  -0.006     0.051    -0.043  
+                                   oOb.x   0.546     0.199    -0.048 *
+
+Running goodness-of-fit test...

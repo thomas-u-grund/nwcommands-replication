@@ -1,0 +1,9 @@
+Reference run: Mac (Apple silicon), StataNow 19.5 MP, R 4.6.0, nwcommands 3.43.2, nwergm 1.17.1, 5 December 2026
+Short timing check: ERGM E7 (Lazega), five fits per program, one thread. Working dir: (temporary folder)
+ergm    this computer: median  14.50 s (fits: 13.97 15.53 21.00 14.50 13.54)   benchmark machine: median  11.68 s (5 fits)   converged here: 5/5
+        version: ergm 4.12.0 samplesize 739 burnin 32768 interval 1024
+nwergm  this computer: median   3.53 s (fits: 3.34 4.24 3.91 3.53 3.02)   benchmark machine: median   3.39 s (5 fits)   converged here: 5/5
+        version: nwergm 1.17.1 stata 19.5 samplesize 839 N 4970
+ratio ergm / nwergm: this computer 4.1, benchmark machine 3.4
+DONE (times and ratio are expected to differ between computers)
+wall-clock of the check: 217 s

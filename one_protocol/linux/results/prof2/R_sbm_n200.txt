@@ -1,0 +1,58 @@
+6606 samples
+   64.3%  libblas.so.3.10.0
+   27.0%  libR.so
+    3.7%  libc.so.6
+    2.9%  blockmodels.so
+    1.2%  libm.so.6
+    0.3%  digest.so
+    0.2%  liblapack.so.3.10.0
+    0.1%  libtirpc.so.3.0.0
+
+libR.so: 1781 samples (27.0% of all)  top functions:
+   48.1% of lib   13.0% of all  R_BadLongVector
+    9.2% of lib    2.5% of all  R_ParseString
+    4.3% of lib    1.2% of all  R_makePartialMatchWarningCondition
+    4.1% of lib    1.1% of all  Rf_findVarInFrame3
+    2.1% of lib    0.6% of all  Rf_eval
+    2.0% of lib    0.5% of all  Rf_pmatch
+    1.7% of lib    0.5% of all  Rf_allocLang
+    1.7% of lib    0.5% of all  R_removeVarFromFrame
+    1.6% of lib    0.4% of all  Rf_allocVector3
+    1.4% of lib    0.4% of all  Rf_NewEnvironment
+    1.2% of lib    0.3% of all  Rf_install
+    1.2% of lib    0.3% of all  R_subassign3_dflt
+    1.1% of lib    0.3% of all  R_execMethod
+    1.0% of lib    0.3% of all  SETCAR
+    1.0% of lib    0.3% of all  R_RestoreGlobalEnvFromFile
+    0.9% of lib    0.2% of all  Rf_defineVar
+    0.8% of lib    0.2% of all  R_ClosureExpr
+    0.8% of lib    0.2% of all  Rf_getAttrib
+
+libblas.so.3.10.0: 4250 samples (64.3% of all)  top functions:
+   98.8% of lib   63.5% of all  dgemm_
+    0.8% of lib    0.5% of all  dnrm2_
+    0.1% of lib    0.1% of all  dgemv_
+    0.1% of lib    0.1% of all  dsymv_
+    0.1% of lib    0.1% of all  dsyr2k_
+    0.0% of lib    0.0% of all  dtrmm_
+    0.0% of lib    0.0% of all  dsyr2_
+
+blockmodels.so: 191 samples (2.9% of all)  top functions:
+   13.1% of lib    0.4% of all  void arma::arrayops::inplace_div_base<double>(double*, double const*, unsigned int)
+   12.6% of lib    0.4% of all  void arma::op_strans::apply_mat_noalias<double, arma::Mat<double> >(arma::Mat<double>&, arma::Mat<double> cons
+    7.3% of lib    0.2% of all  ??
+    5.8% of lib    0.2% of all  void arma::eglue_core<arma::eglue_schur>::apply<arma::Mat<double>, arma::eOp<arma::Mat<double>, arma::eop_scal
+    5.2% of lib    0.2% of all  void arma::eglue_core<arma::eglue_minus>::apply<arma::Mat<double>, arma::subview_row<double>, arma::subview_ro
+    4.2% of lib    0.1% of all  void arma::op_max::apply_noalias<double>(arma::Mat<double>&, arma::Mat<double> const&, unsigned int, arma::arm
+    3.7% of lib    0.1% of all  arma::eGlue<arma::Mat<double>, arma::eOp<arma::Mat<double>, arma::eop_log>, arma::eglue_schur>::elem_type arma
+    3.7% of lib    0.1% of all  void arma::arrayops::inplace_plus_base<double>(double*, double const*, unsigned int)
+    3.1% of lib    0.1% of all  void arma::op_find_nonfinite::apply<arma::Mat<double> >(arma::Mat<unsigned int>&, arma::mtOp<unsigned int, arm
+    3.1% of lib    0.1% of all  void boundaries<arma::Mat<double> >(arma::Mat<double>&, double, double)
+    2.6% of lib    0.1% of all  void arma::eglue_core<arma::eglue_plus>::apply_inplace_plus<arma::Glue<arma::Glue<arma::Mat<double>, arma::Mat
+    2.6% of lib    0.1% of all  double arma::op_max::direct_max<double>(double const*, unsigned int)
+    2.6% of lib    0.1% of all  double arma::arrayops::accumulate<double>(double const*, unsigned int)
+    2.1% of lib    0.1% of all  void arma::arrayops::inplace_minus_base<double>(double*, double const*, unsigned int)
+    2.1% of lib    0.1% of all  std::isfinite(double)
+    2.1% of lib    0.1% of all  arma::subview_row<double>::operator[](unsigned int) const
+    2.1% of lib    0.1% of all  void arma::subview<double>::inplace_op<arma::op_internal_plus, arma::eOp<arma::subview_row<double>, arma::eop_
+    2.1% of lib    0.1% of all  void arma::arrayops::inplace_set_base<double>(double*, double, unsigned int)

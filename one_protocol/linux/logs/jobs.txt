@@ -1,0 +1,49 @@
+saomfix_S500|python3 plan_one.py saom_main S500
+saomfix_T200|python3 plan_one.py saom_main T200
+saomfix_S200|python3 plan_one.py saom_main S200
+saomfix_S100|python3 plan_one.py saom_main S100
+saomfix_R5|python3 plan_one.py saom_main R5
+saomfix_R4|python3 plan_one.py saom_main R4
+ergm|python3 plan_one.py ergm
+lsm|python3 plan_one.py lsm
+sbm|python3 plan_one.py sbm
+dynam_C1|python3 plan_one.py dynam 'C1_*'
+dynam_C2|python3 plan_one.py dynam 'C2_*'
+dynam_C3|python3 plan_one.py dynam 'C3_*'
+dynam_R1i|python3 plan_one.py dynam 'R1i_*'
+dynam_R2i|python3 plan_one.py dynam 'R2i_*'
+saom_main_small|python3 plan_one.py saom_main N1,N2,N4,N5,N6,N7,U1,U2,C1,C2,C3,R1,R2,R3,R4,R5
+saom_main_T200|python3 plan_one.py saom_main T200
+saom_main_S100|python3 plan_one.py saom_main S100
+saom_main_S200|python3 plan_one.py saom_main S200
+saom_main_S500|python3 plan_one.py saom_main S500
+saom_extra|python3 plan_one.py saom_extra
+gfcache|python3 plan_sens.py gfcache
+blas|python3 plan_sens.py blas
+alaam_sa_K1|python3 plan_alaam.py K1 sa
+alaam_sa_L1|python3 plan_alaam.py L1 sa
+alaam_sa_G1|python3 plan_alaam.py G1 sa
+alaam_sa_S50|python3 plan_alaam.py S50 sa
+alaam_sa_S100|python3 plan_alaam.py S100 sa
+alaam_sa_S200|python3 plan_alaam.py S200 sa
+alaam_sa_S500|python3 plan_alaam.py S500 sa
+rem_S1|python3 plan_one.py rem 'S1_*'
+rem_S2|python3 plan_one.py rem 'S2_*'
+rem_S3|python3 plan_one.py rem 'S3_*'
+rem_S4|python3 plan_one.py rem 'S4_*'
+rem_S5|python3 plan_one.py rem 'S5_*'
+alaam_ee10_K1|python3 plan_alaam.py K1 ee10
+alaam_ee10_L1|python3 plan_alaam.py L1 ee10
+alaam_ee10_G1|python3 plan_alaam.py G1 ee10
+alaam_ee10_S50|python3 plan_alaam.py S50 ee10
+alaam_ee10_S100|python3 plan_alaam.py S100 ee10
+alaam_ee10_S200|python3 plan_alaam.py S200 ee10
+alaam_ee10_S500|python3 plan_alaam.py S500 ee10
+alaam_ee30_K1|python3 plan_alaam.py K1 ee30
+alaam_ee30_L1|python3 plan_alaam.py L1 ee30
+alaam_ee30_G1|python3 plan_alaam.py G1 ee30
+alaam_ee30_S50|python3 plan_alaam.py S50 ee30
+alaam_ee30_S100|python3 plan_alaam.py S100 ee30
+alaam_ee30_S200|python3 plan_alaam.py S200 ee30
+alaam_ee30_S500|python3 plan_alaam.py S500 ee30
+control|python3 plan_sens.py control

@@ -1,0 +1,3 @@
+remverse (remify 4.1.0, remstats 4.1.0, remstimate 3.1.0, R 4.6.0) on the 30 relational event cells, from commit fea7bc6 of the Linux results branch.
+Used for the tables: raw/rv_fixed.csv (first nine cells; raw/rv.csv is the same before its header was repaired) and raw/rv2.csv (the other 21).
+summary30_report.csv in this folder was typed from a message before the raw files arrived and is superseded by them.

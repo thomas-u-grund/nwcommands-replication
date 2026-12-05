@@ -1,56 +1,66 @@
-# Replication materials: Network Models in Stata with nwcommands
+# Replication materials: Fitting Statistical Network Models in Stata with nwcommands
 
-Data, benchmark runs and the scripts that produced them, for the comparison of nwergm, nwsaom, nwdynam, nwlsm and nwsbm (Stata) with ergm, RSiena,
-goldfish, latentnet, sbm and blockmodels (R), and for the study of where the computing time goes. Versions and commits: `ENVIRONMENT.md`.
+Data, benchmark runs and the scripts that produced them, for the comparison of the Stata commands nwergm, nwsaom, nwlsm, nwsbm, nwalaam, nwdynam and
+nwrem with ergm, RSiena, latentnet, sbm, blockmodels, ALAAMEE (Python), goldfish, remverse and relevent, and for the study of where the computing time
+goes. Versions and commits: `ENVIRONMENT.md`. Sources of every table and figure: `REPLICATION_MAP.md`.
 
-## Three ways in
+## Four ways in
 
 | What | Command | Time | Needs |
 |---|---|---|---|
-| Rebuild the tables, figures and the paper from the saved results | `./replicate.sh` | minutes | Python 3 with matplotlib and Pillow, LaTeX |
-| Quick run: one small model per family in both programs (a setup check, not a benchmark) | `PKGS=<folder> STATA=<stata-mp> scripts/checks/quickcheck.sh` | about 1 minute | Stata MP, R and its packages, the six packages at their tags (`scripts/checks/quickcheck_NOTE.md`); written and tested on Linux |
-| Rerun the benchmarks | see "Rerunning" | days | as above |
+| Rebuild all tables, figures, the paper and its online appendix from the saved results | `./replicate.sh` | minutes | Python 3 with matplotlib, numpy and Pillow; LaTeX |
+| Quick check: one small model in six families in both programs (a setup check, not a benchmark) | `PKGS=<folder> STATA=<stata-mp> scripts/checks/quickcheck.sh` | about 1 minute | Stata MP, R and its packages, seven of the Stata packages at their tags (`scripts/checks/quickcheck_NOTE.md`) |
+| Short timing check: benchmark cell E7 (ergm, nwergm), five timed fits each, as in the benchmark | `PKGS=<folder> STATA=<stata-mp> scripts/checks/timingcheck.sh` | about 4 minutes | Stata MP, R with ergm |
+| Rerun the benchmarks | see "Rerunning" | days | as above, plus ALAAMEE and the remverse packages |
 
-`replicate.sh` takes the numbers of most tables from the files below. Some numbers in the text, `fig_compiled_share` and one table (`cg_saom.tex`) were
-entered by hand from files in `results/`; `REPLICATION_MAP.md` lists, table by table, the data, the script that produced them and the script that builds the table.
+In the reference run of the short timing check on the Mac, the ratio of the median times was 4.1, against 3.4 on the benchmark machine.
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `paper/` | manuscript source and the scripts that write `tables/` and `figures/` |
-| `data/` | input networks and event logs |
-| `timings/paper/` | the timings of the main benchmarks, one row per fit (estimates, standard errors, convergence, versions) |
-| `timings/runs/rerun_3390/` | the main runs as recorded; `timings/paper/` is built from them by `scripts/benchmark/merge_raw_paper.py` (which leaves out the SAOM specification X8, not part of the study). `control/`: concurrency check |
-| `timings/second_machine/rerun_3390/` | the Windows machine: raw runs, environment file, kernel experiment, comparison |
-| `results/` | work counts, profiles, agreement, partition and other checks; `gfcache_reps/`, `sbm_ari_raw/`, `sbm_cross_raw/`: raw files behind them |
-| `coverage/` | which effects and options run in the Stata packages and in R (scripts and result lines) |
-| `scripts/benchmark/` | benchmark driver (`benchlib.py`), study plans (`plan_*.py`), one-fit scripts for R and Stata, data generators |
-| `scripts/profiling/` | counts of work, profiles, timing of the sampler kernels |
-| `scripts/checks/` | quick run, `concurrency.py`, block-model agreement, worked examples; `coverage_diag/`: four SAOM effects examined in detail |
-| `scripts/rerun_3390/` | the drivers of the Linux runs (`run_3390.sh` for the main studies, `chain*.sh` for the other experiments) |
-| `scripts/windows/` | the drivers of the Windows runs (`WINDOWS_README.md`) |
-| `env/` | environment settings: `templates/` to start from, `rerun_3390/` as used |
+| `paper/` | sources of the manuscript and of its online appendix, and the scripts that write `tables/` and `figures/` |
+| `data/` | input networks and event logs of the main benchmarks |
+| `one_protocol/linux/` | the benchmark run as made: protocol with its log of deviations, environment, scripts, one raw row per fit (`timings/one/`; rows set aside in `timings/one_discarded/`), second-stage results, coverage logs, ALAAMEE traces |
+| `timings/paper/` | the timings that the tables of the first six families read |
+| `more_families/` | relational event models and ALAAMs: data, raw timings, ALAAMEE traces, profiles; `remverse/`: the remverse run |
+| `results/` | work counts, profiles, checks of agreement, example output, reference output of the quick and timing checks |
+| `coverage/` | inventories of the ergm terms and RSiena effects implemented and not, with the scripts and result lines of the checks of effects and options (reported in the online appendix) |
+| `scripts/` | benchmark driver and one-fit scripts (`benchmark/`), counts and profiles (`profiling/`), checks (`checks/`) |
+| `env/` | templates for the environment settings |
 
 ## Rerunning
-Start from `env/templates/env_template.sh`. `scripts/rerun_3390/run_3390.sh` shows the order and the CPU assignment of the main studies. The drivers
-contain folder names of the benchmark machine, which have to be adapted. Several plan scripts write new runs to `timings/runs/final/`, `first/` or
-`ergm_final/`, which they create; `plan_ergm_eq.py` first needs the output of an ERGM plan in `timings/runs/first/ergm.csv`. **The full rerun has not
-been repeated from this layout.** Helper libraries: `BUILD_NOTES.md`. Needed: Stata MP (licence not included), R and the packages in `ENVIRONMENT.md`,
-Python 3, and for the counting runs valgrind and gdb.
 
-## What cannot be reproduced from this repository
-- Raw callgrind outputs and raw sample profiles (only parsed results are included); the MKL libraries; the optimised-BLAS copy of R on Windows was set up by hand.
-- `results/saom_agreement/` (the column "max diff (SE)" of the SAOM table) is a saved summary that no script here rebuilds. It was computed on an earlier run of the
-  same specifications; parameter names, estimates, standard errors, convergence and status of all 270 fits are identical in the runs included here.
-- `results/cnt3_G.csv` and `cnt3_H.csv` (two models of the step-count table) were counted with nwergm 1.16.0 and not repeated with 1.16.1; the counts that
-  were repeated for the other models are identical.
-- The coverage files do not contain the comparison of observed statistics between nwsaom and RSiena.
-- Times depend on the machine: the repository reproduces the protocol, not the seconds.
+The scripts as run are in `one_protocol/linux/scripts/`, with their order in `one_protocol/linux/PROTOCOL.md`, `scripts/run_queue.py` and `logs/jobs.txt`,
+and the environment in `env/env.sh`. They contain folder names of the benchmark machine, which have to be adapted. **The full rerun has not been repeated
+from the layout of this archive.** Helper libraries: `BUILD_NOTES.md`. For counts of work valgrind and gdb are needed. A Stata licence is not included.
+
+## Checks made apart from the benchmarks
+
+Untimed, on a Mac (Apple silicon, macOS 26.5) with the releases of `ENVIRONMENT.md`; usage in the header of each script, in `scripts/checks/`.
+
+| Check | Script | Result file |
+|---|---|---|
+| Standard errors, ERGM and SAOM | `agreement/se_compare.py` | `results/se_compare.csv` |
+| ERGM: networks simulated at the estimates of both programs | `agreement/ergm_sim.R` | `results/ergm_sim.csv` |
+| SAOM: both convergence diagnostics (all 270 fits refitted; estimates identical to the benchmark runs) | `agreement/saom_tratios.py` | `results/saom_tratios.csv` |
+| DyNAM: one score criterion for both programs, 30 cells | `agreement/dynam_score.py` | `results/dynam_score.csv` |
+| Latent space: tie probabilities, four chains | `agreement/lsm_post_nw.do`, `lsm_post_R.R`, `lsm_post.py` | `results/lsm_post_oneproto.csv`, `results/agreement_lsm_pairs.csv` |
+| Block models: tie probabilities; blocks on 192 further networks (the nwsbm fits ran on the benchmark machine) | `agreement/sbm_pi_nw.do`, `sbm_pi_R.R`, `sbm_vs_R.py` | `results/sbm_pi_oneproto/`, `results/sbm_vs_R.csv` |
+| Relational events: standard errors computed independently of all programs | `agreement/rem_se_check.py` | `results/rem_se_check.txt` |
+| Examples of the table of commands | `table1_examples.do` | (screen output; all run, Mac, StataNow 19.5) |
+| Lazega example and goodness of fit | `example_ergm.do` | `results/example_gof_lazega.txt`, `example_gof_lazega_distance.csv` |
+| Quick check, reference output | `quickcheck.sh` | `results/quickcheck_output.txt` |
+| Short timing check, reference output | `timingcheck.sh` | `results/timingcheck_output.txt` |
+
+## What cannot be reproduced from this archive
+- Raw callgrind outputs and raw sample profiles (parsed results are included); the MKL libraries.
+- Times depend on the machine: the archive reproduces the protocol, not the seconds.
 
 ## Data
 The ERGM networks `lazega_*` and `mesa*` and the SAOM networks in `data/saom/` come from data sets distributed with R packages (ergm, RSiena);
-cite the original sources, and check their terms before redistributing. The other data are simulated by `scripts/benchmark/gen_*.R`.
+cite the original sources, and check their terms before redistributing. The other benchmark data are simulated (`scripts/benchmark/gen_*.R`,
+`more_families/scripts/`).
 
 ## Licence and citation
 Code: GPL-3. See `CITATION.cff`.

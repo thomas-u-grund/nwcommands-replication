@@ -1,0 +1,727 @@
+graph nodes =  34
+graph edges =  78
+graph density =  0.13903743315508021
+No binary attributes
+No continuous attributes
+No categorical attributes
+No snowball zones
+positive outcome attribute =  52.94117647058824 %
+Zobs =  [18. 80. 35.]
+Running stochastic approximation (run 1  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[15.5    71.25   16.0625]]
+D = 
+[[  5.25        22.875       10.65625   ]
+ [ 22.875      202.1875      93.859375  ]
+ [ 10.65625     93.859375    48.18359375]]
+Phase 1 took 0.026291608810424805 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[0. 0. 0.]]
+  subphase 0 finished after 210 iterations (acceptance rate = 0.23823529411764705 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 0.06420278 -0.57842559  1.15072123]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.3323529411764706 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 0.13024522 -0.70964086  1.37253617]]
+  subphase 2 finished after 263 iterations (acceptance rate = 0.3176470588235294 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 0.27783357 -0.77832005  1.46066525]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.23823529411764705 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 0.36009951 -0.80086746  1.49536326]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.2323529411764706 )
+Phase 2 took 2.6719155311584473 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[ 31. 148.  70.]
+ [ 31. 151.  73.]
+ [ 32. 148.  70.]
+ ...
+ [ 31. 150.  72.]
+ [ 32. 152.  74.]
+ [ 32. 152.  74.]]
+Phase 3 Zmean =  [[ 27.806 131.898  62.05 ]]
+Phase 3 covariance matrix D = 
+[[  70.826364  363.432212  189.6247  ]
+ [ 363.432212 1890.009596  980.8441  ]
+ [ 189.6247    980.8441    513.5795  ]]
+Phase 3 took 1.7682123184204102 s
+Stochastic approximation took 4.466479778289795 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 0.39065644 -0.80294598  1.49841736]
+std_error = [1.18292646 0.26039172 0.53762875]
+t_ratio   = [1.16518374 1.19376438 1.1936127 ]
+Running stochastic approximation (run 2  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 31.5   149.875  72.   ]]
+D = 
+[[ 2.5       5.6875    5.625   ]
+ [ 5.6875   14.609375 14.3125  ]
+ [ 5.625    14.3125   14.125   ]]
+Phase 1 took 0.02368760108947754 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 0.39065644 -0.80294598  1.49841736]]
+  subphase 0 finished after 11 iterations (acceptance rate = 0.17647058823529413 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 0.67909126 -1.28159059  1.84982335]]
+  subphase 1 finished after 26 iterations (acceptance rate = 0.11764705882352941 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 1.16857603 -0.25462566  0.6042237 ]]
+  subphase 2 finished after 64 iterations (acceptance rate = 0.24705882352941178 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 1.50563122 -0.16946931  0.36704108]]
+  subphase 3 finished after 161 iterations (acceptance rate = 0.17941176470588235 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 1.45212682 -0.62063763  0.84266257]]
+  subphase 4 finished after 404 iterations (acceptance rate = 0.3911764705882353 )
+Phase 2 took 1.0844998359680176 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[ 8. 18.  1.]
+ [11. 27.  3.]
+ [13. 61. 20.]
+ ...
+ [ 4.  7.  0.]
+ [12. 31.  6.]
+ [ 2.  5.  0.]]
+Phase 3 Zmean =  [[ 6.851 17.326  1.574]]
+Phase 3 covariance matrix D = 
+[[ 6.886799 19.762574  3.648526]
+ [19.762574 63.455724 13.305876]
+ [ 3.648526 13.305876  4.440524]]
+Phase 3 took 1.7510993480682373 s
+Stochastic approximation took 2.8593192100524902 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 1.08423383 -0.93081775  1.32727018]
+std_error = [1.30940865 0.53171114 0.87200721]
+t_ratio   = [ -4.24841772  -7.86777645 -15.86234159]
+Running stochastic approximation (run 3  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 7.875  20.5625  2.375 ]]
+D = 
+[[ 7.484375   24.3203125   5.734375  ]
+ [24.3203125  82.12109375 20.3515625 ]
+ [ 5.734375   20.3515625   5.984375  ]]
+Phase 1 took 0.023985624313354492 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 1.08423383 -0.93081775  1.32727018]]
+  subphase 0 finished after 210 iterations (acceptance rate = 0.4441176470588235 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 0.44456983 -0.82349399  1.661006  ]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.24705882352941178 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 0.43513907 -0.83125688  1.65131034]]
+  subphase 2 finished after 263 iterations (acceptance rate = 0.25 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 0.37196362 -0.82197684  1.66818981]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.31176470588235294 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 0.35363708 -0.81956187  1.6286862 ]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.21764705882352942 )
+Phase 2 took 2.6568660736083984 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[  3.   5.   0.]
+ [  3.   7.   0.]
+ [  5.   9.   0.]
+ ...
+ [ 31. 142.  65.]
+ [ 31. 149.  71.]
+ [ 32. 152.  74.]]
+Phase 3 Zmean =  [[ 27.69  131.02   61.804]]
+Phase 3 covariance matrix D = 
+[[  75.5639    387.7622    203.16224 ]
+ [ 387.7622   2013.6496   1050.12792 ]
+ [ 203.16224  1050.12792   551.961584]]
+Phase 3 took 1.7647557258605957 s
+Stochastic approximation took 4.445639371871948 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 0.33573741 -0.79431635  1.53739501]
+std_error = [1.20567626 0.26930106 0.54872619]
+t_ratio   = [1.11472206 1.13696869 1.1408937 ]
+Running stochastic approximation (run 4  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 28.8125 138.4375  64.3125]]
+D = 
+[[ 23.65234375 110.51953125  67.24609375]
+ [110.51953125 534.24609375 320.73828125]
+ [ 67.24609375 320.73828125 196.08984375]]
+Phase 1 took 0.02379465103149414 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 0.33573741 -0.79431635  1.53739501]]
+  subphase 0 finished after 210 iterations (acceptance rate = 0.3588235294117647 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 0.34283615 -1.40340701  2.37228562]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.07058823529411765 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 0.53757454 -1.27219822  2.08358751]]
+  subphase 2 finished after 263 iterations (acceptance rate = 0.4117647058823529 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 0.55259545 -1.04192426  1.73411816]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.26176470588235295 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 0.63118811 -0.93008831  1.53814417]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.3058823529411765 )
+Phase 2 took 2.6579575538635254 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[ 32. 152.  74.]
+ [ 32. 153.  75.]
+ [ 30. 142.  64.]
+ ...
+ [  5.  17.   2.]
+ [  1.   1.   0.]
+ [  6.  23.   0.]]
+Phase 3 Zmean =  [[ 8.046 27.592  7.93 ]]
+Phase 3 covariance matrix D = 
+[[  58.433884  297.807768  147.08522 ]
+ [ 297.807768 1554.739536  778.50044 ]
+ [ 147.08522   778.50044   396.9231  ]]
+Phase 3 took 1.7785871028900146 s
+Stochastic approximation took 4.4603753089904785 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 0.45769831 -0.79840707  1.41310365]
+std_error = [1.11355818 0.41837861 0.49235303]
+t_ratio   = [-1.30216273 -1.32913399 -1.35873596]
+Running stochastic approximation (run 5  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 29.25   140.6875  65.4375]]
+D = 
+[[ 10.3125      44.078125    30.328125  ]
+ [ 44.078125   201.83984375 135.76171875]
+ [ 30.328125   135.76171875  92.87109375]]
+Phase 1 took 0.023813724517822266 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 0.45769831 -0.79840707  1.41310365]]
+  subphase 0 finished after 210 iterations (acceptance rate = 0.058823529411764705 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 0.21937247 -1.21903442  2.08193466]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.28823529411764703 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 0.3877278  -1.22948859  2.0443858 ]]
+  subphase 2 finished after 263 iterations (acceptance rate = 0.36764705882352944 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 0.35955276 -1.24684178  2.07242434]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.3205882352941177 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 0.40784012 -1.21147125  2.00252489]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.14705882352941177 )
+Phase 2 took 2.7203421592712402 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[ 1.  3.  0.]
+ [ 2.  3.  0.]
+ [ 5. 14.  1.]
+ ...
+ [ 4.  7.  0.]
+ [ 2.  4.  0.]
+ [ 2.  4.  0.]]
+Phase 3 Zmean =  [[2.883 6.59  0.322]]
+Phase 3 covariance matrix D = 
+[[ 3.037311  7.84303   0.957674]
+ [ 7.84303  22.5779    3.29002 ]
+ [ 0.957674  3.29002   0.970316]]
+Phase 3 took 1.8619327545166016 s
+Stochastic approximation took 4.606156826019287 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 0.45761985 -1.0870291   1.81316971]
+std_error = [2.02878387 0.86825499 1.61954161]
+t_ratio   = [ -8.67403123 -15.44946524 -35.20444045]
+Running stochastic approximation (run 6  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[2.875  6.25   0.0625]]
+D = 
+[[ 2.984375    6.59375     0.1328125 ]
+ [ 6.59375    16.3125      0.359375  ]
+ [ 0.1328125   0.359375    0.05859375]]
+Phase 1 took 0.023091793060302734 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 0.45761985 -1.0870291   1.81316971]]
+  subphase 0 finished after 11 iterations (acceptance rate = 0.10588235294117647 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 0.16206702 -0.95322978  2.40718089]]
+  subphase 1 finished after 26 iterations (acceptance rate = 0.11764705882352941 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[-0.37307174 -0.66512475  1.15075895]]
+  subphase 2 finished after 64 iterations (acceptance rate = 0.27058823529411763 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[-1.08122606 -0.2878743   0.26343928]]
+  subphase 3 finished after 161 iterations (acceptance rate = 0.43823529411764706 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[-0.95753511 -0.2948153   0.40990957]]
+  subphase 4 finished after 404 iterations (acceptance rate = 0.3029411764705882 )
+Phase 2 took 1.0758402347564697 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[ 3.  9.  1.]
+ [ 7. 25.  5.]
+ [ 9. 37.  2.]
+ ...
+ [ 5. 14.  1.]
+ [10. 32.  3.]
+ [ 6. 14.  0.]]
+Phase 3 Zmean =  [[ 5.588 18.354  2.602]]
+Phase 3 covariance matrix D = 
+[[ 13.016256  64.184848  22.505024]
+ [ 64.184848 351.832684 130.629892]
+ [ 22.505024 130.629892  53.971596]]
+Phase 3 took 1.7597713470458984 s
+Stochastic approximation took 2.8587334156036377 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [-0.5744501  -0.44068708  1.00487112]
+std_error = [1.00721752 0.32143535 0.4923093 ]
+t_ratio   = [-3.4403191  -3.28652402 -4.40996935]
+Running stochastic approximation (run 7  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 4.5625 11.9375  0.6875]]
+D = 
+[[ 2.62109375  6.91015625  0.73828125]
+ [ 6.91015625 22.18359375  2.48046875]
+ [ 0.73828125  2.48046875  0.71484375]]
+Phase 1 took 0.023274898529052734 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[-0.5744501  -0.44068708  1.00487112]]
+  subphase 0 finished after 11 iterations (acceptance rate = 0.24411764705882352 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[-0.49830048 -0.48234524  1.28697106]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.15294117647058825 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[-0.02778871 -0.66202515  1.52573082]]
+  subphase 2 finished after 153 iterations (acceptance rate = 0.3382352941176471 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[-0.01728365 -0.67853848  1.51055663]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.4088235294117647 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 0.16175233 -0.75368617  1.59284011]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.19705882352941176 )
+Phase 2 took 2.1685659885406494 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[ 28. 141.  64.]
+ [ 33. 153.  75.]
+ [ 30. 140.  63.]
+ ...
+ [ 32. 151.  73.]
+ [ 30. 143.  67.]
+ [ 32. 153.  75.]]
+Phase 3 Zmean =  [[ 31.35  149.438  71.773]]
+Phase 3 covariance matrix D = 
+[[ 2.9155    7.9487    7.07145 ]
+ [ 7.9487   24.524156 21.359426]
+ [ 7.07145  21.359426 19.069471]]
+Phase 3 took 1.796510934829712 s
+Stochastic approximation took 3.9883790016174316 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 0.293543   -0.7842874   1.57602051]
+std_error = [1.85086715 1.29412806 1.57843323]
+t_ratio   = [ 7.81852345 14.02168378  8.42092383]
+Running stochastic approximation (run 8  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 31.75  151.     73.125]]
+D = 
+[[1.4375   3.5      3.40625 ]
+ [3.5      9.75     9.25    ]
+ [3.40625  9.25     8.859375]]
+Phase 1 took 0.023687362670898438 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 0.293543   -0.7842874   1.57602051]]
+  subphase 0 finished after 11 iterations (acceptance rate = 0.10882352941176471 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 0.65023298 -0.7231219   1.36557762]]
+  subphase 1 finished after 26 iterations (acceptance rate = 0.2411764705882353 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 0.52985822 -0.80083393  1.49295434]]
+  subphase 2 finished after 64 iterations (acceptance rate = 0.10882352941176471 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 0.72393675 -0.86836598  1.49681652]]
+  subphase 3 finished after 161 iterations (acceptance rate = 0.2852941176470588 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 1.41380775 -0.87357382  1.21547873]]
+  subphase 4 finished after 404 iterations (acceptance rate = 0.3588235294117647 )
+Phase 2 took 1.0643165111541748 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[10. 26.  2.]
+ [ 8. 17.  0.]
+ [11. 31.  3.]
+ ...
+ [ 7. 15.  0.]
+ [11. 36.  7.]
+ [ 6. 13.  1.]]
+Phase 3 Zmean =  [[ 6.806 16.648  1.476]]
+Phase 3 covariance matrix D = 
+[[ 6.370364 17.877712  3.153344]
+ [17.877712 54.542096 10.784552]
+ [ 3.153344 10.784552  3.761424]]
+Phase 3 took 1.748305082321167 s
+Stochastic approximation took 2.8363378047943115 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 1.385099   -1.06080979  1.41472791]
+std_error = [1.54110971 0.61213938 0.86266905]
+t_ratio   = [ -4.43509757  -8.57816545 -17.28541004]
+Running stochastic approximation (run 9  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 7.625  18.625   1.5625]]
+D = 
+[[ 6.234375   19.671875    3.2109375 ]
+ [19.671875   67.609375   10.6484375 ]
+ [ 3.2109375  10.6484375   3.37109375]]
+Phase 1 took 0.023623943328857422 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 1.385099   -1.06080979  1.41472791]]
+  subphase 0 finished after 210 iterations (acceptance rate = 0.21470588235294116 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 0.50698546 -0.8263978   1.57733407]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.17058823529411765 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 0.35727969 -0.77907758  1.5302173 ]]
+  subphase 2 finished after 263 iterations (acceptance rate = 0.22941176470588234 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 0.33511545 -0.79927853  1.5754585 ]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.21764705882352942 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 0.39806692 -0.80880144  1.534685  ]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.3323529411764706 )
+Phase 2 took 2.657274007797241 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[ 31. 151.  73.]
+ [ 30. 148.  70.]
+ [ 30. 145.  67.]
+ ...
+ [ 32. 152.  74.]
+ [ 28. 141.  64.]
+ [ 29. 144.  66.]]
+Phase 3 Zmean =  [[ 31.051 148.547  70.931]]
+Phase 3 covariance matrix D = 
+[[ 3.418399  9.644103  8.543519]
+ [ 9.644103 31.003791 26.776743]
+ [ 8.543519 26.776743 23.638239]]
+Phase 3 took 1.7568421363830566 s
+Stochastic approximation took 4.437765836715698 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 0.37361892 -0.79796641  1.52790693]
+std_error = [1.74385331 1.22316535 1.57622185]
+t_ratio   = [ 7.05882497 12.31065192  7.39029449]
+Running stochastic approximation (run 10  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 30.75   147.1875  70.125 ]]
+D = 
+[[ 5.1875     15.671875   12.28125   ]
+ [15.671875   48.02734375 37.6640625 ]
+ [12.28125    37.6640625  30.609375  ]]
+Phase 1 took 0.023674726486206055 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 0.37361892 -0.79796641  1.52790693]]
+  subphase 0 finished after 210 iterations (acceptance rate = 0.3176470588235294 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 0.75958081 -0.94399833  1.53760716]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.2529411764705882 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 0.69867501 -0.91432328  1.5255994 ]]
+  subphase 2 finished after 263 iterations (acceptance rate = 0.2529411764705882 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 0.77690799 -0.95535229  1.56044034]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.1323529411764706 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 0.72167832 -0.94440397  1.56327492]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.4088235294117647 )
+Phase 2 took 2.671962022781372 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[12. 31.  6.]
+ [ 6. 13.  0.]
+ [ 8. 20.  1.]
+ ...
+ [ 7. 15.  0.]
+ [ 6. 19.  6.]
+ [ 8. 23.  2.]]
+Phase 3 Zmean =  [[ 5.392 13.516  1.176]]
+Phase 3 covariance matrix D = 
+[[ 5.770336 16.783728  3.112008]
+ [16.783728 54.529744 11.535184]
+ [ 3.112008 11.535184  3.923024]]
+Phase 3 took 1.73225998878479 s
+Stochastic approximation took 4.427924394607544 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 0.76736737 -0.94541966  1.54429942]
+std_error = [1.45117895 0.5808037  0.92651894]
+t_ratio   = [ -5.24862626  -9.00327284 -17.07711422]
+Running stochastic approximation (run 11  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 8.5625 31.5    10.25  ]]
+D = 
+[[  59.12109375  316.84375     150.859375  ]
+ [ 316.84375    1721.125       824.875     ]
+ [ 150.859375    824.875       399.1875    ]]
+Phase 1 took 0.023426055908203125 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 0.76736737 -0.94541966  1.54429942]]
+  subphase 0 finished after 210 iterations (acceptance rate = 0.21470588235294116 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 1.80248011 -1.42533374  2.23258072]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.14705882352941177 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 2.26071296 -1.71476787  2.74822643]]
+  subphase 2 finished after 263 iterations (acceptance rate = 0.13823529411764707 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 2.53457211 -1.89053143  3.1113931 ]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.17058823529411765 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 2.58742645 -1.95959972  3.30396257]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.3 )
+Phase 2 took 2.6535041332244873 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[ 32. 150.  73.]
+ [ 31. 150.  72.]
+ [ 32. 152.  74.]
+ ...
+ [ 31. 150.  72.]
+ [ 32. 150.  72.]
+ [ 31. 149.  71.]]
+Phase 3 Zmean =  [[ 32.072 151.724  73.868]]
+Phase 3 covariance matrix D = 
+[[ 2.042816  5.277872  4.654504]
+ [ 5.277872 15.685824 13.298568]
+ [ 4.654504 13.298568 11.650576]]
+Phase 3 took 1.7508766651153564 s
+Stochastic approximation took 4.427833080291748 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 0.05956121 -0.83963651  1.87719657]
+std_error = [2.3512864  1.41497382 1.98133986]
+t_ratio   = [ 9.84557764 18.10968236 11.38724056]
+Running stochastic approximation (run 12  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 30.9375 148.75    71.4375]]
+D = 
+[[ 3.80859375 11.109375    9.02734375]
+ [11.109375   36.0625     27.609375  ]
+ [ 9.02734375 27.609375   22.12109375]]
+Phase 1 took 0.023780107498168945 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 0.05956121 -0.83963651  1.87719657]]
+  subphase 0 finished after 210 iterations (acceptance rate = 0.17352941176470588 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 0.86603796 -1.34910476  2.03732363]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.18235294117647058 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 0.76367676 -1.25581824  1.91730647]]
+  subphase 2 finished after 263 iterations (acceptance rate = 0.16176470588235295 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 0.55093905 -1.12297641  1.83586745]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.08529411764705883 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 0.68266596 -1.15799254  1.80910085]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.2323529411764706 )
+Phase 2 took 2.669478178024292 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[3. 8. 1.]
+ [1. 4. 0.]
+ [3. 6. 0.]
+ ...
+ [3. 8. 0.]
+ [1. 2. 0.]
+ [2. 4. 0.]]
+Phase 3 Zmean =  [[3.799 8.894 0.548]]
+Phase 3 covariance matrix D = 
+[[ 4.108599 10.892694  1.644148]
+ [10.892694 31.712764  5.394088]
+ [ 1.644148  5.394088  1.633696]]
+Phase 3 took 1.7407519817352295 s
+Stochastic approximation took 4.434035539627075 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 0.64769197 -1.03885991  1.67633015]
+std_error = [1.8065289  0.75897275 1.29349575]
+t_ratio   = [ -7.00603092 -12.62668077 -26.95434704]
+Running stochastic approximation (run 13  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 4.125  10.0625  0.6875]]
+D = 
+[[ 8.359375   21.3671875   3.1015625 ]
+ [21.3671875  58.43359375  9.39453125]
+ [ 3.1015625   9.39453125  2.83984375]]
+Phase 1 took 0.023252487182617188 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 0.64769197 -1.03885991  1.67633015]]
+  subphase 0 finished after 210 iterations (acceptance rate = 0.27647058823529413 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 0.15764112 -0.81536939  1.70493716]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.5294117647058824 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 0.12688522 -0.78230218  1.66785621]]
+  subphase 2 finished after 263 iterations (acceptance rate = 0.27941176470588236 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 0.20739449 -0.79551988  1.61630236]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.18235294117647058 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 0.29765395 -0.80967976  1.57991909]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.21470588235294116 )
+Phase 2 took 2.6905765533447266 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[  3.   7.   0.]
+ [  4.   8.   0.]
+ [  7.  18.   1.]
+ ...
+ [ 34. 156.  78.]
+ [ 30. 146.  68.]
+ [ 30. 143.  66.]]
+Phase 3 Zmean =  [[ 30.62  146.294  69.854]]
+Phase 3 covariance matrix D = 
+[[ 14.5376    68.14172   38.47952 ]
+ [ 68.14172  337.759564 184.437924]
+ [ 38.47952  184.437924 104.354684]]
+Phase 3 took 1.7795124053955078 s
+Stochastic approximation took 4.49336838722229 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 0.3288658  -0.8129618   1.57134134]
+std_error = [1.69697499 0.29196515 0.79069871]
+t_ratio   = [3.30988571 3.60720145 3.41190282]
+Running stochastic approximation (run 14  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 30.4375 146.      69.375 ]]
+D = 
+[[  7.49609375  31.75        21.5234375 ]
+ [ 31.75       139.875       93.0625    ]
+ [ 21.5234375   93.0625      63.234375  ]]
+Phase 1 took 0.02403116226196289 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 0.3288658  -0.8129618   1.57134134]]
+  subphase 0 finished after 210 iterations (acceptance rate = 0.19705882352941176 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 0.64833643 -1.36841722  2.16518896]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.3558823529411765 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 0.72378967 -1.40778844  2.17809007]]
+  subphase 2 finished after 263 iterations (acceptance rate = 0.22941176470588234 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 0.52735175 -1.16453786  1.90477916]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.40294117647058825 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 0.64276684 -1.16075407  1.83980514]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.11764705882352941 )
+Phase 2 took 2.6778035163879395 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[ 6. 14.  1.]
+ [ 3.  7.  0.]
+ [ 3.  9.  0.]
+ ...
+ [ 3.  6.  0.]
+ [ 0.  0.  0.]
+ [ 9. 29.  9.]]
+Phase 3 Zmean =  [[4.006 9.575 0.623]]
+Phase 3 covariance matrix D = 
+[[ 4.625964 12.25155   1.678262]
+ [12.25155  35.604375  5.581775]
+ [ 1.678262  5.581775  1.630871]]
+Phase 3 took 1.7404119968414307 s
+Stochastic approximation took 4.442274332046509 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 0.59408945 -0.9911424   1.61850186]
+std_error = [1.7344578  0.72700335 1.27774604]
+t_ratio   = [ -6.50639979 -11.80253161 -26.9189533 ]
+Running stochastic approximation (run 15  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 4.5625 13.75    2.25  ]]
+D = 
+[[ 17.24609375  72.515625    24.984375  ]
+ [ 72.515625   316.1875     116.        ]
+ [ 24.984375   116.          48.3125    ]]
+Phase 1 took 0.02370929718017578 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 0.59408945 -0.9911424   1.61850186]]
+  subphase 0 finished after 210 iterations (acceptance rate = 0.23823529411764705 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 0.3013243 -0.9841109  2.0767052]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.21764705882352942 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 0.23981786 -0.88768916  1.83317862]]
+  subphase 2 finished after 263 iterations (acceptance rate = 0.38529411764705884 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 0.22205949 -0.83844596  1.70696742]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.11470588235294117 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 0.34401884 -0.84837588  1.6590781 ]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.31176470588235294 )
+Phase 2 took 2.693484306335449 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[ 31. 151.  73.]
+ [ 32. 152.  74.]
+ [ 32. 153.  75.]
+ ...
+ [ 32. 152.  74.]
+ [ 29. 141.  64.]
+ [ 31. 148.  71.]]
+Phase 3 Zmean =  [[ 26.448 124.169  58.364]]
+Phase 3 covariance matrix D = 
+[[ 102.431296  525.768288  273.786928]
+ [ 525.768288 2724.022439 1414.340484]
+ [ 273.786928 1414.340484  739.135504]]
+Phase 3 took 1.7791144847869873 s
+Stochastic approximation took 4.496337175369263 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 0.44349976 -0.84729855  1.55605902]
+std_error = [1.10599582 0.26524745 0.49274965]
+t_ratio   = [0.83471376 0.84627639 0.85937985]
+Running stochastic approximation (run 16  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 6.125  16.5625  1.875 ]]
+D = 
+[[ 8.359375   27.6796875   5.078125  ]
+ [27.6796875  97.37109375 19.6328125 ]
+ [ 5.078125   19.6328125   5.859375  ]]
+Phase 1 took 0.0241849422454834 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 0.44349976 -0.84729855  1.55605902]]
+  subphase 0 finished after 210 iterations (acceptance rate = 0.15294117647058825 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 0.33999152 -0.81494317  1.63287052]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.42058823529411765 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 0.35609263 -0.81712584  1.64422168]]
+  subphase 2 finished after 263 iterations (acceptance rate = 0.35 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 0.31680218 -0.81094248  1.64490104]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.27058823529411763 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 0.35662049 -0.81080628  1.58911414]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.27058823529411763 )
+Phase 2 took 2.7168900966644287 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[ 33. 154.  76.]
+ [ 28. 141.  64.]
+ [ 31. 147.  69.]
+ ...
+ [ 32. 151.  73.]
+ [ 33. 154.  76.]
+ [ 31. 149.  71.]]
+Phase 3 Zmean =  [[ 31.009 148.425  70.857]]
+Phase 3 covariance matrix D = 
+[[ 3.350919  9.499175  8.266287]
+ [ 9.499175 31.624375 26.611775]
+ [ 8.266287 26.611775 23.110551]]
+Phase 3 took 1.7851464748382568 s
+Stochastic approximation took 4.526248931884766 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 0.3473375  -0.79726319  1.54111929]
+std_error = [1.59351596 1.01016027 1.3276442 ]
+t_ratio   = [ 7.10660126 12.16756936  7.45879724]
+Running stochastic approximation (run 17  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 30.0625 141.8125  67.25  ]]
+D = 
+[[ 17.55859375  91.63671875  55.046875  ]
+ [ 91.63671875 491.02734375 292.859375  ]
+ [ 55.046875   292.859375   177.1875    ]]
+Phase 1 took 0.0243532657623291 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 0.3473375  -0.79726319  1.54111929]]
+  subphase 0 finished after 210 iterations (acceptance rate = 0.11176470588235295 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[-0.16454561 -1.16974366  2.22261428]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.15294117647058825 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 0.199312   -1.31748547  2.28694434]]
+  subphase 2 finished after 263 iterations (acceptance rate = 0.13529411764705881 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 0.37161571 -0.97074257  1.72518492]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.07941176470588235 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[ 0.33460838 -0.94965771  1.69806857]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.3941176470588235 )
+Phase 2 took 2.700101613998413 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[10. 27.  6.]
+ [ 3.  5.  0.]
+ [ 7. 18.  2.]
+ ...
+ [ 2.  3.  0.]
+ [ 3.  6.  0.]
+ [ 5. 14.  1.]]
+Phase 3 Zmean =  [[ 4.282 11.431  1.65 ]]
+Phase 3 covariance matrix D = 
+[[ 13.774476  60.225458  26.5937  ]
+ [ 60.225458 281.341239 130.95785 ]
+ [ 26.5937   130.95785   64.9955  ]]
+Phase 3 took 1.7573482990264893 s
+Stochastic approximation took 4.481832504272461 s
+            ['Density', 'Activity', 'Contagion']
+theta     = [ 0.44318458 -0.94180315  1.6394041 ]
+std_error = [1.6466281  0.66997121 0.76972432]
+t_ratio   = [-3.69618121 -4.08800217 -4.13670159]
+Running stochastic approximation (run 18  of at most 20 )...
+Phase 1 steps =  16 iters per step =  340
+Zmean =  [[ 3.9375 11.25    2.    ]]
+D = 
+[[  8.93359375  45.765625    16.3125    ]
+ [ 45.765625   254.4375      94.375     ]
+ [ 16.3125      94.375       35.875     ]]
+Phase 1 took 0.023689746856689453 s
+Phase 2 subphases =  5  iters per step =  340
+subphase 0 a =  0.01 NkMin =  10 NkMax =  210 theta =  [[ 0.44318458 -0.94180315  1.6394041 ]]
+  subphase 0 finished after 210 iterations (acceptance rate = 0.0 )
+subphase 1 a =  0.01 NkMin =  25 NkMax =  225 theta =  [[ 27.61524627 -15.98204028  29.70716263]]
+  subphase 1 finished after 225 iterations (acceptance rate = 0.0 )
+subphase 2 a =  0.01 NkMin =  63 NkMax =  263 theta =  [[ 56.08008289 -31.59198632  58.742034  ]]
+  subphase 2 finished after 263 iterations (acceptance rate = 0.0 )
+subphase 3 a =  0.005 NkMin =  160 NkMax =  360 theta =  [[ 89.34632421 -49.82068654  92.63633424]]
+  subphase 3 finished after 360 iterations (acceptance rate = 0.0 )
+subphase 4 a =  0.0025 NkMin =  403 NkMax =  603 theta =  [[112.09085663 -62.28386983 115.81027816]]
+  subphase 4 finished after 603 iterations (acceptance rate = 0.0 )
+Phase 2 took 2.6425600051879883 s
+Phase 3 steps =  1000 iters per step =  340 burnin =  34000
+XXX Zmatrix = 
+[[ 6. 17.  6.]
+ [ 6. 17.  6.]
+ [ 6. 17.  6.]
+ ...
+ [ 6. 17.  6.]
+ [ 6. 17.  6.]
+ [ 6. 17.  6.]]
+Phase 3 Zmean =  [[ 6. 17.  6.]]
+Phase 3 covariance matrix D = 
+[[0. 0. 0.]
+ [0. 0. 0.]
+ [0. 0. 0.]]
+Phase 3 covariance matrix is singular: may be degenerate model
+Stochastic approximation took 4.3948259353637695 s
+Failed.
+Total estimation time ( 18 runs) was 75.08580732345581 s

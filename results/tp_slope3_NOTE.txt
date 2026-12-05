@@ -1,3 +1,3 @@
 tp_slope3.csv: the rows with mode "net" are INVALID. The protocol reused the generate() name across calls, which triggers a fault in nwergm 1.15.2 and 1.16.0
 (draws after the first of a repeated name are simulated as directed networks); nwergm 1.16.1 corrects it. Only the rows with mode "stats" are valid.
-results/tp_slope4.csv (nwergm 1.16.1, validity check in tp_valid4.txt) is the kernel data set used in the paper. The second machine's files are in windows_in/win_r46_v4/tp_slope3/ (same note: its net-mode rows are invalid).
+results/tp_slope4.csv (nwergm 1.16.1, validity check in tp_valid4.txt) is the kernel data set used in the paper.

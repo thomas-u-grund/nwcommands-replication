@@ -1,0 +1,15 @@
+rv S1_nodsnd_nidrec_e20000 remverse     rep 1 ok       130.2450 s  load 0.96  other 1
+rv S1_nodsnd_nidrec_e20000 remverse     rep 2 ok       129.3310 s  load 2.90  other 2
+rv S1_nodsnd_nidrec_e20000 remverse     rep 3 ok       129.5850 s  load 3.07  other 2
+rv S1_nodsnd_nidrec_e20000 remverse     rep 4 ok       130.3200 s  load 3.11  other 2
+rv S1_nodsnd_nidrec_e20000 remverse     rep 5 ok       129.6770 s  load 3.36  other 2
+rv S1_nodsnd_nidrec_e5000 remverse     rep 1 ok        10.0450 s  load 3.27  other 2
+rv S1_nodsnd_nidrec_e5000 remverse     rep 2 ok        10.0490 s  load 3.38  other 2
+rv S1_nodsnd_nidrec_e5000 remverse     rep 3 ok        10.0510 s  load 3.39  other 2
+rv S1_nodsnd_nidrec_e5000 remverse     rep 4 ok        10.0420 s  load 3.33  other 2
+rv S1_nodsnd_nidrec_e5000 remverse     rep 5 ok        10.0370 s  load 3.36  other 2
+rv S1_nodsnd_nidrec_e200 remverse     rep 1 ok         0.0570 s  load 3.31  other 2
+rv S1_nodsnd_nidrec_e200 remverse     rep 2 ok         0.0560 s  load 3.20  other 2
+rv S1_nodsnd_nidrec_e200 remverse     rep 3 ok         0.0570 s  load 3.20  other 2
+rv S1_nodsnd_nidrec_e200 remverse     rep 4 ok         0.0590 s  load 3.20  other 2
+rv S1_nodsnd_nidrec_e200 remverse     rep 5 ok         0.0560 s  load 3.20  other 2

@@ -1,0 +1,29 @@
+pkg,cell,group,rank,impl,rep,status,load1,n_other,wall,secs,converged,iters,ll,names,ests,ses,info,start
+lsm_threads,lsm_n200_threads,lsmthr,0,latentnet,1,ok,2.35,2,56.27,51.2310,1,NA,-11508.46599650,_cons	ess_loglik,1.161183945	758.938,NA	NA,latentnet 2.12.0 ergm 4.12.0,2026-12-03 12:48:45
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t1,1,ok,3.83,2,15.26,14.1500,1,.,-11508.23271000,_cons	ess_loglik,1.16186456	647.811,.	.,nwlsm 1.0.8 stata 19.5 threads 1 N 19900,2026-12-03 12:49:00
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t2,1,ok,3.87,2,14.56,13.4210,1,.,-11508.23271000,_cons	ess_loglik,1.16186456	647.811,.	.,nwlsm 1.0.8 stata 19.5 threads 2 N 19900,2026-12-03 12:49:15
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t4,1,ok,3.9,2,13.45,12.3040,1,.,-11508.23271000,_cons	ess_loglik,1.16186456	647.811,.	.,nwlsm 1.0.8 stata 19.5 threads 4 N 19900,2026-12-03 12:49:28
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t8,1,ok,3.92,2,14.44,13.1180,1,.,-11508.23271000,_cons	ess_loglik,1.16186456	647.811,.	.,nwlsm 1.0.8 stata 19.5 threads 8 N 19900,2026-12-03 12:49:43
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_tdefault,1,ok,4.41,2,13.80,12.4150,1,.,-11508.23271000,_cons	ess_loglik,1.16186456	647.811,.	.,nwlsm 1.0.8 stata 19.5 threads 0 N 19900,2026-12-03 12:49:57
+lsm_threads,lsm_n200_threads,lsmthr,0,latentnet,2,ok,4.72,2,56.39,51.4040,1,NA,-11508.92942891,_cons	ess_loglik,1.158604104	568.966,NA	NA,latentnet 2.12.0 ergm 4.12.0,2026-12-03 12:50:53
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t1,2,ok,4.29,2,15.35,14.2160,1,.,-11508.33094000,_cons	ess_loglik,1.164027027	584.775,.	.,nwlsm 1.0.8 stata 19.5 threads 1 N 19900,2026-12-03 12:51:08
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t2,2,ok,4.36,2,14.15,13.0290,1,.,-11508.33094000,_cons	ess_loglik,1.164027027	584.775,.	.,nwlsm 1.0.8 stata 19.5 threads 2 N 19900,2026-12-03 12:51:23
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t4,2,ok,4.28,2,13.45,12.3190,1,.,-11508.33094000,_cons	ess_loglik,1.164027027	584.775,.	.,nwlsm 1.0.8 stata 19.5 threads 4 N 19900,2026-12-03 12:51:36
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t8,2,ok,4.31,2,14.18,12.9020,1,.,-11508.33094000,_cons	ess_loglik,1.164027027	584.775,.	.,nwlsm 1.0.8 stata 19.5 threads 8 N 19900,2026-12-03 12:51:50
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_tdefault,2,ok,4.45,2,13.39,12.0830,1,.,-11508.33094000,_cons	ess_loglik,1.164027027	584.775,.	.,nwlsm 1.0.8 stata 19.5 threads 0 N 19900,2026-12-03 12:52:04
+lsm_threads,lsm_n200_threads,lsmthr,0,latentnet,3,ok,4.83,2,58.91,53.8260,1,NA,-11508.77788747,_cons	ess_loglik,1.161023246	704.304,NA	NA,latentnet 2.12.0 ergm 4.12.0,2026-12-03 12:53:03
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t1,3,ok,4.24,2,15.24,14.1310,1,.,-11509.38247000,_cons	ess_loglik,1.156030181	560.681,.	.,nwlsm 1.0.8 stata 19.5 threads 1 N 19900,2026-12-03 12:53:18
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t2,3,ok,4.18,2,14.15,12.9950,1,.,-11509.38247000,_cons	ess_loglik,1.156030181	560.681,.	.,nwlsm 1.0.8 stata 19.5 threads 2 N 19900,2026-12-03 12:53:32
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t4,3,ok,4.22,2,13.49,12.3280,1,.,-11509.38247000,_cons	ess_loglik,1.156030181	560.681,.	.,nwlsm 1.0.8 stata 19.5 threads 4 N 19900,2026-12-03 12:53:45
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t8,3,ok,4.19,2,14.44,13.1530,1,.,-11509.38247000,_cons	ess_loglik,1.156030181	560.681,.	.,nwlsm 1.0.8 stata 19.5 threads 8 N 19900,2026-12-03 12:54:00
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_tdefault,3,ok,4.62,2,14.04,12.5970,1,.,-11509.38247000,_cons	ess_loglik,1.156030181	560.681,.	.,nwlsm 1.0.8 stata 19.5 threads 0 N 19900,2026-12-03 12:54:14
+lsm_threads,lsm_n200_threads,lsmthr,0,latentnet,4,ok,4.55,2,55.94,50.9410,1,NA,-11508.99587676,_cons	ess_loglik,1.16031262	751.521,NA	NA,latentnet 2.12.0 ergm 4.12.0,2026-12-03 12:55:10
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t1,4,ok,4.22,2,15.29,14.1310,1,.,-11508.38867000,_cons	ess_loglik,1.158016483	609.592,.	.,nwlsm 1.0.8 stata 19.5 threads 1 N 19900,2026-12-03 12:55:25
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t2,4,ok,4.17,2,14.08,12.9820,1,.,-11508.38867000,_cons	ess_loglik,1.158016483	609.592,.	.,nwlsm 1.0.8 stata 19.5 threads 2 N 19900,2026-12-03 12:55:39
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t4,4,ok,4.13,2,13.44,12.2890,1,.,-11508.38867000,_cons	ess_loglik,1.158016483	609.592,.	.,nwlsm 1.0.8 stata 19.5 threads 4 N 19900,2026-12-03 12:55:53
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t8,4,ok,4.3,2,14.24,12.9810,1,.,-11508.38867000,_cons	ess_loglik,1.158016483	609.592,.	.,nwlsm 1.0.8 stata 19.5 threads 8 N 19900,2026-12-03 12:56:07
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_tdefault,4,ok,4.31,2,13.59,12.2840,1,.,-11508.38867000,_cons	ess_loglik,1.158016483	609.592,.	.,nwlsm 1.0.8 stata 19.5 threads 0 N 19900,2026-12-03 12:56:21
+lsm_threads,lsm_n200_threads,lsmthr,0,latentnet,5,ok,4.26,2,54.21,49.1040,1,NA,-11509.57494615,_cons	ess_loglik,1.155849143	597.81,NA	NA,latentnet 2.12.0 ergm 4.12.0,2026-12-03 12:57:15
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t1,5,ok,4.54,2,15.36,14.1740,1,.,-11508.55596000,_cons	ess_loglik,1.163446581	543.542,.	.,nwlsm 1.0.8 stata 19.5 threads 1 N 19900,2026-12-03 12:57:30
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t2,5,ok,4.42,3,14.25,13.1110,1,.,-11508.55596000,_cons	ess_loglik,1.163446581	543.542,.	.,nwlsm 1.0.8 stata 19.5 threads 2 N 19900,2026-12-03 12:57:44
+lsm_threads,lsm_n200_threads,lsmthr,0,nwlsm_t4,5,ok,4.4,3,13.60,12.4700,1,.,-11508.55596000,_cons	ess_loglik,1.163446581	543.542,.	.,nwlsm 1.0.8 stata 19.5 threads 4 N 19900,2026-12-03 12:57:58

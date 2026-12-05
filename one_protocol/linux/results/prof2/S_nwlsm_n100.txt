@@ -1,0 +1,20 @@
+7443 samples
+   71.4%  stata-mp
+   27.7%  lsm_sim_unix.plugin
+    1.0%  libc.so.6
+
+lsm_sim_unix.plugin: 2058 samples (27.7% of all)  top functions:
+   38.1% of lib   10.5% of all  actor_dll
+   19.7% of lib    5.4% of all  beta_blk
+   14.8% of lib    4.1% of all  ??
+   13.4% of lib    3.7% of all  llf
+    6.8% of lib    1.9% of all  actor_commit
+    2.6% of lib    0.7% of all  chain_run
+    1.7% of lib    0.5% of all  kl_block
+    1.1% of lib    0.3% of all  mkl_blk
+    0.8% of lib    0.2% of all  rnorm.part.0
+    0.4% of lib    0.1% of all  runif
+    0.2% of lib    0.1% of all  state_ll.isra.0
+    0.2% of lib    0.1% of all  mkl_start
+    0.0% of lib    0.0% of all  mkl_fg
+    0.0% of lib    0.0% of all  stata_call

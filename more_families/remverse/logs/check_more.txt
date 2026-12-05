@@ -1,0 +1,45 @@
+== e1000 S4_recency S4
+nwrem           ll_remverse_stats_at_estimate = -6516.69705510  reference ll (nwrem) = -6516.69705510  diff = -7.53e-10
+relevent_hessT  ll_remverse_stats_at_estimate = -6516.69705510  reference ll (relevent_hessT) = -6516.69705510  diff = 2.63e-10
+remstimate: ll = -6516.69705519 converged = TRUE iterations = 85
+max |remstimate - nwrem| in remstimate SEs: 0.0004167301 
+== e5000_n20 S4_recency S4
+nwrem           ll_remverse_stats_at_estimate = -27761.96985135  reference ll (nwrem) = -27761.96985135  diff = -1.92e-09
+relevent_hessT  ll_remverse_stats_at_estimate = -27761.96985173  reference ll (relevent_hessT) = -27761.96985172  diff = -1.82e-11
+remstimate: ll = -27761.96985140 converged = TRUE iterations = 69
+max |remstimate - nwrem| in remstimate SEs: 0.0002707612 
+== e1000 S2_degree4 S2
+nwrem           ll_remverse_stats_at_estimate = -6552.94067490  reference ll (nwrem) = -6552.94067490  diff = -8.92e-10
+relevent_hessT  ll_remverse_stats_at_estimate = -6552.94067492  reference ll (relevent_hessT) = -6552.94067492  diff = -2.29e-09
+remstimate: ll = -6552.94067943 converged = FALSE iterations = 100
+max |remstimate - nwrem| in remstimate SEs: 0.002745218 
+== e5000_n20 S2_degree4 S2
+nwrem           ll_remverse_stats_at_estimate = -27741.61515141  reference ll (nwrem) = -27741.61515141  diff = 2.17e-09
+relevent_hessT  ll_remverse_stats_at_estimate = -27741.61515746  reference ll (relevent_hessT) = -27741.61515746  diff = -3.97e-09
+remstimate: ll = -27741.61515151 converged = TRUE iterations = 99
+max |remstimate - nwrem| in remstimate SEs: 0.0003097023 
+== e1000 S1_nodsnd_nidrec S1
+nwrem           ll_remverse_stats_at_estimate = -6553.15978691  reference ll (nwrem) = -6553.15978691  diff = 4.97e-09
+relevent_hessT  ll_remverse_stats_at_estimate = -6553.15978692  reference ll (relevent_hessT) = -6553.15978692  diff = -1.92e-10
+remstimate: ll = -6553.15978701 converged = TRUE iterations = 86
+max |remstimate - nwrem| in remstimate SEs: 0.0004632164 
+== e1000 S3_degree4_inertia S3
+nwrem           ll_remverse_stats_at_estimate = -6498.00514578  reference ll (nwrem) = -6498.00514578  diff = 2.99e-09
+relevent_hessT  ll_remverse_stats_at_estimate = -6498.00514602  reference ll (relevent_hessT) = -6498.00514602  diff = 1.38e-09
+remstimate: ll = -6498.00514849 converged = FALSE iterations = 100
+max |remstimate - nwrem| in remstimate SEs: 0.001884609 
+== e1000 S5_covariates S5
+nwrem           ll_remverse_stats_at_estimate = -6550.43121854  reference ll (nwrem) = -6550.43121867  diff = 1.31e-07
+relevent_hessT  ll_remverse_stats_at_estimate = -6550.43121871  reference ll (relevent_hessT) = -6550.43121871  diff = 2.20e-09
+remstimate: ll = -6550.43121862 converged = TRUE iterations = 88
+max |remstimate - nwrem| in remstimate SEs: 0.0004199778 
+== e5000_n20 S3_degree4_inertia S3
+nwrem           ll_remverse_stats_at_estimate = -27697.10014107  reference ll (nwrem) = -27697.10014107  diff = 1.59e-09
+relevent_hessT  ll_remverse_stats_at_estimate = -27697.10015402  reference ll (relevent_hessT) = -27697.10015402  diff = 5.17e-09
+remstimate: ll = -27697.10014116 converged = TRUE iterations = 99
+max |remstimate - nwrem| in remstimate SEs: 0.0002648897 
+== e5000_n20 S5_covariates S5
+nwrem           ll_remverse_stats_at_estimate = -27673.86907725  reference ll (nwrem) = -27673.86907757  diff = 3.17e-07
+relevent_hessT  ll_remverse_stats_at_estimate = -27673.86907729  reference ll (relevent_hessT) = -27673.86907728  diff = -1.69e-09
+remstimate: ll = -27673.86907733 converged = TRUE iterations = 78
+max |remstimate - nwrem| in remstimate SEs: 0.0003904191 

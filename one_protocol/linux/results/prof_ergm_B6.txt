@@ -1,0 +1,67 @@
+script scripts/benchmark/ergm_one.R args B6 1 /tmp/p1.tsv elapsed (warm-up + timed fit) 14.82 s; total samples 14.82 s
+
+BY SELF (top 25)
+                       self.time self.pct total.time total.pct
+".Call"                    12.51    84.41      12.51     84.41
+"lazyLoadDBfetch"           0.21     1.42       0.22      1.48
+"gc"                        0.14     0.94       0.14      0.94
+"t.default"                 0.13     0.88       0.13      0.88
+"network.adjacency"         0.10     0.67       0.31      2.09
+"scan"                      0.10     0.67       0.10      0.67
+"as.vector"                 0.08     0.54       0.09      0.61
+"ls"                        0.08     0.54       0.08      0.54
+"lapply"                    0.07     0.47       0.60      4.05
+".External2"                0.07     0.47       0.45      3.04
+"solve.yw"                  0.06     0.40       0.12      0.81
+".getGeneric"               0.06     0.40       0.07      0.47
+"FUN"                       0.05     0.34       0.55      3.71
+"is"                        0.04     0.27       0.11      0.74
+".getClassesFromCache"      0.04     0.27       0.04      0.27
+"namespaceImportFrom"       0.03     0.20       0.59      3.98
+"%in%"                      0.03     0.20       0.08      0.54
+"[.data.frame"              0.03     0.20       0.06      0.40
+"structure"                 0.03     0.20       0.06      0.40
+"match.fun"                 0.03     0.20       0.04      0.27
+"t"                         0.02     0.13       0.19      1.28
+".checkGroupSigLength"      0.02     0.13       0.16      1.08
+"vapply"                    0.02     0.13       0.14      0.94
+"na.omit.data.frame"        0.02     0.13       0.08      0.54
+"[[.data.frame"             0.02     0.13       0.05      0.34
+
+BY TOTAL (top 35)
+                            total.time total.pct self.time self.pct
+"eval"                           14.82    100.00      0.01     0.07
+"source"                         14.82    100.00      0.00     0.00
+"withVisible"                    14.82    100.00      0.00     0.00
+"fit"                            14.21     95.88      0.00     0.00
+"<Anonymous>"                    13.71     92.51      0.00     0.00
+"system.time"                    13.69     92.38      0.00     0.00
+"do.call"                        13.57     91.57      0.00     0.00
+"ergm_MCMC_sample"               13.04     87.99      0.00     0.00
+".Call"                          12.51     84.41     12.51    84.41
+"ergm_MCMC_slave"                12.46     84.08      0.01     0.07
+"doruns"                         12.46     84.08      0.00     0.00
+"ergm.fit"                        8.42     56.82      0.00     0.00
+"ergm.MCMLE"                      8.27     55.80      0.00     0.00
+"ergm.bridge.dindstart.llk"       5.11     34.48      0.00     0.00
+"logLik.ergm"                     5.11     34.48      0.00     0.00
+"logLik"                          5.11     34.48      0.00     0.00
+"with.default"                    5.11     34.48      0.00     0.00
+"with"                            5.11     34.48      0.00     0.00
+"ergm.bridge.llr"                 4.95     33.40      0.00     0.00
+"tryCatch"                        1.19      8.03      0.01     0.07
+"tryCatchList"                    1.18      7.96      0.01     0.07
+"doTryCatch"                      1.17      7.89      0.01     0.07
+"tryCatchOne"                     1.17      7.89      0.00     0.00
+"withCallingHandlers"             0.85      5.74      0.00     0.00
+"suppressMessages"                0.74      4.99      0.00     0.00
+"loadNamespace"                   0.61      4.12      0.01     0.07
+"library"                         0.61      4.12      0.00     0.00
+"lapply"                          0.60      4.05      0.07     0.47
+"namespaceImportFrom"             0.59      3.98      0.03     0.20
+"asNamespace"                     0.56      3.78      0.00     0.00
+"FUN"                             0.55      3.71      0.05     0.34
+"mk"                              0.50      3.37      0.00     0.00
+"setup"                           0.50      3.37      0.00     0.00
+".find_OK_burnin"                 0.47      3.17      0.00     0.00
+".External2"                      0.45      3.04      0.07     0.47

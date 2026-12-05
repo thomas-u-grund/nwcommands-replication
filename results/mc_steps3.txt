@@ -1,4 +1,4 @@
 command: OUTPFX=mc_steps3 python3 -I scripts/profiling/count_steps2.py LANE 6 MODEL  (A=B1 B=B4 C=B5 D=B6 E=Lazega F=Mesa), LLMODES='1 0', seeds 1-7, taskset core 6
-env9.sh: nwcommands  nwergm version 1.16.1
-start 2026-11-26T21:14:55+01:00
-end 2026-11-26T21:36:02+01:00
+env9.sh: nwcommands  nwergm version 1.17.1
+start 2026-12-04T11:10:27+01:00
+end 2026-12-04T11:30:48+01:00

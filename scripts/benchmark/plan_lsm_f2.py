@@ -1,5 +1,5 @@
 """nwlsm against latentnet (euclidean, d = 2) and nwsbm against sbm / blockmodels, on the simulated networks of gen_lsm_sbm.R.
-Settings as in the Windows study.  Run: source env/env.sh; python3 scripts/benchmark/plan_lsm_linux.py [lsm|sbm|threads]"""
+Settings as in an earlier study.  Run: source env/env.sh; python3 scripts/benchmark/plan_lsm_linux.py [lsm|sbm|threads]"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import benchlib

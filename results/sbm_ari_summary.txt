@@ -1,20 +1,20 @@
-all        v110 default       N=192 | vs ref: median 1.0000 min 0.9704 #<1   1 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1 149 NMImed 0.0000 | Q!=Qref 0 Q!=K 117
-all        v110 fast          N=192 | vs ref: median 1.0000 min 0.5464 #<1   6 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1 148 NMImed 0.0000 | Q!=Qref 3 Q!=K 116
-all        v110 restarts(2)   N=192 | vs ref: median 1.0000 min 0.9704 #<1   1 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1 149 NMImed 0.0000 | Q!=Qref 0 Q!=K 117
-all        v110 restarts(20)  N=192 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1 149 NMImed 0.0000 | Q!=Qref 0 Q!=K 117
-strong     v110 default       N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 1.0000 min 0.0000 #<1  18 NMImed 1.0000 | Q!=Qref 0 Q!=K 12
-strong     v110 fast          N= 48 | vs ref: median 1.0000 min 0.5464 #<1   3 NMImed 1.0000 | vs planted: median 1.0000 min 0.0000 #<1  17 NMImed 1.0000 | Q!=Qref 2 Q!=K 12
-strong     v110 restarts(2)   N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 1.0000 min 0.0000 #<1  18 NMImed 1.0000 | Q!=Qref 0 Q!=K 12
-strong     v110 restarts(20)  N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 1.0000 min 0.0000 #<1  18 NMImed 1.0000 | Q!=Qref 0 Q!=K 12
-mid        v110 default       N= 48 | vs ref: median 1.0000 min 0.9704 #<1   1 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  46 NMImed 0.0000 | Q!=Qref 0 Q!=K 31
-mid        v110 fast          N= 48 | vs ref: median 1.0000 min 0.9704 #<1   1 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  46 NMImed 0.0000 | Q!=Qref 0 Q!=K 31
-mid        v110 restarts(2)   N= 48 | vs ref: median 1.0000 min 0.9704 #<1   1 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  46 NMImed 0.0000 | Q!=Qref 0 Q!=K 31
-mid        v110 restarts(20)  N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  46 NMImed 0.0000 | Q!=Qref 0 Q!=K 31
-weak       v110 default       N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  48 NMImed 0.0000 | Q!=Qref 0 Q!=K 48
-weak       v110 fast          N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  48 NMImed 0.0000 | Q!=Qref 0 Q!=K 48
-weak       v110 restarts(2)   N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  48 NMImed 0.0000 | Q!=Qref 0 Q!=K 48
-weak       v110 restarts(20)  N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  48 NMImed 0.0000 | Q!=Qref 0 Q!=K 48
-hard       v110 default       N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.3490 min 0.0000 #<1  37 NMImed 0.3817 | Q!=Qref 0 Q!=K 26
-hard       v110 fast          N= 48 | vs ref: median 1.0000 min 0.7955 #<1   2 NMImed 1.0000 | vs planted: median 0.3492 min 0.0000 #<1  37 NMImed 0.3805 | Q!=Qref 1 Q!=K 25
-hard       v110 restarts(2)   N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.3490 min 0.0000 #<1  37 NMImed 0.3817 | Q!=Qref 0 Q!=K 26
-hard       v110 restarts(20)  N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.3490 min 0.0000 #<1  37 NMImed 0.3817 | Q!=Qref 0 Q!=K 26
+all        v112 default       N=192 | vs ref: median 1.0000 min 0.9704 #<1   1 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1 149 NMImed 0.0000 | Q!=Qref 0 Q!=K 117
+all        v112 fast          N=192 | vs ref: median 1.0000 min 0.5464 #<1   6 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1 148 NMImed 0.0000 | Q!=Qref 3 Q!=K 116
+all        v112 restarts(2)   N=192 | vs ref: median 1.0000 min 0.9704 #<1   1 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1 149 NMImed 0.0000 | Q!=Qref 0 Q!=K 117
+all        v112 restarts(20)  N=192 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1 149 NMImed 0.0000 | Q!=Qref 0 Q!=K 117
+strong     v112 default       N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 1.0000 min 0.0000 #<1  18 NMImed 1.0000 | Q!=Qref 0 Q!=K 12
+strong     v112 fast          N= 48 | vs ref: median 1.0000 min 0.5464 #<1   3 NMImed 1.0000 | vs planted: median 1.0000 min 0.0000 #<1  17 NMImed 1.0000 | Q!=Qref 2 Q!=K 12
+strong     v112 restarts(2)   N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 1.0000 min 0.0000 #<1  18 NMImed 1.0000 | Q!=Qref 0 Q!=K 12
+strong     v112 restarts(20)  N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 1.0000 min 0.0000 #<1  18 NMImed 1.0000 | Q!=Qref 0 Q!=K 12
+mid        v112 default       N= 48 | vs ref: median 1.0000 min 0.9704 #<1   1 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  46 NMImed 0.0000 | Q!=Qref 0 Q!=K 31
+mid        v112 fast          N= 48 | vs ref: median 1.0000 min 0.9704 #<1   1 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  46 NMImed 0.0000 | Q!=Qref 0 Q!=K 31
+mid        v112 restarts(2)   N= 48 | vs ref: median 1.0000 min 0.9704 #<1   1 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  46 NMImed 0.0000 | Q!=Qref 0 Q!=K 31
+mid        v112 restarts(20)  N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  46 NMImed 0.0000 | Q!=Qref 0 Q!=K 31
+weak       v112 default       N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  48 NMImed 0.0000 | Q!=Qref 0 Q!=K 48
+weak       v112 fast          N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  48 NMImed 0.0000 | Q!=Qref 0 Q!=K 48
+weak       v112 restarts(2)   N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  48 NMImed 0.0000 | Q!=Qref 0 Q!=K 48
+weak       v112 restarts(20)  N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.0000 min 0.0000 #<1  48 NMImed 0.0000 | Q!=Qref 0 Q!=K 48
+hard       v112 default       N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.3490 min 0.0000 #<1  37 NMImed 0.3817 | Q!=Qref 0 Q!=K 26
+hard       v112 fast          N= 48 | vs ref: median 1.0000 min 0.7955 #<1   2 NMImed 1.0000 | vs planted: median 0.3492 min 0.0000 #<1  37 NMImed 0.3805 | Q!=Qref 1 Q!=K 25
+hard       v112 restarts(2)   N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.3490 min 0.0000 #<1  37 NMImed 0.3817 | Q!=Qref 0 Q!=K 26
+hard       v112 restarts(20)  N= 48 | vs ref: median 1.0000 min 1.0000 #<1   0 NMImed 1.0000 | vs planted: median 0.3490 min 0.0000 #<1  37 NMImed 0.3817 | Q!=Qref 0 Q!=K 26

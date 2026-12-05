@@ -9,5 +9,10 @@ __pycache__/
 .DS_Store
 data/sbmgrid/
 paper/main.pdf
+paper/appendix.pdf
 *.done
 prev_*.png
+paper/main_revised*
+paper/supplement_revised*
+results/checks_earlier_releases/
+paper/figures/fig_effects.pdf

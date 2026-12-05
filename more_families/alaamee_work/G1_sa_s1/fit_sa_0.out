@@ -1,0 +1,9 @@
+secs	13.599
+est_secs	13.597303628921509
+sa_runs	2
+seed	1
+converged	1
+names	density	contagion	sender	receiver	ego(alc_c)
+ests	-1.217	0.420	-0.379	-0.236	1.774
+ses	1.033	0.325	0.558	0.382	0.657
+tratios	0.009	0.025	0.024	0.017	-0.040

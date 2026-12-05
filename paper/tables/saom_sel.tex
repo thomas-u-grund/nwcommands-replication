@@ -1,0 +1,17 @@
+\begin{tabular}{@{}L{6.40cm}R{1.29cm}R{1.29cm}R{1.29cm}R{1.29cm}R{1.29cm}R{1.29cm}@{}}
+\toprule
+ & \multicolumn{2}{c}{\scriptsize Time (s)} & \multicolumn{1}{c}{\scriptsize Time ratio} & \multicolumn{1}{c}{\scriptsize Est. diff.} & \multicolumn{2}{c}{\scriptsize Converged} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}
+Model & {\scriptsize RSiena} & {\scriptsize nwsaom} & {\scriptsize RSiena} & {\scriptsize (SE)} & {\scriptsize RSiena} & {\scriptsize nwsaom} \\
+\midrule
+S1: outdegree, reciprocity & 1.42 & 0.366 & 3.9 & 0.06 & 5/5 & 5/5 \\
+S2: S1 and gwesp & 3.23 & 0.910 & 3.6 & 0.02 & 5/5 & 5/5 \\
+S8: undirected: degree, joint change & 1.62 & 0.118 & 13.7 & 0.06 & 5/5 & 5/5 \\
+S9: co-evolution, friendship and alcohol & 8.29 & 1.97 & 4.2 & 0.03 & 5/5 & 5/5 \\
+S14: 500 pupils: outdegree, reciprocity, gwesp & 354 & 84.7 & 4.2 & 0.05 & 5/5 & 5/5 \\
+S16: network effects with covariates & 9.41 & 2.60 & 3.6 & 0.06 & 5/5 & 5/5 \\
+S19: S16 with 200 pupils & 160 & 31.5 & 5.1 & 0.07 & 4/5 & 5/5 \\
+S21: two-mode, 4-cycles, unconditional & 5.17 & 1.24 & 4.2 & 0.09$^{\dagger}$ & 1/5 & 5/5 \\
+S22: two-mode, more structural effects & 1.10 & 0.570 & 1.9 & 0.04 & 5/5 & 5/5 \\
+\bottomrule
+\end{tabular}

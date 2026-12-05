@@ -1,0 +1,1043 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do $HOME/nwtest/one/covbench/coverage/saom_cov.do 
+
+. version 17
+
+. set more off
+
+. local bdir : env BENCH
+
+. do "`bdir'/scripts/hdr.do"
+
+. * Common header of every Stata benchmark do-file: clean PLUS, stale nwinstall
+>  removed, trees on the adopath.
+. * Environment: BENCH_PLUS (empty scratch PLUS directory), BENCH_ADOPATH (colo
+> n-separated list of directories).
+. capture program drop nwinstall
+
+. local plus : env BENCH_PLUS
+
+. sysdir set PLUS "`plus'"
+
+. sysdir set PERSONAL "`plus'/pers"
+
+. local paths : env BENCH_ADOPATH
+
+. while `"`paths'"' != "" {
+  2.         gettoken p paths : paths, parse(":")
+  3.         if `"`p'"' != ":" adopath ++ `"`p'"'
+  4. }
+  [1]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [2]  (BASE)      "/usr/local/stata19/ado/base/"
+  [3]  (SITE)      "/usr/local/ado/"
+  [4]              "."
+  [5]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [6]  (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [7]  (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [2]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [3]  (BASE)      "/usr/local/stata19/ado/base/"
+  [4]  (SITE)      "/usr/local/ado/"
+  [5]              "."
+  [6]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [7]  (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [8]  (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [2]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [3]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [4]  (BASE)      "/usr/local/stata19/ado/base/"
+  [5]  (SITE)      "/usr/local/ado/"
+  [6]              "."
+  [7]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [8]  (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [9]  (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [2]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [3]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [4]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [5]  (BASE)      "/usr/local/stata19/ado/base/"
+  [6]  (SITE)      "/usr/local/ado/"
+  [7]              "."
+  [8]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [9]  (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [10] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [2]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [3]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [4]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [5]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [6]  (BASE)      "/usr/local/stata19/ado/base/"
+  [7]  (SITE)      "/usr/local/ado/"
+  [8]              "."
+  [9]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [10] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [11] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [2]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [3]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [4]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [5]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [6]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [7]  (BASE)      "/usr/local/stata19/ado/base/"
+  [8]  (SITE)      "/usr/local/ado/"
+  [9]              "."
+  [10] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [11] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [12] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [2]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [3]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [4]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [5]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [6]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [7]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [8]  (BASE)      "/usr/local/stata19/ado/base/"
+  [9]  (SITE)      "/usr/local/ado/"
+  [10]             "."
+  [11] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [12] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [13] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [2]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [3]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [4]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [5]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [6]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [7]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [8]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [9]  (BASE)      "/usr/local/stata19/ado/base/"
+  [10] (SITE)      "/usr/local/ado/"
+  [11]             "."
+  [12] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [13] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [14] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [2]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [3]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [4]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [5]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [6]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [7]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [8]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [9]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [10] (BASE)      "/usr/local/stata19/ado/base/"
+  [11] (SITE)      "/usr/local/ado/"
+  [12]             "."
+  [13] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [14] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [15] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [2]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [3]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [4]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [5]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [6]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [7]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [8]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [9]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [10]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [11] (BASE)      "/usr/local/stata19/ado/base/"
+  [12] (SITE)      "/usr/local/ado/"
+  [13]             "."
+  [14] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [15] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [16] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [2]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [3]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [4]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [5]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [6]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [7]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [8]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [9]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [10]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [11]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [12] (BASE)      "/usr/local/stata19/ado/base/"
+  [13] (SITE)      "/usr/local/ado/"
+  [14]             "."
+  [15] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [16] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [17] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwdynam/lib/plugins/
+> unix"
+  [2]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [3]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [4]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [5]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [6]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [7]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [8]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [9]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [10]             "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [11]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [12]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [13] (BASE)      "/usr/local/stata19/ado/base/"
+  [14] (SITE)      "/usr/local/ado/"
+  [15]             "."
+  [16] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [17] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [18] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwlsm"
+  [2]              "$HOME/nwtest/one/scr/trees/nwdynam/lib/plugins/
+> unix"
+  [3]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [4]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [5]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [6]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [7]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [8]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [9]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [10]             "$HOME/nwtest/one/scr/trees/nwergm"
+  [11]             "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [12]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [13]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [14] (BASE)      "/usr/local/stata19/ado/base/"
+  [15] (SITE)      "/usr/local/ado/"
+  [16]             "."
+  [17] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [18] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [19] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwlsm/lib"
+  [2]              "$HOME/nwtest/one/scr/trees/nwlsm"
+  [3]              "$HOME/nwtest/one/scr/trees/nwdynam/lib/plugins/
+> unix"
+  [4]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [5]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [6]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [7]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [8]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [9]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [10]             "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [11]             "$HOME/nwtest/one/scr/trees/nwergm"
+  [12]             "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [13]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [14]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [15] (BASE)      "/usr/local/stata19/ado/base/"
+  [16] (SITE)      "/usr/local/ado/"
+  [17]             "."
+  [18] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [19] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [20] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwlsm/lib/plugins/un
+> ix"
+  [2]              "$HOME/nwtest/one/scr/trees/nwlsm/lib"
+  [3]              "$HOME/nwtest/one/scr/trees/nwlsm"
+  [4]              "$HOME/nwtest/one/scr/trees/nwdynam/lib/plugins/
+> unix"
+  [5]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [6]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [7]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [8]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [9]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [10]             "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [11]             "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [12]             "$HOME/nwtest/one/scr/trees/nwergm"
+  [13]             "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [14]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [15]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [16] (BASE)      "/usr/local/stata19/ado/base/"
+  [17] (SITE)      "/usr/local/ado/"
+  [18]             "."
+  [19] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [20] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [21] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwsbm"
+  [2]              "$HOME/nwtest/one/scr/trees/nwlsm/lib/plugins/un
+> ix"
+  [3]              "$HOME/nwtest/one/scr/trees/nwlsm/lib"
+  [4]              "$HOME/nwtest/one/scr/trees/nwlsm"
+  [5]              "$HOME/nwtest/one/scr/trees/nwdynam/lib/plugins/
+> unix"
+  [6]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [7]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [8]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [9]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [10]             "$HOME/nwtest/one/scr/trees/nwsaom"
+  [11]             "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [12]             "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [13]             "$HOME/nwtest/one/scr/trees/nwergm"
+  [14]             "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [15]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [16]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [17] (BASE)      "/usr/local/stata19/ado/base/"
+  [18] (SITE)      "/usr/local/ado/"
+  [19]             "."
+  [20] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [21] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [22] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwsbm/lib"
+  [2]              "$HOME/nwtest/one/scr/trees/nwsbm"
+  [3]              "$HOME/nwtest/one/scr/trees/nwlsm/lib/plugins/un
+> ix"
+  [4]              "$HOME/nwtest/one/scr/trees/nwlsm/lib"
+  [5]              "$HOME/nwtest/one/scr/trees/nwlsm"
+  [6]              "$HOME/nwtest/one/scr/trees/nwdynam/lib/plugins/
+> unix"
+  [7]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [8]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [9]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [10]             "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [11]             "$HOME/nwtest/one/scr/trees/nwsaom"
+  [12]             "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [13]             "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [14]             "$HOME/nwtest/one/scr/trees/nwergm"
+  [15]             "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [16]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [17]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [18] (BASE)      "/usr/local/stata19/ado/base/"
+  [19] (SITE)      "/usr/local/ado/"
+  [20]             "."
+  [21] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [22] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [23] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwsbm/lib/plugins/un
+> ix"
+  [2]              "$HOME/nwtest/one/scr/trees/nwsbm/lib"
+  [3]              "$HOME/nwtest/one/scr/trees/nwsbm"
+  [4]              "$HOME/nwtest/one/scr/trees/nwlsm/lib/plugins/un
+> ix"
+  [5]              "$HOME/nwtest/one/scr/trees/nwlsm/lib"
+  [6]              "$HOME/nwtest/one/scr/trees/nwlsm"
+  [7]              "$HOME/nwtest/one/scr/trees/nwdynam/lib/plugins/
+> unix"
+  [8]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [9]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [10]             "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [11]             "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [12]             "$HOME/nwtest/one/scr/trees/nwsaom"
+  [13]             "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [14]             "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [15]             "$HOME/nwtest/one/scr/trees/nwergm"
+  [16]             "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [17]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [18]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [19] (BASE)      "/usr/local/stata19/ado/base/"
+  [20] (SITE)      "/usr/local/ado/"
+  [21]             "."
+  [22] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [23] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [24] (OLDPLACE)  "~/ado/"
+
+. local nwc : env NWC
+
+. global nwwebpath "`nwc'/data"
+
+. local bp : env BENCH_PROCS
+
+. if "`bp'" != "" set processors `bp'
+    The maximum number of processors or cores being used is 1.  It can be set
+    to any number between 1 and 1.
+
+. nwclear
+
+. 
+end of do-file
+
+. global XDIR "`bdir'/data/saom"
+
+. include "`bdir'/scripts/bench_models.do"
+
+. * Model definitions shared by nwsaom_bench.do and cores_bench.do: one local
+. * cmd_<model> per model (the nwsaom options) and _bench_data, which loads the
+. * data a model needs. Use with -include-, so that the locals reach the caller
+> .
+. local w3 "waves(glasgow1 glasgow2 glasgow3)"
+
+. local cmd_N1 "wave1(glasgow1) wave2(glasgow2) outdegree reciprocity"
+
+. local cmd_N2 "`w3' outdegree reciprocity gwesp(.69)"
+
+. local cmd_N4 "`w3' outdegree reciprocity gwesp(.69) samex(smoke1)"
+
+. local cmd_N5 "`w3' outdegree reciprocity gwesp(.69) indegpopularity outactivi
+> ty"
+
+. local cmd_N6 "`w3' outdegree reciprocity gwesp(.69) egox(alcohol1) altx(alcoh
+> ol1) simx(alcohol1)"
+
+. local cmd_N7 "`w3' outdegree reciprocity gwesp(.69) unconditional"
+
+. local cmd_U1 "wave1(u1) wave2(u2) outdegree"
+
+. local cmd_U2 "wave1(u1) wave2(u2) outdegree symtype(joint)"
+
+. local cmd_C1 "`w3' outdegree reciprocity gwesp(.69) behsim behavior(alcohol1 
+> alcohol2 alcohol3) linear quadratic avalt"
+
+. local cmd_C2 "`w3' outdegree reciprocity gwesp(.69) behsim behavior(smoke1 sm
+> oke2 smoke3) linear quadratic avsim"
+
+. local cmd_C3 "waves(glasgow1 glasgow2) outdegree reciprocity behsim behavior(
+> alcohol1 alcohol2) linear avalt"
+
+. local cmd_S100 "waves(t1 t2 t3) outdegree reciprocity gwesp(.69)"
+
+. local cmd_S200 "`cmd_S100'"
+
+. local cmd_S500 "`cmd_S100'"
+
+. local cmd_T200 "waves(t1 t2 t3) outdegree reciprocity gwesp(.69) behsim behav
+> ior(a1 a2 a3) linear quadratic avalt"
+
+. local rn "outdegree reciprocity gwesp(.69) transrectrip indegpopularity outpo
+> pularity samex(smoke1)"
+
+. local cmd_R1 "`w3' `rn' egox(alcohol1) altx(alcohol1) simx(alcohol1)"
+
+. local cmd_R2 "`w3' `rn' behsim behavior(alcohol1 alcohol2 alcohol3) linear qu
+> adratic avalt"
+
+. local cmd_R3 "wave1(u1) wave2(u2) outdegree gwesp(.69) samex(smoke1) simx(alc
+> ohol1)"
+
+. local cmd_R4 "waves(t1 t2 t3) `rn' egox(alc1) altx(alc1) simx(alc1)"
+
+. local cmd_R4 : subinstr local cmd_R4 "samex(smoke1)" "samex(smk1)"
+
+. local cmd_R5 "waves(t1 t2 t3) `rn' behsim behavior(a1 a2 a3) linear quadratic
+>  avalt"
+
+. local cmd_R5 : subinstr local cmd_R5 "samex(smoke1)" "samex(smk1)"
+
+. 
+. capture program drop _bench_data
+
+. program define _bench_data
+  1.         args m
+  2.         if substr("`m'", 1, 1) == "S" | substr("`m'", 1, 1) == "T" | inlis
+> t("`m'", "R4", "R5") {
+  3.                 local n = cond(inlist("`m'", "R4", "R5"), 200, real(substr
+> ("`m'", 2, .)))
+  4.                 local k = `n' / 50
+  5.                 qui nwwebuse glasgow, nwclear
+  6.                 forvalues t = 1/3 {
+  7.                         qui nwtomata glasgow`t', mat(__g`t')
+  8.                         mata: __a`t' = st_data(., "alcohol`t'")
+  9.                 }
+ 10.                 mata: __s1 = st_data(., "smoke1")
+ 11.                 clear
+ 12.                 qui nwclear
+ 13.                 forvalues t = 1/3 {
+ 14.                         * copies on the diagonal blocks, 0 elsewhere; in M
+> ata 0*. is ., so the missing diagonal of __g`t' must be set to 0 first
+.                         mata: _editmissing(__g`t', 0)
+ 15.                         mata: __G = I(`k') # __g`t'
+ 16.                         qui nwset, mat(__G) directed name(t`t')
+ 17.                 }
+ 18.                 * behavior in the networks' node order (node labels are n1
+> ..nN)
+.                 qui gen long __idx = real(substr(_nwnode, 2, .))
+ 19.                 forvalues t = 1/3 {
+ 20.                         mata: __v = J(`k', 1, 1) # __a`t'
+ 21.                         qui gen a`t' = .
+ 22.                         mata: st_store(., "a`t'", __v[st_data(., "__idx")]
+> )
+ 23.                 }
+ 24.                 mata: __v = J(`k', 1, 1) # __s1
+ 25.                 qui gen smk1 = .
+ 26.                 mata: st_store(., "smk1", __v[st_data(., "__idx")])
+ 27.                 qui gen alc1 = a1
+ 28.                 drop __idx
+ 29.         }
+ 30.         else {
+ 31.                 qui nwwebuse glasgow, nwclear
+ 32.                 if substr("`m'", 1, 1) == "U" | "`m'" == "R3" {
+ 33.                         qui nwsym glasgow1, generate(u1) mode(max)
+ 34.                         qui nwsym glasgow2, generate(u2) mode(max)
+ 35.                 }
+ 36.         }
+ 37. end
+
+. 
+. mata: __nwsaom_cores = 1
+
+. _bench_data N1
+
+. qui nwsaom, `cmd_N1' seed(100) cores(1)
+
+. _bench_data N2
+
+. import delimited using "`bdir'/coverage/saom_cov_list.csv", clear varnames(1)
+>  stringcols(2 3)
+(encoding automatically selected: UTF-8)
+(3 vars, 84 obs)
+
+. local N = _N
+
+. forvalues i = 1/`N' {
+  2.         local short = short[`i']
+  3.         local opt = opt[`i']
+  4.         preserve
+  5.         _bench_data N2
+  6.         forvalues s = 1/3 {
+  7.                 timer clear 1
+  8.                 timer on 1
+  9.                 capture quietly nwsaom, waves(glasgow1 glasgow2 glasgow3) 
+> outdegree reciprocity `opt' seed(`s') cores(1)
+ 10.                 local rc = _rc
+ 11.                 timer off 1
+ 12.                 quietly timer list 1
+ 13.                 local b = .
+ 14.                 local se = .
+ 15.                 local tc = .
+ 16.                 if `rc' == 0 {
+ 17.                         local b = el(e(b),1,3)
+ 18.                         local se = sqrt(el(e(V),3,3))
+ 19.                         local tc = e(tconv_max)
+ 20.                 }
+ 21.                 di "COV `i' `short' `s' rc `rc' secs " %8.3f r(t1) " tconv
+>  " %8.3f `tc' " b " %12.5f `b' " se " %12.5f `se'
+ 22.         }
+ 23.         restore
+ 24. }
+COV 1 transTrip 1 rc 0 secs    0.866 tconv    0.123 b      0.61512 se      0.07
+> 562
+COV 1 transTrip 2 rc 0 secs    0.853 tconv    0.041 b      0.62681 se      0.07
+> 328
+COV 1 transTrip 3 rc 0 secs    0.803 tconv    0.019 b      0.62271 se      0.07
+> 498
+COV 2 transTrip1 1 rc 0 secs    1.316 tconv    0.054 b      1.22868 se      0.1
+> 4622
+COV 2 transTrip1 2 rc 0 secs    1.253 tconv    0.178 b      1.24565 se      0.1
+> 5535
+COV 2 transTrip1 3 rc 0 secs    1.414 tconv    0.075 b      1.24258 se      0.1
+> 5051
+COV 3 transTrip2 1 rc 0 secs    1.306 tconv    0.063 b      1.24114 se      0.1
+> 5934
+COV 3 transTrip2 2 rc 0 secs    1.264 tconv    0.060 b      1.23899 se      0.1
+> 5427
+COV 3 transTrip2 3 rc 0 secs    1.223 tconv    0.129 b      1.25978 se      0.1
+> 7132
+COV 4 transMedTrip 1 rc 0 secs    0.809 tconv    0.086 b      1.26129 se      0
+> .16813
+COV 4 transMedTrip 2 rc 0 secs    0.786 tconv    0.112 b      1.27670 se      0
+> .17437
+COV 4 transMedTrip 3 rc 0 secs    0.797 tconv    0.048 b      1.26494 se      0
+> .16838
+COV 5 transRecTrip 1 rc 0 secs    0.916 tconv    0.088 b      0.86674 se      0
+> .13046
+COV 5 transRecTrip 2 rc 0 secs    1.051 tconv    0.092 b      0.86622 se      0
+> .13707
+COV 5 transRecTrip 3 rc 0 secs    0.910 tconv    0.148 b      0.87205 se      0
+> .13184
+COV 6 transRecTrip2 1 rc 0 secs    1.328 tconv    0.115 b      1.33026 se      
+> 0.16940
+COV 6 transRecTrip2 2 rc 0 secs    1.335 tconv    0.221 b      1.34351 se      
+> 0.18516
+COV 6 transRecTrip2 3 rc 0 secs    1.331 tconv    0.133 b      1.33828 se      
+> 0.16847
+COV 7 cycle3 1 rc 0 secs    0.852 tconv    0.081 b      1.15147 se      0.15332
+COV 7 cycle3 2 rc 0 secs    1.065 tconv    0.035 b      1.15428 se      0.13922
+COV 7 cycle3 3 rc 0 secs    0.831 tconv    0.127 b      1.16770 se      0.14054
+COV 8 transTies 1 rc 0 secs    1.553 tconv    0.066 b      1.17263 se      0.13
+> 799
+COV 8 transTies 2 rc 0 secs    1.656 tconv    0.036 b      1.18179 se      0.12
+> 609
+COV 8 transTies 3 rc 0 secs    1.623 tconv    0.133 b      1.16200 se      0.13
+> 506
+COV 9 between 1 rc 0 secs    1.844 tconv    0.109 b     -1.55772 se      0.3257
+> 2
+COV 9 between 2 rc 0 secs    1.545 tconv    0.046 b     -1.54630 se      0.3306
+> 5
+COV 9 between 3 rc 0 secs    1.687 tconv    0.072 b     -1.55656 se      0.2881
+> 2
+COV 10 balance 1 rc 0 secs    1.342 tconv    0.037 b      0.38160 se      0.037
+> 34
+COV 10 balance 2 rc 0 secs    1.204 tconv    0.050 b      0.38092 se      0.040
+> 11
+COV 10 balance 3 rc 0 secs    1.234 tconv    0.043 b      0.38114 se      0.042
+> 59
+COV 11 nbrDist2 1 rc 0 secs    2.464 tconv    0.074 b     -0.94723 se      0.11
+> 655
+COV 11 nbrDist2 2 rc 0 secs    2.501 tconv    0.096 b     -0.94339 se      0.10
+> 900
+COV 11 nbrDist2 3 rc 0 secs    2.767 tconv    0.072 b     -0.94790 se      0.10
+> 861
+COV 12 nbrDist2twice 1 rc 0 secs    2.033 tconv    0.039 b      0.65185 se     
+>  0.18028
+COV 12 nbrDist2twice 2 rc 0 secs    2.402 tconv    0.087 b      0.64405 se     
+>  0.19728
+COV 12 nbrDist2twice 3 rc 0 secs    2.408 tconv    0.108 b      0.63820 se     
+>  0.20740
+COV 13 denseTriads 1 rc 0 secs    1.636 tconv    0.031 b      0.78778 se      0
+> .10456
+COV 13 denseTriads 2 rc 0 secs    1.633 tconv    0.022 b      0.79072 se      0
+> .09580
+COV 13 denseTriads 3 rc 0 secs    1.610 tconv    0.107 b      0.79518 se      0
+> .09926
+COV 14 gwespFF 1 rc 0 secs    0.922 tconv    0.075 b      1.62580 se      0.161
+> 78
+COV 14 gwespFF 2 rc 0 secs    0.973 tconv    0.097 b      1.62764 se      0.163
+> 83
+COV 14 gwespFF 3 rc 0 secs    1.062 tconv    0.076 b      1.61854 se      0.170
+> 44
+COV 15 gwespBB 1 rc 0 secs    1.050 tconv    0.088 b      1.40452 se      0.153
+> 56
+COV 15 gwespBB 2 rc 0 secs    1.066 tconv    0.050 b      1.41113 se      0.149
+> 93
+COV 15 gwespBB 3 rc 0 secs    0.919 tconv    0.094 b      1.40717 se      0.146
+> 63
+COV 16 gwespFB 1 rc 0 secs    0.851 tconv    0.089 b      1.67725 se      0.175
+> 05
+COV 16 gwespFB 2 rc 0 secs    0.963 tconv    0.076 b      1.66779 se      0.180
+> 05
+COV 16 gwespFB 3 rc 0 secs    0.920 tconv    0.078 b      1.66432 se      0.161
+> 57
+COV 17 gwespBF 1 rc 0 secs    0.855 tconv    0.102 b      1.65036 se      0.173
+> 55
+COV 17 gwespBF 2 rc 0 secs    0.832 tconv    0.054 b      1.64605 se      0.183
+> 60
+COV 17 gwespBF 3 rc 0 secs    0.820 tconv    0.076 b      1.63422 se      0.165
+> 78
+COV 18 gwespRR 1 rc 0 secs    0.867 tconv    0.088 b      1.52169 se      0.201
+> 45
+COV 18 gwespRR 2 rc 0 secs    0.864 tconv    0.134 b      1.54334 se      0.214
+> 02
+COV 18 gwespRR 3 rc 0 secs    0.868 tconv    0.161 b      1.53095 se      0.220
+> 58
+COV 19 gwdspFF 1 rc 0 secs    1.446 tconv    0.070 b     -0.33547 se      0.092
+> 18
+COV 19 gwdspFF 2 rc 0 secs    1.291 tconv    0.113 b     -0.32305 se      0.099
+> 11
+COV 19 gwdspFF 3 rc 0 secs    1.520 tconv    0.032 b     -0.32709 se      0.103
+> 46
+COV 20 gwdspFB 1 rc 0 secs    1.487 tconv    0.104 b     -0.06633 se      0.064
+> 13
+COV 20 gwdspFB 2 rc 0 secs    1.206 tconv    0.131 b     -0.06563 se      0.065
+> 15
+COV 20 gwdspFB 3 rc 0 secs    1.382 tconv    0.054 b     -0.05992 se      0.061
+> 94
+COV 21 inStructEq 1 rc 0 secs    1.513 tconv    0.140 b      0.64077 se      0.
+> 08967
+COV 21 inStructEq 2 rc 0 secs    1.719 tconv    0.130 b      0.65193 se      0.
+> 09348
+COV 21 inStructEq 3 rc 0 secs    1.871 tconv    0.136 b      0.63951 se      0.
+> 11173
+COV 22 Jin 1 rc 0 secs    1.423 tconv    0.054 b      6.64943 se      0.74524
+COV 22 Jin 2 rc 0 secs    1.477 tconv    0.089 b      6.64049 se      0.73618
+COV 22 Jin 3 rc 0 secs    1.307 tconv    0.039 b      6.65208 se      0.73330
+COV 23 Jout 1 rc 0 secs    1.328 tconv    0.202 b      6.36664 se      0.69116
+COV 23 Jout 2 rc 0 secs    1.476 tconv    0.184 b      6.38172 se      0.73294
+COV 23 Jout 3 rc 0 secs    1.435 tconv    0.041 b      6.36580 se      0.73454
+COV 24 transTrip.FR 1 rc 0 secs    1.336 tconv    0.115 b      1.33026 se      
+> 0.16940
+COV 24 transTrip.FR 2 rc 0 secs    1.344 tconv    0.221 b      1.34351 se      
+> 0.18516
+COV 24 transTrip.FR 3 rc 0 secs    1.324 tconv    0.133 b      1.33828 se      
+> 0.16847
+COV 25 transTrip.FE 1 rc 0 secs    1.375 tconv    0.057 b      1.06940 se      
+> 0.12730
+COV 25 transTrip.FE 2 rc 0 secs    1.356 tconv    0.173 b      1.08062 se      
+> 0.12527
+COV 25 transTrip.FE 3 rc 0 secs    1.452 tconv    0.030 b      1.07250 se      
+> 0.12128
+COV 26 transTrip.EE 1 rc 0 secs    1.383 tconv    0.028 b      1.18486 se      
+> 0.15175
+COV 26 transTrip.EE 2 rc 0 secs    1.380 tconv    0.037 b      1.17410 se      
+> 0.15666
+COV 26 transTrip.EE 3 rc 0 secs    1.369 tconv    0.104 b      1.18562 se      
+> 0.14969
+COV 27 inPop 1 rc 0 secs    0.899 tconv    0.077 b      0.04835 se      0.04901
+COV 27 inPop 2 rc 0 secs    0.839 tconv    0.085 b      0.04566 se      0.05393
+COV 27 inPop 3 rc 0 secs    0.901 tconv    0.044 b      0.05043 se      0.05003
+COV 28 inPop.c 1 rc 0 secs    1.360 tconv    0.119 b      0.04011 se      0.050
+> 89
+COV 28 inPop.c 2 rc 0 secs    1.402 tconv    0.120 b      0.04296 se      0.052
+> 18
+COV 28 inPop.c 3 rc 0 secs    1.288 tconv    0.092 b      0.04921 se      0.050
+> 22
+COV 29 inPopSqrt 1 rc 0 secs    0.916 tconv    0.039 b      0.19989 se      0.1
+> 8299
+COV 29 inPopSqrt 2 rc 0 secs    0.840 tconv    0.073 b      0.20696 se      0.1
+> 8878
+COV 29 inPopSqrt 3 rc 0 secs    0.826 tconv    0.057 b      0.20705 se      0.1
+> 8928
+COV 30 inPop_dya 1 rc 0 secs    1.282 tconv    0.038 b      0.04526 se      0.0
+> 4892
+COV 30 inPop_dya 2 rc 0 secs    1.203 tconv    0.103 b      0.04472 se      0.0
+> 5137
+COV 30 inPop_dya 3 rc 0 secs    1.071 tconv    0.054 b      0.04681 se      0.0
+> 4958
+COV 31 outPop 1 rc 0 secs    0.748 tconv    0.063 b     -0.04505 se      0.0772
+> 2
+COV 31 outPop 2 rc 0 secs    0.952 tconv    0.070 b     -0.04318 se      0.0812
+> 2
+COV 31 outPop 3 rc 0 secs    0.772 tconv    0.025 b     -0.04064 se      0.0872
+> 7
+COV 32 outPop.c 1 rc 0 secs    1.354 tconv    0.056 b     -0.04018 se      0.08
+> 390
+COV 32 outPop.c 2 rc 0 secs    1.344 tconv    0.117 b     -0.03919 se      0.07
+> 677
+COV 32 outPop.c 3 rc 0 secs    1.245 tconv    0.036 b     -0.04487 se      0.08
+> 220
+COV 33 outPopSqrt 1 rc 0 secs    0.854 tconv    0.051 b     -0.08387 se      0.
+> 19678
+COV 33 outPopSqrt 2 rc 0 secs    0.862 tconv    0.108 b     -0.07841 se      0.
+> 17800
+COV 33 outPopSqrt 3 rc 0 secs    0.845 tconv    0.146 b     -0.09019 se      0.
+> 19641
+COV 34 outPopMore 1 rc 0 secs    1.256 tconv    0.052 b     -0.05361 se      0.
+> 08759
+COV 34 outPopMore 2 rc 0 secs    1.278 tconv    0.068 b     -0.05020 se      0.
+> 09475
+COV 34 outPopMore 3 rc 0 secs    1.113 tconv    0.139 b     -0.06270 se      0.
+> 08843
+COV 35 outPopSqrtMore 1 rc 0 secs    1.439 tconv    0.080 b     -0.15371 se    
+>   0.29301
+COV 35 outPopSqrtMore 2 rc 0 secs    1.256 tconv    0.077 b     -0.13676 se    
+>   0.28206
+COV 35 outPopSqrtMore 3 rc 0 secs    1.318 tconv    0.071 b     -0.18533 se    
+>   0.28261
+COV 36 outPopThreshold 1 rc 0 secs    1.357 tconv    0.081 b     -0.26541 se   
+>    0.51887
+COV 36 outPopThreshold 2 rc 0 secs    1.237 tconv    0.082 b     -0.32792 se   
+>    0.54778
+COV 36 outPopThreshold 3 rc 0 secs    1.242 tconv    0.090 b     -0.32188 se   
+>    0.42896
+COV 37 reciPop 1 rc 0 secs    1.728 tconv    0.096 b      0.06973 se      0.076
+> 28
+COV 37 reciPop 2 rc 0 secs    1.580 tconv    0.046 b      0.07258 se      0.077
+> 84
+COV 37 reciPop 3 rc 0 secs    1.441 tconv    0.171 b      0.06954 se      0.077
+> 37
+COV 38 reciPopSqrt 1 rc 0 secs    1.583 tconv    0.171 b      0.16253 se      0
+> .16742
+COV 38 reciPopSqrt 2 rc 0 secs    1.844 tconv    0.074 b      0.17446 se      0
+> .15498
+COV 38 reciPopSqrt 3 rc 0 secs    1.860 tconv    0.098 b      0.18418 se      0
+> .16943
+COV 39 inActSqrt 1 rc 0 secs    0.985 tconv    0.053 b     -0.30431 se      0.1
+> 9701
+COV 39 inActSqrt 2 rc 0 secs    0.827 tconv    0.059 b     -0.32166 se      0.1
+> 9844
+COV 39 inActSqrt 3 rc 0 secs    0.907 tconv    0.143 b     -0.30371 se      0.2
+> 0436
+COV 40 outAct 1 rc 0 secs    0.911 tconv    0.075 b      0.01095 se      0.0369
+> 7
+COV 40 outAct 2 rc 0 secs    0.821 tconv    0.071 b      0.01124 se      0.0354
+> 7
+COV 40 outAct 3 rc 0 secs    0.897 tconv    0.087 b      0.01204 se      0.0369
+> 5
+COV 41 outAct.c 1 rc 0 secs    1.490 tconv    0.127 b      0.01013 se      0.03
+> 728
+COV 41 outAct.c 2 rc 0 secs    1.320 tconv    0.091 b      0.01193 se      0.03
+> 668
+COV 41 outAct.c 3 rc 0 secs    1.269 tconv    0.043 b      0.01197 se      0.03
+> 706
+COV 42 outActSqrt 1 rc 0 secs    0.917 tconv    0.092 b      0.07333 se      0.
+> 15781
+COV 42 outActSqrt 2 rc 0 secs    0.869 tconv    0.152 b      0.07624 se      0.
+> 15760
+COV 42 outActSqrt 3 rc 0 secs    0.952 tconv    0.127 b      0.05719 se      0.
+> 15508
+COV 43 inAct 1 rc 0 secs    0.842 tconv    0.096 b     -0.04236 se      0.08175
+COV 43 inAct 2 rc 0 secs    0.765 tconv    0.118 b     -0.04891 se      0.09317
+COV 43 inAct 3 rc 0 secs    0.913 tconv    0.024 b     -0.04550 se      0.08521
+COV 44 inAct.c 1 rc 0 secs    1.272 tconv    0.121 b     -0.05180 se      0.085
+> 24
+COV 44 inAct.c 2 rc 0 secs    1.396 tconv    0.037 b     -0.03864 se      0.079
+> 47
+COV 44 inAct.c 3 rc 0 secs    1.369 tconv    0.104 b     -0.05040 se      0.084
+> 05
+COV 45 avDeg 1 rc 198 secs    0.007 tconv        . b            . se           
+>  .
+COV 45 avDeg 2 rc 198 secs    0.007 tconv        . b            . se           
+>  .
+COV 45 avDeg 3 rc 198 secs    0.006 tconv        . b            . se           
+>  .
+COV 46 outOutAss 1 rc 0 secs    1.498 tconv    0.028 b      0.03620 se      0.0
+> 6504
+COV 46 outOutAss 2 rc 0 secs    1.477 tconv    0.053 b      0.03750 se      0.0
+> 6456
+COV 46 outOutAss 3 rc 0 secs    1.424 tconv    0.055 b      0.03374 se      0.0
+> 6208
+COV 47 outInAss 1 rc 0 secs    1.281 tconv    0.044 b      0.08568 se      0.05
+> 831
+COV 47 outInAss 2 rc 0 secs    1.282 tconv    0.013 b      0.08348 se      0.05
+> 713
+COV 47 outInAss 3 rc 0 secs    1.154 tconv    0.050 b      0.08268 se      0.06
+> 044
+COV 48 inOutAss 1 rc 0 secs    1.409 tconv    0.090 b     -0.01885 se      0.07
+> 568
+COV 48 inOutAss 2 rc 0 secs    1.316 tconv    0.109 b     -0.02207 se      0.07
+> 914
+COV 48 inOutAss 3 rc 0 secs    1.260 tconv    0.035 b     -0.01794 se      0.07
+> 511
+COV 49 inInAss 1 rc 0 secs    1.233 tconv    0.079 b      0.02861 se      0.081
+> 12
+COV 49 inInAss 2 rc 0 secs    1.310 tconv    0.067 b      0.03187 se      0.076
+> 30
+COV 49 inInAss 3 rc 0 secs    1.309 tconv    0.086 b      0.02594 se      0.074
+> 73
+COV 50 outAct_ego 1 rc 0 secs    1.148 tconv    0.120 b      0.01764 se      0.
+> 07130
+COV 50 outAct_ego 2 rc 0 secs    1.268 tconv    0.196 b      0.02549 se      0.
+> 07076
+COV 50 outAct_ego 3 rc 0 secs    1.262 tconv    0.109 b      0.01721 se      0.
+> 07333
+COV 51 outActMore_ego 1 rc 0 secs    1.179 tconv    0.102 b      0.01762 se    
+>   0.07445
+COV 51 outActMore_ego 2 rc 0 secs    1.160 tconv    0.046 b      0.02371 se    
+>   0.07199
+COV 51 outActMore_ego 3 rc 0 secs    1.255 tconv    0.039 b      0.02246 se    
+>   0.07298
+COV 52 outActSqrtMore_ego 1 rc 0 secs    1.348 tconv    0.020 b      0.11321 se
+>       0.22316
+COV 52 outActSqrtMore_ego 2 rc 0 secs    1.157 tconv    0.091 b      0.11684 se
+>       0.22766
+COV 52 outActSqrtMore_ego 3 rc 0 secs    1.284 tconv    0.057 b      0.10585 se
+>       0.22030
+COV 53 outMore_ego 1 rc 505 secs    1.248 tconv        . b            . se     
+>        .
+COV 53 outMore_ego 2 rc 505 secs    1.134 tconv        . b            . se     
+>        .
+COV 53 outMore_ego 3 rc 505 secs    1.377 tconv        . b            . se     
+>        .
+COV 54 divOut_ego 1 rc 0 secs    1.166 tconv    0.016 b     -0.33035 se      0.
+> 55501
+COV 54 divOut_ego 2 rc 0 secs    1.270 tconv    0.042 b     -0.36418 se      0.
+> 61122
+COV 54 divOut_ego 3 rc 0 secs    1.267 tconv    0.033 b     -0.36336 se      0.
+> 59017
+COV 55 inAct_ego 1 rc 0 secs    1.177 tconv    0.121 b     -0.05180 se      0.0
+> 8524
+COV 55 inAct_ego 2 rc 0 secs    1.296 tconv    0.037 b     -0.03864 se      0.0
+> 7947
+COV 55 inAct_ego 3 rc 0 secs    1.270 tconv    0.104 b     -0.05040 se      0.0
+> 8405
+COV 56 divIn_ego 1 rc 0 secs    1.147 tconv    0.078 b     -0.81924 se      0.8
+> 0442
+COV 56 divIn_ego 2 rc 0 secs    1.212 tconv    0.045 b     -0.82583 se      0.7
+> 2896
+COV 56 divIn_ego 3 rc 0 secs    1.255 tconv    0.145 b     -0.83082 se      0.7
+> 2950
+COV 57 reciAct_ego 1 rc 0 secs    1.373 tconv    0.058 b     -0.01374 se      0
+> .09332
+COV 57 reciAct_ego 2 rc 0 secs    1.338 tconv    0.166 b     -0.02816 se      0
+> .09346
+COV 57 reciAct_ego 3 rc 0 secs    1.337 tconv    0.088 b     -0.01936 se      0
+> .08705
+COV 58 outTrunc 1 rc 0 secs    0.886 tconv    0.041 b     -0.36204 se      0.58
+> 599
+COV 58 outTrunc 2 rc 0 secs    0.760 tconv    0.105 b     -0.38032 se      0.60
+> 385
+COV 58 outTrunc 3 rc 0 secs    1.000 tconv    0.099 b     -0.31397 se      0.56
+> 394
+COV 59 outTrunc2 1 rc 0 secs    0.948 tconv    0.757 b      1.07125 se      1.3
+> 7270
+COV 59 outTrunc2 2 rc 0 secs    0.839 tconv    0.797 b      1.08344 se      1.2
+> 5948
+COV 59 outTrunc2 3 rc 0 secs    0.825 tconv    0.830 b      0.95569 se      1.2
+> 2724
+COV 60 outMore 1 rc 0 secs    0.930 tconv    0.115 b      0.29860 se      0.585
+> 79
+COV 60 outMore 2 rc 0 secs    0.869 tconv    0.076 b      0.34226 se      0.571
+> 06
+COV 60 outMore 3 rc 0 secs    0.918 tconv    0.082 b      0.32759 se      0.545
+> 96
+COV 61 outMore2 1 rc 0 secs    0.918 tconv    0.115 b      0.29860 se      0.58
+> 579
+COV 61 outMore2 2 rc 0 secs    0.874 tconv    0.076 b      0.34226 se      0.57
+> 106
+COV 61 outMore2 3 rc 0 secs    0.922 tconv    0.082 b      0.32759 se      0.54
+> 596
+COV 62 outMore3 1 rc 0 secs    0.924 tconv    0.115 b      0.29860 se      0.58
+> 579
+COV 62 outMore3 2 rc 0 secs    0.876 tconv    0.076 b      0.34226 se      0.57
+> 106
+COV 62 outMore3 3 rc 0 secs    0.924 tconv    0.082 b      0.32759 se      0.54
+> 596
+COV 63 outThreshold 1 rc 0 secs    0.923 tconv    0.107 b     -0.40305 se      
+> 0.44520
+COV 63 outThreshold 2 rc 0 secs    0.919 tconv    0.135 b     -0.34574 se      
+> 0.48293
+COV 63 outThreshold 3 rc 0 secs    0.779 tconv    0.151 b     -0.39821 se      
+> 0.38293
+COV 64 outThreshold2 1 rc 0 secs    0.914 tconv    0.107 b     -0.40305 se     
+>  0.44520
+COV 64 outThreshold2 2 rc 0 secs    0.911 tconv    0.135 b     -0.34574 se     
+>  0.48293
+COV 64 outThreshold2 3 rc 0 secs    0.776 tconv    0.151 b     -0.39821 se     
+>  0.38293
+COV 65 outInv 1 rc 0 secs    0.915 tconv    0.072 b      0.67140 se      0.9322
+> 5
+COV 65 outInv 2 rc 0 secs    1.004 tconv    0.094 b      0.74100 se      0.9590
+> 6
+COV 65 outInv 3 rc 0 secs    0.859 tconv    0.116 b      0.61667 se      0.9701
+> 2
+COV 66 outSqInv 1 rc 0 secs    0.843 tconv    0.056 b      1.10685 se      1.33
+> 998
+COV 66 outSqInv 2 rc 0 secs    0.847 tconv    0.201 b      0.93988 se      1.46
+> 802
+COV 66 outSqInv 3 rc 0 secs    0.875 tconv    0.045 b      1.00297 se      1.45
+> 592
+COV 67 outIso 1 rc 0 secs    0.876 tconv    0.041 b      0.36204 se      0.5859
+> 9
+COV 67 outIso 2 rc 0 secs    0.761 tconv    0.105 b      0.38032 se      0.6038
+> 5
+COV 67 outIso 3 rc 0 secs    0.987 tconv    0.099 b      0.31397 se      0.5639
+> 4
+COV 68 inIsDegree 1 rc 0 secs    1.315 tconv    0.021 b      7.84189 se      6.
+> 29334
+COV 68 inIsDegree 2 rc 0 secs    1.094 tconv    0.141 b      3.85227 se     48.
+> 59825
+COV 68 inIsDegree 3 rc 0 secs    1.314 tconv    0.081 b      8.94207 se  10740.
+> 30364
+COV 69 isolateNet 1 rc 0 secs    0.859 tconv    0.226 b      2.18705 se      1.
+> 81961
+COV 69 isolateNet 2 rc 0 secs    0.908 tconv    0.039 b      2.37338 se      1.
+> 86796
+COV 69 isolateNet 3 rc 0 secs    0.930 tconv    0.131 b      2.55585 se      1.
+> 67252
+COV 70 antiIso 1 rc 0 secs    0.901 tconv    0.141 b     -0.80107 se      2.123
+> 26
+COV 70 antiIso 2 rc 0 secs    1.074 tconv    0.070 b     -0.86917 se      2.140
+> 02
+COV 70 antiIso 3 rc 0 secs    1.049 tconv    0.071 b     -1.04100 se      2.269
+> 64
+COV 71 antiInIso 1 rc 0 secs    0.933 tconv    0.116 b     -0.48732 se      0.2
+> 8771
+COV 71 antiInIso 2 rc 0 secs    0.806 tconv    0.107 b     -0.49131 se      0.3
+> 0770
+COV 71 antiInIso 3 rc 0 secs    0.967 tconv    0.067 b     -0.47728 se      0.3
+> 0933
+COV 72 antiInIso2 1 rc 0 secs    0.981 tconv    0.144 b     -0.02657 se      0.
+> 22274
+COV 72 antiInIso2 2 rc 0 secs    0.877 tconv    0.081 b     -0.00556 se      0.
+> 23438
+COV 72 antiInIso2 3 rc 0 secs    0.879 tconv    0.034 b     -0.01083 se      0.
+> 22184
+COV 73 in2Plus 1 rc 0 secs    0.986 tconv    0.144 b     -0.02657 se      0.222
+> 74
+COV 73 in2Plus 2 rc 0 secs    0.881 tconv    0.081 b     -0.00556 se      0.234
+> 38
+COV 73 in2Plus 3 rc 0 secs    0.889 tconv    0.034 b     -0.01083 se      0.221
+> 84
+COV 74 in3Plus 1 rc 0 secs    0.997 tconv    0.046 b     -0.04369 se      0.232
+> 75
+COV 74 in3Plus 2 rc 0 secs    0.871 tconv    0.162 b     -0.01127 se      0.232
+> 57
+COV 74 in3Plus 3 rc 0 secs    1.065 tconv    0.094 b     -0.03865 se      0.223
+> 59
+COV 75 isolatePop 1 rc 0 secs    1.003 tconv    0.112 b    -17.20700 se      1.
+> 08466
+COV 75 isolatePop 2 rc 0 secs    1.065 tconv    0.531 b    -12.97939 se      1.
+> 02992
+COV 75 isolatePop 3 rc 0 secs    1.065 tconv    0.260 b     -6.94159 se      1.
+> 03468
+COV 76 nonPCompress 1 rc 0 secs    5.462 tconv    0.068 b      1.08110 se      
+> 0.15853
+COV 76 nonPCompress 2 rc 0 secs    4.993 tconv    0.091 b      1.07425 se      
+> 0.16804
+COV 76 nonPCompress 3 rc 0 secs    4.624 tconv    0.045 b      1.08627 se      
+> 0.18643
+COV 77 primCompress 1 rc 498 secs    0.421 tconv        . b            . se    
+>         .
+COV 77 primCompress 2 rc 498 secs    0.325 tconv        . b            . se    
+>         .
+COV 77 primCompress 3 rc 498 secs    0.342 tconv        . b            . se    
+>         .
+COV 78 primary 1 rc 0 secs    3.970 tconv    0.063 b      4.04878 se      0.645
+> 94
+COV 78 primary 2 rc 0 secs    4.541 tconv    0.106 b      4.07066 se      0.657
+> 84
+COV 78 primary 3 rc 0 secs    4.799 tconv    0.037 b      4.05108 se      0.687
+> 80
+COV 79 primDegAct 1 rc 0 secs    4.012 tconv    0.090 b      0.05393 se      0.
+> 02665
+COV 79 primDegAct 2 rc 0 secs    3.634 tconv    0.134 b      0.05268 se      0.
+> 02798
+COV 79 primDegAct 3 rc 0 secs    4.298 tconv    0.036 b      0.05096 se      0.
+> 02895
+COV 80 primDegActLog 1 rc 0 secs    3.493 tconv    0.096 b      0.68259 se     
+>  0.26676
+COV 80 primDegActLog 2 rc 0 secs    3.589 tconv    0.030 b      0.68544 se     
+>  0.25692
+COV 80 primDegActLog 3 rc 0 secs    4.017 tconv    0.178 b      0.67822 se     
+>  0.26107
+COV 81 primDegActSqrt 1 rc 0 secs    3.975 tconv    0.044 b      0.39972 se    
+>   0.17302
+COV 81 primDegActSqrt 2 rc 0 secs    3.446 tconv    0.041 b      0.39420 se    
+>   0.15759
+COV 81 primDegActSqrt 3 rc 0 secs    3.521 tconv    0.014 b      0.40398 se    
+>   0.17794
+COV 82 primDegActInv 1 rc 0 secs    3.895 tconv    0.094 b     -6.58917 se     
+>  3.79152
+COV 82 primDegActInv 2 rc 0 secs    4.105 tconv    0.066 b     -6.86024 se     
+>  3.72803
+COV 82 primDegActInv 3 rc 0 secs    3.941 tconv    0.043 b     -6.66766 se     
+>  4.11299
+COV 83 primDegActDiff 1 rc 0 secs    3.519 tconv    0.237 b      0.05919 se    
+>   0.04220
+COV 83 primDegActDiff 2 rc 0 secs    3.661 tconv    0.081 b      0.06051 se    
+>   0.03637
+COV 83 primDegActDiff 3 rc 0 secs    3.871 tconv    0.063 b      0.05620 se    
+>   0.03275
+COV 84 primDegActDiffSqrt 1 rc 0 secs    3.445 tconv    0.134 b      0.38263 se
+>       0.16822
+COV 84 primDegActDiffSqrt 2 rc 0 secs    3.602 tconv    0.113 b      0.38661 se
+>       0.19375
+COV 84 primDegActDiffSqrt 3 rc 0 secs    3.418 tconv    0.063 b      0.37610 se
+>       0.19876
+
+. 
+end of do-file

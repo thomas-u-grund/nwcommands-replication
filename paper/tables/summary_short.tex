@@ -1,0 +1,16 @@
+\begin{tabular}{@{}L{3.5cm}R{0.8cm}R{0.9cm}R{1.35cm}R{1.15cm}R{1.15cm}L{3.9cm}@{}}
+\toprule
+ & & \multicolumn{2}{c}{\scriptsize Time ratio} & \multicolumn{2}{c}{\scriptsize Fits} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Comparison & Cells & {\scriptsize median} & {\scriptsize range} & {\scriptsize reference} & {\scriptsize Stata} & Agreement of estimates \\
+\midrule
+ergm vs nwergm & 8/8 & 3.9 & 3.4--5.8 & 40/40 & 40/40 & within 0.09 SE (means over converged fits) \\
+latentnet vs nwlsm & 3/3 & 4.6 & 3.6--5.0 & 15/15 & 15/15 & tie probabilities within 0.03 (separate chains) \\
+sbm vs nwsbm$^{a}$ & 4/4 & 3.3 & 2.8--4.2 & 20/20 & 20/20 & same blocks, ICL and partition \\
+blockmodels vs nwsbm$^{a}$ & 4/4 & 3.3 & 2.8--4.2 & 20/20 & 20/20 & same blocks, ICL and partition \\
+ALAAMEE vs nwalaam, SA & 7/7 & 42.7 & 11.8--167 & 31/35 & 35/35 & within 0.13 SE of ALAAMEE \\
+RSiena vs nwsaom & 27/27 & 3.9 & 1.9--13.7 & 126/135 & 132/135 & within 0.09 SE (means over converged fits) \\
+goldfish (compiled) vs nwdynam & 30/30 & 116 & 17.8--259 & 145/150 & 150/150 & coefficients within $5\times10^{-7}$ (common check) \\
+relevent (Hessian) vs nwrem & 28/30 & 535 & 22.7--4276 & 140/150 & 150/150 & within 0.036 SE (28 cells) \\
+\bottomrule
+\end{tabular}

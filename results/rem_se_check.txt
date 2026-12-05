@@ -1,0 +1,3 @@
+log likelihood at the nwrem estimates: -176520.71283991   nwrem -176520.71283991  remverse -176520.71283994  relevent -353041.42567983
+nodsnd estimate 36.93089  SE: analytic 0.309937  numerical 0.309937 | nwrem 0.309937  relevent 0.309931  remverse 0.269021 | remverse/analytic 0.868  nwrem/analytic 1.000000
+nidrec estimate 49.19716  SE: analytic 0.542985  numerical 0.542985 | nwrem 0.542985  relevent 0.542951  remverse 0.359086 | remverse/analytic 0.661  nwrem/analytic 1.000000

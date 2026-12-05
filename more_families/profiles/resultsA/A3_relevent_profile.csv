@@ -1,0 +1,5 @@
+"cell","total_s","calls","calls_in_BFGS_fn","calls_in_BFGS_numgrad","calls_in_optimHess","pct_build_statistics","pct_objective_C_total","pct_objective_in_BFGS_fn","pct_objective_in_numgrad","pct_Hessian_optimHess","pct_optim_overhead","pct_other_R","per_call_ms"
+"S1_nodsnd_nidrec_e5000",17.02,50,10,24,16,13.63,86.13,17.23,41.34,27.56,0.12,0.12,293.2
+"S3_degree4_inertia_e1000",112.55,261,21,96,144,0.12,99.86,8.03,36.73,55.09,0,0.02,430.61
+"S5_covariates_e5000",84.61,243,43,100,100,2.74,97.23,17.21,40.01,40.01,0.01,0.01,338.56
+"S1_nodsnd_nidrec_e20000",426.7,85,29,40,16,7.38,92.62,31.6,43.58,17.43,0,0,4649.41

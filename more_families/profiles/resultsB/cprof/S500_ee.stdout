@@ -1,0 +1,17 @@
+graph nodes =  500
+graph edges =  1500
+graph density =  0.012024048096192385
+Binary attribute x has 0 NA values
+No continuous attributes
+No categorical attributes
+No snowball zones
+positive outcome attribute =  64.0 %
+M1 =  100  EEiterations =  50000 learningRate =  0.01 Running Algorithm S... 1.354111671447754 s
+after Algorithm S:
+theta =  [-0.01515402  0.00818361  0.11419376  0.0083023   0.13971952]
+Dmean =  [3.21958538e-03 9.93160106e-05 1.02245913e-04 7.69413120e-05
+ 5.22616217e-03]
+Running Algorithm EE... 676.1758570671082 s
+at end theta =  [-2.90038945  0.24926688  0.47449579 -0.00628435  0.53109526]
+
+twoPaths cache info:  CacheInfo(hits=300591524, misses=3000, maxsize=None, currsize=3000)

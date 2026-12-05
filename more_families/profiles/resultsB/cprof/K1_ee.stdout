@@ -1,0 +1,16 @@
+graph nodes =  34
+graph edges =  78
+graph density =  0.13903743315508021
+No binary attributes
+No continuous attributes
+No categorical attributes
+No snowball zones
+positive outcome attribute =  52.94117647058824 %
+M1 =  100  EEiterations =  50000 learningRate =  0.01 Running Algorithm S... 1.0381488800048828 s
+after Algorithm S:
+theta =  [-0.07112342 -0.6187341   1.34614368]
+Dmean =  [3.80934967e-03 5.37716396e-05 8.00576607e-05]
+Running Algorithm EE... 509.57747197151184 s
+at end theta =  [-0.02381079 -0.79535801  1.55287355]
+
+twoPaths cache info:  CacheInfo(hits=0, misses=0, maxsize=None, currsize=0)

@@ -1,9 +1,11 @@
-\begin{tabular}{L{2.2cm}R{1.4cm}R{1.4cm}R{1.4cm}R{1.4cm}R{1.4cm}R{1.4cm}R{1.2cm}}
-\hline
-model & latentnet (s) & nwlsm (s) & time ratio & ESS/s latentnet & ESS/s nwlsm & ESS/s ratio & reps \\
-\hline
-L1: 50 actors & 4.16 & 0.840 & 5.0 & 69.2 & 277 & 4.0 & 5/5 \\
-L2: 100 actors & 16.4 & 3.53 & 4.7 & 26.1 & 123 & 4.7 & 5/5 \\
-L3: 200 actors & 51.5 & 14.2 & 3.6 & 13.1 & 41.2 & 3.1 & 5/5 \\
-\hline
+\begin{tabular}{@{}L{2.60cm}R{1.21cm}R{1.21cm}R{1.21cm}R{1.21cm}R{1.21cm}R{1.21cm}R{1.21cm}R{1.21cm}R{1.21cm}@{}}
+\toprule
+ & \multicolumn{2}{c}{\scriptsize Time (s)} & \multicolumn{1}{c}{\scriptsize Time ratio} & \multicolumn{1}{c}{\scriptsize Intercept} & \multicolumn{2}{c}{\scriptsize Completed} & \multicolumn{3}{c}{\scriptsize ESS per second} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+Model & {\scriptsize latent\-net} & {\scriptsize nwlsm} & {\scriptsize latent\-net} & {\scriptsize diff.} & {\scriptsize latent\-net} & {\scriptsize nwlsm} & {\scriptsize latent\-net} & {\scriptsize nwlsm} & {\scriptsize gain} \\
+\midrule
+L1: 50 actors & 4.21 & 0.841 & 5.0 & 0.000 & 5/5 & 5/5 & 68 & 276 & 4.0 \\
+L2: 100 actors & 16.4 & 3.53 & 4.6 & 0.005 & 5/5 & 5/5 & 26 & 123 & 4.7 \\
+L3: 200 actors & 51.5 & 14.2 & 3.6 & 0.001 & 5/5 & 5/5 & 13 & 41 & 3.1 \\
+\bottomrule
 \end{tabular}

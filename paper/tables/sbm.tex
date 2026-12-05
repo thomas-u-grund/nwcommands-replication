@@ -1,10 +1,12 @@
-\begin{tabular}{L{2.2cm}R{1.3cm}R{1.4cm}R{1.3cm}R{1.3cm}R{1.4cm}R{1.2cm}R{1.4cm}}
-\hline
-model & sbm (s) & blockmodels (s) & nwsbm (s) & sbm / nwsbm & blockm. / nwsbm & $Q$ chosen & max $|\Delta$ICL$|$ \\
-\hline
-B1: 50 actors & 0.113 & 0.113 & 0.035 & 3.2 & 3.2 & 3 & 5.1e-05 \\
-B2: 100 actors & 0.366 & 0.362 & 0.111 & 3.3 & 3.3 & 3 & 0.0e+00 \\
-B3: 200 actors & 0.713 & 0.720 & 0.261 & 2.7 & 2.8 & 3 & 0.0e+00 \\
-B4: 300 actors & 1.87 & 1.87 & 0.441 & 4.2 & 4.2 & 3 & 0.0e+00 \\
-\hline
+\begin{tabular}{@{}L{2.10cm}R{1.12cm}R{1.12cm}R{1.12cm}R{1.12cm}R{1.12cm}R{1.12cm}R{1.12cm}R{1.12cm}R{1.12cm}R{1.12cm}@{}}
+\toprule
+ & \multicolumn{3}{c}{\scriptsize Time (s)} & \multicolumn{2}{c}{\scriptsize Time ratio} & \multicolumn{1}{c}{\scriptsize ICL} & \multicolumn{3}{c}{\scriptsize Completed} & \multicolumn{1}{c}{\scriptsize Blocks} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-7}\cmidrule(lr){8-10}\cmidrule(lr){11-11}
+Model & {\scriptsize sbm} & {\scriptsize block\-models} & {\scriptsize nwsbm} & {\scriptsize sbm} & {\scriptsize block\-models} & {\scriptsize diff.} & {\scriptsize sbm} & {\scriptsize block\-models} & {\scriptsize nwsbm} & {\scriptsize chosen} \\
+\midrule
+B1: 50 actors & 0.116 & 0.115 & 0.035 & 3.3 & 3.3 & <0.001 & 5/5 & 5/5 & 5/5 & 3 \\
+B2: 100 actors & 0.372 & 0.365 & 0.112 & 3.3 & 3.3 & <0.001 & 5/5 & 5/5 & 5/5 & 3 \\
+B3: 200 actors & 0.720 & 0.726 & 0.261 & 2.8 & 2.8 & <0.001 & 5/5 & 5/5 & 5/5 & 3 \\
+B4: 300 actors & 1.88 & 1.88 & 0.445 & 4.2 & 4.2 & <0.001 & 5/5 & 5/5 & 5/5 & 3 \\
+\bottomrule
 \end{tabular}

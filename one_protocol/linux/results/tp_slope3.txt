@@ -1,0 +1,5 @@
+command: scripts/profiling/tp_run3.sh (Rscript scripts/profiling/ergm_tp.R 100 THETA FORMULA; stata -b do scripts/profiling/ergm_tp3.do; taskset -c 6; 3 repeats; intervals 2000 and 102000, burn-in 200000, nsim 20, 100 actors, undirected, seed 1)
+versions: nwcommands 3.43.2, nwergm 1.17.1, ergm 4.12.0, stata-mp 19.5; env9.sh
+columns: mode = net (generate() networks, as in the old tp_slope.csv), stats (output(stats), as the R side); t2000, t102000 = mean of the two timed calls at that interval (nwergm) or the single call (ergm); us_per_step = 1e6 (t102000 - t2000) / (20 x 100000)
+start 2026-12-04T12:54:32+01:00
+end 2026-12-04T12:57:38+01:00

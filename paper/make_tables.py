@@ -78,7 +78,7 @@ body = []
 for c in cells:
     d = g.get((c, "nwdynam"), []); m = [med(g.get((c, k), [])) for k in ("gf_default", "gf_default_c", "gf_gather")]
     body.append([tex(dlab(c)), f(m[0]), f(m[1]), f(m[2]), f(med(d)), ratio(m[0], med(d)), ratio(m[1], med(d)), conv(d)])
-write("dynam", ["cell", "gf default (s)", "gf default\\_c (s)", "gf gather (s)", "nwdynam (s)", "default / nw", "default\\_c / nw", "nw no error"], body, "lrrrrrrr")
+write("dynam", ["cell", "gf default (s)", "gf default\\_c (s)", "gf gather (s)", "nwdynam (s)", "default / nw", "default\\_c / nw", "nw ran"], body, "lrrrrrrr")
 
 # ---- nwsaom against RSiena
 g = grp(rows("saom_main")); cells = []
@@ -124,15 +124,18 @@ for c in cells:
 write("saom", ["model", "RSiena (s)", "nwsaom (s)", "ratio", "RSiena conv.", "nwsaom conv.", "max diff (SE)"], body, "lrrrrrr")
 SDESC = {"N1": "outdegree, reciprocity", "N2": "S1 and gwesp", "N4": "S2 and same smoking", "N5": "S2, in-degree popularity, activity",
          "N6": "S2, alcohol ego, alter, similarity", "N7": "S2, unconditional estimation", "U1": "undirected: degree", "U2": "undirected: degree, joint change",
-         "C1": "co-evolution, friendship and alcohol", "C2": "co-evolution, friendship and smoking", "C3": "as S9 for 2 waves",
+         "C1": "co-evolution, friendship and alcohol", "C2": "co-evolution, friendship and smoking", "C3": "alcohol co-evolution, 2 waves",
          "S100": "100 pupils: outdegree, reciprocity, gwesp", "S200": "200 pupils: outdegree, reciprocity, gwesp", "S500": "500 pupils: outdegree, reciprocity, gwesp",
-         "T200": "200 pupils with alcohol co-evolution", "R1": "network effects with covariates", "R2": "S16 with alcohol co-evolution", "R3": "undirected: degree, gwesp, covariates",
+         "T200": "200 pupils with alcohol co-evolution", "R1": "network effects with covariates", "R2": "network effects, alcohol co-evolution", "R3": "undirected: degree, gwesp, covariates",
          "R4": "S16 with 200 pupils", "R5": "S17 with 200 pupils", "X1": "two-mode, 4-cycles, unconditional", "X2": "two-mode, more structural effects",
-         "X3": "two networks, cross effect", "X4": "S23 with smoking behaviour", "X5": "S24 with cross effects",
-         "X6": "two undirected networks, cross effect", "X7": "gwesp, reciprocity, covariate-triad"}
+         "X3": "two networks, cross effect", "X4": "two networks and smoking", "X5": "S24 with other effects",
+         "X6": "undirected and directed network", "X7": "gwesp, reciprocity, covariate-triad"}
 keybody = [[NAMEMAP.get(m, m) + ": " + SDESC.get(m, "")] + r[1:] for m, r in ((r[0], r) for r in keybody)]
 fullbody = [[NAMEMAP.get(r[0], r[0]) + ": " + SDESC.get(r[0], "")] + list(r[1:]) for r in body]
 fullbody.sort(key=lambda r: int(r[0].split(":")[0][1:]))
+for r in fullbody:   # the agreement of S21 rests on a single converged RSiena fit
+    if r[0].startswith("S21:"):
+        assert r[4] == "1/5"; r[6] += "$^{\\dagger}$"
 write("saom", ["model", "RSiena (s)", "nwsaom (s)", "ratio", "RSiena conv.", "nwsaom conv.", "max diff (SE)"], fullbody, "L{5.2cm}rrrrrr")
 write("saom_key", ["model", "RSiena (s)", "nwsaom (s)", "ratio", "RSiena conv.", "nwsaom conv.", "max diff (SE)"], keybody, "L{7.0cm}rrrrrr")
 
@@ -154,7 +157,7 @@ write("dynam_grid", ["set"] + [z.replace("_", "/") for z in SZ], body, "lrrrrrr"
 
 
 # ---- ergm equalised settings
-g = grp([r for r in csv.DictReader(open(os.path.join(os.path.dirname(HERE), "timings/runs/rerun_3390/first", "ergm_eq.csv")))]); body = []
+g = grp([r for r in csv.DictReader(open(os.path.join(os.path.dirname(HERE), "one_protocol/linux/timings/one", "ergm_eq.csv")))]); body = []
 for m_ in ("B4", "B5", "B6", "Lazega", "Mesa"):
     c = m_ + "_eq"; v = {k: med(g.get((c, k), [])) for k in ("ergm", "nwergm", "nwergm_at_ergm", "ergm_at_nw")}
     body.append([m_, f(v["ergm"]), f(v["nwergm"]), f(v["nwergm_at_ergm"]), f(v["ergm_at_nw"]), ratio(v["ergm"], v["nwergm"]), ratio(v["ergm"], v["nwergm_at_ergm"])])
@@ -223,19 +226,35 @@ def rrc(rs, a, b):
         if r["status"] == "ok" and r["secs"] not in ("", "NA"): g[r["cell"]][r["impl"]].append(float(r["secs"]))
         if r["impl"] in (a, b) and r["converged"] != "1": bad.add(r["cell"])
     return [st.median(d[a]) / st.median(d[b]) for c, d in g.items() if c not in bad and len(d.get(a, [])) >= 3 and len(d.get(b, [])) >= 3]
-def srow(label, v, agree, vc=None):
-    v = sorted(v); vc = sorted(vc) if vc is not None else v
-    return [label, str(len(v)), ratio(st.median(v), 1), ratio(v[0], 1) + "--" + ratio(v[-1], 1), str(len(vc)), ratio(st.median(vc), 1), ratio(vc[0], 1) + "--" + ratio(vc[-1], 1), agree]
+def srow(label, planned, v, agree):
+    v = sorted(v)
+    return [label, str(planned), str(len(v)), ratio(st.median(v), 1), ratio(v[0], 1) + "--" + ratio(v[-1], 1) if len(v) > 1 else "--", agree]
 sbm_n200 = med(grp(rows("sbm"))[("sbm_n200", "nwsbm")])
-body = [srow("ergm vs nwergm, default settings", rr(rows("ergm"), "ergm", "nwergm"), "within 0.07 SE", rrc(rows("ergm"), "ergm", "nwergm")),
-        srow("RSiena vs nwsaom", rr(rows("saom_main") + rows("saom_extra"), "RSiena", "nwsaom"), "within 0.09 SE (27 models)", rrc(rows("saom_main") + rows("saom_extra"), "RSiena", "nwsaom")),
-        srow("goldfish default engine vs nwdynam", rr(rows("dynam"), "gf_default", "nwdynam"), "identical (29 cells)", rrc(rows("dynam"), "gf_default", "nwdynam")),
-        srow("goldfish compiled engine vs nwdynam", rr(rows("dynam"), "gf_default_c", "nwdynam"), "identical (29 cells)", rrc(rows("dynam"), "gf_default_c", "nwdynam")),
-        srow("latentnet vs nwlsm (1 thread)", rr(rows("lsm"), "latentnet", "nwlsm"), "similar log-likelihood ESS per draw", rrc(rows("lsm"), "latentnet", "nwlsm")),
-        srow("sbm vs nwsbm, reference BLAS", rr(rows("sbm"), "sbm", "nwsbm"), "same partition, same ICL", rrc(rows("sbm"), "sbm", "nwsbm")),
-        srow("blockmodels vs nwsbm, reference BLAS", rr(rows("sbm"), "blockmodels", "nwsbm"), "same partition, same ICL", rrc(rows("sbm"), "blockmodels", "nwsbm")),
-        ["sbm vs nwsbm, R with MKL", "1", ratio(0.217, sbm_n200), "--", "1", ratio(0.217, sbm_n200), "--", "B3 only"]]
-write("summary", ["R program vs Stata program", "cells", "median ratio", "range", "conv. cells", "median", "range", "agreement"], body, "lrrlrrll")
+SENS = os.path.join(os.path.dirname(HERE), "one_protocol", "linux", "timings", "one")
+_bl = grp(list(csv.DictReader(open(os.path.join(SENS, "sens_blas.csv"))))); mkl_s = med(_bl[("sbm_n200", "mkl")]); mkl_b = med(_bl[("blockmodels_n200", "mkl")])
+gf_reuse = st.median(float(open(os.path.join(SENS, "..", "..", "results", "gfcache_keys", "rep%d.txt" % i)).read().split("\nreuse\t")[1].split()[0]) for i in range(1, 6))
+dy_n = med(grp(rows("dynam"))[("C1_e20000_n100", "nwdynam")])
+import more_data
+_T, _F = more_data.rem_ratios(); _sa, _ee, _fl = more_data.alaam_ratios(); _ra = more_data.rem_agreement()
+body = [srow("ergm vs nwergm, default settings", 8, rr(rows("ergm"), "ergm", "nwergm"), "mean estimates within 0.09 SE"),
+        srow("RSiena vs nwsaom", 27, rr(rows("saom_main") + rows("saom_extra"), "RSiena", "nwsaom"), "within 0.09 SE (converged fits)"),
+        srow("goldfish compiled engine vs nwdynam", 30, rr(rows("dynam"), "gf_default_c", "nwdynam"), "coefficients within $5\\times10^{-7}$ (common check)"),
+        srow("\\quad sensitivity: goldfish default engine", 30, rr(rows("dynam"), "gf_default", "nwdynam"), "differ by less than $10^{-5}$ (30 cells)"),
+        srow("\\quad sensitivity: compiled engine, prepared statistics reused", 1, [gf_reuse / dy_n], "same fit of goldfish"),
+        srow("latentnet vs nwlsm (1 thread)", 3, rr(rows("lsm"), "latentnet", "nwlsm"), "tie probabilities within 0.03 (separate chains)"),
+        srow("sbm vs nwsbm, reference BLAS", 4, rr(rows("sbm"), "sbm", "nwsbm"), "same number of blocks, ICL and partition"),
+        srow("blockmodels vs nwsbm, reference BLAS", 4, rr(rows("sbm"), "blockmodels", "nwsbm"), "same number of blocks, ICL and partition"),
+        srow("\\quad sensitivity: sbm, R with MKL (B3)", 1, [mkl_s / sbm_n200], "times only"),
+        srow("\\quad sensitivity: blockmodels, R with MKL (B3)", 1, [mkl_b / sbm_n200], "times only"),
+        srow("relevent (Hessian) vs nwrem", 30, _T, "within %.3f SE (%d cells)" % (_ra[1], _ra[0])),
+        srow("relevent (no Hessian) vs nwrem", 30, _F, "within %.3f SE of the Hessian fits (%d cells); %d further cell within %.2f\\%%" % (_ra[3], _ra[2], _ra[4], 100 * _ra[5])),
+        srow("ALAAMEE vs nwalaam, stochastic approximation", 7, _sa, "means within 0.13 SE of ALAAMEE (A1: one fit of ALAAMEE)"),
+        srow("ALAAMEE vs nwalaam, equilibrium expectation (10 runs)", 7, _ee, "A2 contagion: 0.28 SE of the script, 1.05 Fisher SE; other models within 0.002 SE of the script")]
+_ORD = ["ergm vs", "latentnet", "sbm vs nwsbm, reference", "blockmodels vs", "\\quad sensitivity: sbm", "\\quad sensitivity: blockmodels", "ALAAMEE vs nwalaam, stochastic", "ALAAMEE vs nwalaam, equilibrium",
+        "RSiena", "goldfish compiled", "\\quad sensitivity: goldfish", "\\quad sensitivity: compiled", "relevent (Hessian)", "relevent (no Hessian)"]
+assert len(body) == len(_ORD)
+body = [next(r for r in body if r[0].startswith(k)) for k in _ORD]
+write("summary", ["Reference program vs Stata program", "cells planned", "cells with ratio", "median ratio", "range", "evidence of agreement"], body, "lrrrll")
 print("tables written:", sorted(os.listdir(OUT)))
 
 # ---- Monte Carlo steps of complete fits (planned steps = burn-in + samplesize*interval summed over all sampler calls of ONE fit, seeds 1-7, with and without log-likelihood evaluation)
@@ -266,7 +285,7 @@ for m in ("B1", "B2", "B3", "B4", "B5", "B6", "Lazega", "Mesa"):
     body.append(cells)
 write("mc_steps", ["model", "ergm", "nwergm", "ratio", "ergm", "nwergm", "ratio", "ergm", "nwergm", "ratio"], body, "L{1.6cm}rrrrrrrrr")
 _p = os.path.join(OUT, "mc_steps.tex"); _t = open(_p).read()
-_t = _t.replace("model & ergm", " & \\multicolumn{3}{c}{steps, default settings} & \\multicolumn{3}{c}{steps, no log likelihood} & \\multicolumn{3}{c}{time per step ($\\mu$s)} \\\\\n\\cline{2-4}\\cline{5-7}\\cline{8-10}\nmodel & ergm", 1)
+_t = _t.replace("model & ergm", " & \\multicolumn{3}{c}{steps, default settings} & \\multicolumn{3}{c}{steps, no log likelihood} & \\multicolumn{3}{c}{fit time per step ($\\mu$s)} \\\\\n\\cline{2-4}\\cline{5-7}\\cline{8-10}\nmodel & ergm", 1)
 open(_p, "w").write(_t)
 
 # ---- nwsaom vs RSiena, cost per simulation by number of effects; results/saom_series*.csv
@@ -276,8 +295,8 @@ for fn, pr in (("saom_series.csv", "nwsaom"), ("saom_series_R.csv", "RSiena")):
         if r["prog"] == pr:
             try: sr[(pr, r["model"], int(r["k3"]))].append(float(r["secs"]))
             except ValueError: pass
-lab = {"M2": ("2", "density, reciprocity"), "M3": ("4", "+ inPopSqrt, outAct"), "M4": ("3", "+ transTrip"),
-       "M5": ("6", "+ transTrip, transTies, gwesp, cycle3"), "M6": ("9", "+ transRecTrip, inPopSqrt, outAct")}
+lab = {"M2": ("2", "density, reciprocity"), "M3": ("4", "density, reciprocity, inPopSqrt, outAct"), "M4": ("3", "density, reciprocity, transTrip"),
+       "M5": ("6", "density, reciprocity, transTrip, transTies, gwesp, cycle3"), "M6": ("9", "density, reciprocity, transTrip, transTies, gwesp, cycle3, transRecTrip, inPopSqrt, outAct")}
 body = []
 for m in ("M2", "M3", "M4", "M5", "M6"):
     v = {}
@@ -285,7 +304,7 @@ for m in ("M2", "M3", "M4", "M5", "M6"):
         a = sr.get((p, m, 100)); b = sr.get((p, m, 2000))
         if a and b: v[p] = (st.median(b) - st.median(a)) / 1900 * 1000
     if len(v) == 2: body.append([m, lab[m][1], lab[m][0], "%.2f" % v["RSiena"], "%.2f" % v["nwsaom"], "%.1f" % (v["RSiena"] / v["nwsaom"])])
-write("saom_series", ["model", "effects", "no. (with density)", "RSiena", "nwsaom", "ratio"], body, "llrrrr")
+write("saom_series", ["model", "effects", "number", "RSiena", "nwsaom", "ratio"], body, "lL{5.5cm}rrrr")
 
 # ---- ERGM table with agreement and convergence, computed from the raw fits of this study
 def ergm_agree(rs_a, rs_b):
@@ -312,44 +331,30 @@ for c in sel:
     kind = {"C1": "D1 (choice model)", "R1i": "D4 (rate model)"}[setname]
     lab = "%s; %s events, %d actors" % (kind, "{:,}".format(ev).replace(",", "{,}"), ac)
     body.append([lab, f(m[0]), f(m[1]), f(med(d)), ratio(m[1], med(d)), f(st.median(pp)) if pp else "--", conv(g.get((c, "gf_default_c"), [])), conv(d)])
-write("dynam_key", ["effect set; event log", "default (s)", "compiled (s)", "nwdynam (s)", "ratio", "preproc. (s)", "gf conv.", "nw no error"], body, "L{3.6cm}rrrrrrr")
-
-# ---- second machine (Windows, R 4.6.2 arm), per machine, never pooled
-WIN = os.path.join(os.path.dirname(HERE), "timings", "second_machine", "rerun_3390", "raw_windows_r46_v339")
-def _load(p): return list(csv.DictReader(open(p))) if os.path.exists(p) else []
-def _ratios(rs, a, b):
-    g = defaultdict(lambda: defaultdict(list))
-    for r in rs:
-        if r["status"] == "ok" and r["secs"] not in ("", "NA"): g[r["cell"]][r["impl"]].append(float(r["secs"]))
-    return {c: st.median(d[a]) / st.median(d[b]) for c, d in g.items() if len(d.get(a, [])) >= 3 and len(d.get(b, [])) >= 3}
-mrows = []
-for label, files, a, b in [("ergm vs nwergm", ["ergm"], "ergm", "nwergm"), ("RSiena vs nwsaom", ["saom_main", "saom_extra"], "RSiena", "nwsaom"),
-                           ("goldfish compiled engine vs nwdynam", ["dynam"], "gf_default_c", "nwdynam"), ("latentnet vs nwlsm", ["lsm"], "latentnet", "nwlsm"),
-                           ("sbm vs nwsbm, reference BLAS", ["sbm"], "sbm", "nwsbm"), ("blockmodels vs nwsbm, reference BLAS", ["sbm"], "blockmodels", "nwsbm")]:
-    l = _ratios(sum([rows(f) for f in files], []), a, b); w = _ratios(sum([_load(os.path.join(WIN, f + ".csv")) for f in files], []), a, b)
-    cells = []
-    for d in (l, w):
-        v = sorted(d.values()); cells += [str(len(v)), ratio(st.median(v), 1), ratio(v[0], 1) + "--" + ratio(v[-1], 1)]
-    mrows.append([label] + cells)
-with open(os.path.join(OUT, "machines.tex"), "w") as fh:
-    fh.write("\\begin{tabular}{L{4.6cm}rrlrrl}\n\\hline\n & \\multicolumn{3}{c}{Linux} & \\multicolumn{3}{c}{Windows}\\\\\nR program vs Stata program & cells & median & range & cells & median & range \\\\\n\\hline\n")
-    for r in mrows: fh.write(" & ".join(r) + " \\\\\n")
-    fh.write("\\hline\n\\end{tabular}\n")
+write("dynam_key", ["effect set; event log", "default (s)", "compiled (s)", "nwdynam (s)", "ratio", "preproc. (s)", "gf conv.", "nw ran"], body, "L{3.6cm}rrrrrrr")
 
 # ---- division of the time of the Stata programs around the plug-in (from ../results/decomp_all.txt, written by run_decomp.py)
 DEC = os.path.join(os.path.dirname(HERE), "results", "decomp_all.txt")
 LAB = {"ERGM B6": ("nwergm", "E6"), "ERGM Lazega": ("nwergm", "E7"), "SAOM R1": ("nwsaom", "S16"), "SAOM N2": ("nwsaom", "S2"),
        "DyNAM C1_e20000_n100": ("nwdynam", "D1, 20{,}000 events, 100 actors"), "DyNAM C1_e5000_n50": ("nwdynam", "D1, 5{,}000 events, 50 actors"),
        "LSM n100": ("nwlsm", "L2"), "LSM n200": ("nwlsm", "L3"),
-       "SBM n200 v1.1.0": ("nwsbm", "B3")}
+       "SBM n200 v1.1.2": ("nwsbm", "B3")}
 if os.path.exists(DEC):
     with open(os.path.join(OUT, "stata_decomp.tex"), "w") as fh:
         fh.write("\\begin{tabular}{L{2.0cm}L{4.4cm}rrrrrr}\n\\hline\nprogram & model or cell & time (s) & before first call (\\%) & inside plug-in (\\%) & between calls (\\%) & after last call (\\%) & plug-in calls \\\\\n\\hline\n")
         for line in open(DEC).read().splitlines()[1:]:
             if "|" not in line: continue
             left, right = line.split("|", 1); name = left.rsplit(None, 1)[0].strip(); tot = left.rsplit(None, 1)[1]
-            nums = right.replace("|", " ").replace("%", " ").split(); prog, lab = LAB[name]
+            nums = right.replace("|", " ").replace("%", " ").split(); prog, lab = LAB[name]; lab = {"nwergm": "ERGM-", "nwsaom": "SAOM-", "nwdynam": "DyNAM-", "nwlsm": "LSM-", "nwsbm": "SBM-"}[prog] + lab
             fh.write("\\pkg{%s} & %s & %s & %s & %s & %s & %s & %s \\\\\n" % (prog, lab, tot, nums[0], nums[1], nums[2], nums[3], nums[4]))
+        _P = os.path.join(os.path.dirname(HERE), "more_families", "profiles")
+        for r in csv.DictReader(open(os.path.join(_P, "resultsA", "B_shim_rem.csv"))):
+            lab = {"S5_covariates_e5000": "REM-R5, 5{,}000 events, 50 actors", "S1_nodsnd_nidrec_e20000": "REM-R1, 20{,}000 events, 100 actors"}.get(r["cell"])
+            if lab: fh.write("\\pkg{nwrem} & %s & %.3f & %.0f & %.0f & %.0f & %.0f & %s \\\\\n" % (lab, float(r["total"]), float(r["before_first_pct"]), float(r["inside_pct"]), float(r["between_pct"]), float(r["after_last_pct"]), r["calls"]))
+        for r in csv.DictReader(open(os.path.join(_P, "resultsB", "B_shim_alaam_summary.csv"))):
+            if r["model"] == "L1":
+                calls = sorted(int(x) for x in r["plugin_calls"].split())[1]
+                fh.write("\\pkg{nwalaam} & ALAAM-A2, %s & %.2f & %.0f & %.0f & %.0f & %.0f & %d \\\\\n" % ("stochastic approximation" if r["method"] == "sa" else "equilibrium expectation", float(r["total_s_median"]), float(r["pct_before_first_call"]), float(r["pct_inside_plugin"]), float(r["pct_between_calls"]), float(r["pct_after_last_call"]), calls))
         fh.write("\\hline\n\\end{tabular}\n")
 
 # ---- narrow column layouts (p-columns, headers wrap) for the tables that are shown at text width
@@ -359,7 +364,7 @@ SPEC = {"ergm": "L{3.5cm}R{1.0cm}R{1.1cm}R{0.9cm}R{1.15cm}R{1.25cm}R{0.9cm}R{1.0
         "stata_decomp": "L{1.5cm}L{3.4cm}R{1.0cm}R{1.4cm}R{1.4cm}R{1.4cm}R{1.4cm}R{1.1cm}",
         "prof_shares": "L{5.0cm}R{1.6cm}R{1.8cm}R{1.6cm}R{2.0cm}",
         "saom_cost": "L{1.6cm}R{2.0cm}R{2.0cm}R{1.2cm}R{2.4cm}R{2.4cm}"}
-SPEC.update({"summary": "L{3.6cm}R{0.8cm}R{0.9cm}R{1.4cm}R{0.9cm}R{0.9cm}R{1.4cm}L{2.0cm}",
+SPEC.update({"summary": "L{4.4cm}R{1.0cm}R{1.0cm}R{1.0cm}R{1.5cm}L{4.9cm}",
         "lsm": "L{2.2cm}R{1.4cm}R{1.4cm}R{1.4cm}R{1.4cm}R{1.4cm}R{1.4cm}R{1.2cm}",
         "sbm": "L{2.2cm}R{1.3cm}R{1.4cm}R{1.3cm}R{1.3cm}R{1.4cm}R{1.2cm}R{1.4cm}",
         "mc_steps": "L{1.1cm}R{1.1cm}R{1.1cm}R{1.1cm}R{1.1cm}R{1.1cm}R{1.1cm}R{1.1cm}R{1.1cm}R{1.1cm}",
@@ -371,3 +376,10 @@ for _n, _spec in SPEC.items():
     _p = os.path.join(OUT, _n + ".tex")
     if os.path.exists(_p):
         _t = open(_p).read(); _t = re.sub(r"^\\begin\{tabular\}\{[^\n]*\}", lambda m: "\\begin{tabular}{" + _spec + "}", _t, count=1); open(_p, "w").write(_t)
+
+# ---- selection of SAOM models shown in the paper (rows of saom.tex)
+_s = open(os.path.join(OUT, "saom.tex")).read().splitlines(True)
+_keep = ("S1:", "S2:", "S8:", "S9:", "S14:", "S16:", "S19:", "S21:", "S22:")
+with open(os.path.join(OUT, "saom_sel.tex"), "w") as fh:
+    fh.write("".join(l for l in _s if not l.startswith("S") or l.startswith(_keep)))
+

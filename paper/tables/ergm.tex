@@ -1,14 +1,16 @@
-\begin{tabular}{L{3.5cm}R{1.0cm}R{1.1cm}R{0.9cm}R{1.15cm}R{1.25cm}R{0.9cm}R{1.0cm}R{1.5cm}}
-\hline
-model & ergm (s) & nwergm (s) & ratio & ergm, no ll (s) & nwergm, no ll (s) & ratio & max diff (SE) & conv. (ergm / nwergm) \\
-\hline
-E1: 30 actors, directed & 0.269 & 0.048 & 5.6 & 0.130 & 0.047 & 2.8 & 0.06 & 7/7 / 7/7 \\
-E2: 100 actors, directed & 0.418 & 0.128 & 3.3 & 0.267 & 0.129 & 2.1 & 0.03 & 7/7 / 7/7 \\
-E3: 100 actors, undirected & 0.444 & 0.131 & 3.4 & 0.204 & 0.072 & 2.8 & 0.05 & 7/7 / 7/7 \\
-E4: 500 actors, undirected & 3.93 & 1.16 & 3.4 & 2.87 & 0.882 & 3.2 & 0.07 & 7/7 / 7/7 \\
-E5: 1000 actors, directed & 11.1 & 2.67 & 4.2 & 8.02 & 2.59 & 3.1 & 0.03 & 7/7 / 7/7 \\
-E6: 1000 actors, sparse & 9.60 & 2.95 & 3.3 & 8.50 & 2.10 & 4.1 & 0.05 & 7/7 / 7/7 \\
-E7: 71 lawyers & 12.5 & 3.51 & 3.6 & 10.4 & 2.97 & 3.5 & 0.06 & 7/7 / 7/7 \\
-E8: 205 students & 5.61 & 1.16 & 4.8 & 5.07 & 0.989 & 5.1 & 0.01 & 7/7 / 7/7 \\
-\hline
+\begin{tabular}{@{}L{3.80cm}R{1.45cm}R{1.45cm}R{1.45cm}R{1.45cm}R{1.45cm}R{1.45cm}R{1.45cm}@{}}
+\toprule
+ & \multicolumn{2}{c}{\scriptsize Time (s)} & \multicolumn{1}{c}{\scriptsize Time ratio} & \multicolumn{1}{c}{\scriptsize Est. diff.} & \multicolumn{2}{c}{\scriptsize Converged} & \multicolumn{1}{c}{\scriptsize No log lik.} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}\cmidrule(lr){8-8}
+Model & {\scriptsize ergm} & {\scriptsize nwergm} & {\scriptsize ergm} & {\scriptsize (SE)} & {\scriptsize ergm} & {\scriptsize nwergm} & {\scriptsize time ratio} \\
+\midrule
+E1: 30 actors, directed & 0.285 & 0.049 & 5.8 & 0.03 & 5/5 & 5/5 & 2.8 \\
+E2: 100 actors, directed & 0.440 & 0.110 & 4.0 & 0.02 & 5/5 & 5/5 & 2.6 \\
+E3: 100 actors, undirected & 0.442 & 0.129 & 3.4 & 0.06 & 5/5 & 5/5 & 2.9 \\
+E4: 500 actors, undirected & 4.04 & 1.17 & 3.5 & 0.09 & 5/5 & 5/5 & 3.2 \\
+E5: 1000 actors, directed & 11.3 & 2.93 & 3.9 & 0.03 & 5/5 & 5/5 & 2.8 \\
+E6: 1000 actors, sparse & 14.1 & 3.24 & 4.3 & 0.07 & 5/5 & 5/5 & 4.9 \\
+E7: 71 lawyers & 11.7 & 3.39 & 3.4 & 0.09 & 5/5 & 5/5 & 3.7 \\
+E8: 205 students & 5.30 & 1.01 & 5.2 & 0.04 & 5/5 & 5/5 & 5.9 \\
+\bottomrule
 \end{tabular}

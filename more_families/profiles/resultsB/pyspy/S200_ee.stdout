@@ -1,0 +1,23 @@
+py-spy> Sampling process 100 times a second. Press Control-C to exit.
+
+graph nodes =  200
+graph edges =  600
+graph density =  0.03015075376884422
+Binary attribute x has 0 NA values
+No continuous attributes
+No categorical attributes
+No snowball zones
+positive outcome attribute =  64.0 %
+M1 =  100  EEiterations =  50000 learningRate =  0.01 Running Algorithm S... 0.5648131370544434 s
+after Algorithm S:
+theta =  [-0.0132899  -0.00650807  0.15601427 -0.01288742  0.28815126]
+Dmean =  [3.31820233e-03 9.39153909e-05 7.94217966e-05 7.14312399e-05
+ 2.75718315e-03]
+Running Algorithm EE... 277.6776418685913 s
+at end theta =  [-1.31089697 -0.09382369  0.5795778  -0.02622817  0.8551549 ]
+
+twoPaths cache info:  CacheInfo(hits=300595742, misses=1200, maxsize=None, currsize=1200)
+
+py-spy> Stopped sampling because process exited
+py-spy> Wrote raw flamegraph data to '/home/USER/nwtest/more/resultsB/pyspy/S200_ee.raw'. Samples: 27685 Errors: 7
+py-spy> You can use the flamegraph.pl script from https://github.com/brendangregg/flamegraph to generate a SVG

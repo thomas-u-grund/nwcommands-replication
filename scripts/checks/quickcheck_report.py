@@ -13,7 +13,8 @@ def fl(x):
     except Exception: return float("nan")
 # family: (label, programs, tolerance description, max SE-unit difference allowed or None)
 FAM = [("ergm", "ERGM Lazega", "ergm / nwergm", 0.5), ("saom", "SAOM Glasgow w1-2", "RSiena / nwsaom", 0.5),
-       ("dynam", "DyNAM 200 ev.", "goldfish / nwdynam", 0.01), ("lsm", "LSM 50 actors", "latentnet / nwlsm", None), ("sbm", "SBM 50 actors", "sbm / nwsbm", None)]
+       ("dynam", "DyNAM 200 ev.", "goldfish / nwdynam", 0.01), ("lsm", "LSM 50 actors", "latentnet / nwlsm", None), ("sbm", "SBM 50 actors", "sbm / nwsbm", None),
+       ("remverse", "REM 200 ev.", "remverse / nwrem", 0.1), ("rem", "REM 200 ev.", "relevent / nwrem", 0.1)]
 ok_all = True; lines = []
 hdr = f"{'family':18s} {'programs':20s} {'coef':14s} {'estimate A':>12s} {'estimate B':>12s} {'diff (SE)':>10s} {'secs A':>7s} {'secs B':>7s}  tolerance  result"
 lines.append(hdr); lines.append("-" * len(hdr))
@@ -24,10 +25,12 @@ for key, label, progs, tol in FAM:
     ea, eb = [fl(x) for x in A["ests"]], [fl(x) for x in B["ests"]]
     sa = [fl(x) for x in A.get("ses", [])]; na = A.get("names", []); nb = B.get("names", [])
     ta, tb = A["secs"][0], B["secs"][0]
-    if key in ("ergm", "saom", "dynam"):
+    if key in ("ergm", "saom", "dynam", "rem", "remverse"):
         # pair the coefficients by name when both programs report the same names (the order differs for SAOM), else by position
         if sorted(x.lower() for x in na) == sorted(x.lower() for x in nb):
             ix = [[x.lower() for x in nb].index(x.lower()) for x in na]; eb = [eb[i] for i in ix]; nb = [nb[i] for i in ix]
+        # remverse: in standard errors of nwrem, as in the paper (the standard errors of remverse differ in some cells)
+        if key == "remverse": sa = [fl(x) for x in B.get("ses", [])]; sa = [sa[i] for i in ix] if len(sa) == len(ea) else []
         n = min(len(ea), len(eb)); worst = 0.0; first = True
         for i in range(n):
             se = sa[i] if i < len(sa) else float("nan")

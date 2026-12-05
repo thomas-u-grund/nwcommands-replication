@@ -1,0 +1,15 @@
+Checks repeated on the Mac, 5 December 2026, nwcommands 3.43.2, nwsaom 1.10.2, nwsbm 1.1.2, Stata 17 BE, not timed. RSiena side: ../results_3390/*.csv (RSiena 1.6.14, earlier run).
+PC 1 rc 0 b  -5.48775 se   1.05725 tconv  0.117
+OM 1 rc 0 b   0.48023 se   0.54894
+PC 2 rc 0 b  -5.54730 se   1.31074 tconv  0.040
+OM 2 rc 0 b   0.51904 se   0.63889
+PC 3 rc 0 b  -5.46390 se   1.23479 tconv  0.102
+OM 3 rc 0 b   0.44451 se   0.54222
+CV avdeg(2) 1 rc 0 b  -1.56622 tconv  0.606
+CV avdeg(2) 2 rc 0 b  -1.85679 tconv  0.452
+CV avdeg(2) 3 rc 0 b  -1.39919 tconv  0.594
+CV outtrunc(5) 1 rc 0 b   1.07125 tconv  0.757
+CV outtrunc(5) 2 rc 0 b   1.08344 tconv  0.797
+CV outtrunc(5) 3 rc 0 b   0.95569 tconv  0.830
+nwsbm blocks(3) alone, Lazega:
+SB rc 0 Q 3

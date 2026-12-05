@@ -1,83 +1,88 @@
-2834 samples
-   63.3%  libR.so
-   18.2%  libmkl_avx2.so.2
-    7.8%  libc.so.6
-    5.7%  blockmodels.so
-    2.5%  libm.so.6
+2822 samples
+   62.4%  libR.so
+   17.4%  libmkl_avx2.so.2
+    8.1%  libc.so.6
+    6.3%  blockmodels.so
+    3.1%  libm.so.6
+    0.7%  digest.so
     0.5%  libmkl_core.so.2
-    0.5%  digest.so
-    0.4%  libtirpc.so.3.0.0
+    0.4%  libdeflate.so.0
 
-libR.so: 1794 samples (63.3% of all)  top functions:
-   47.4% of lib   30.0% of all  R_BadLongVector
-   11.7% of lib    7.4% of all  R_ParseString
-    4.2% of lib    2.7% of all  R_makePartialMatchWarningCondition
-    3.5% of lib    2.2% of all  Rf_findVarInFrame3
-    2.7% of lib    1.7% of all  Rf_pmatch
+libR.so: 1762 samples (62.4% of all)  top functions:
+   48.5% of lib   30.3% of all  R_BadLongVector
+    9.3% of lib    5.8% of all  R_ParseString
+    4.1% of lib    2.6% of all  Rf_findVarInFrame3
+    3.8% of lib    2.4% of all  R_makePartialMatchWarningCondition
+    1.9% of lib    1.2% of all  Rf_allocVector3
+    1.8% of lib    1.1% of all  Rf_pmatch
+    1.8% of lib    1.1% of all  Rf_allocLang
+    1.8% of lib    1.1% of all  Rf_eval
     1.6% of lib    1.0% of all  R_removeVarFromFrame
-    1.6% of lib    1.0% of all  Rf_eval
-    1.6% of lib    1.0% of all  Rf_allocLang
-    1.5% of lib    1.0% of all  Rf_NewEnvironment
-    1.3% of lib    0.8% of all  R_subassign3_dflt
-    1.3% of lib    0.8% of all  Rf_install
-    1.2% of lib    0.7% of all  Rf_allocVector3
-    1.1% of lib    0.7% of all  R_execMethod
-    1.1% of lib    0.7% of all  R_RestoreGlobalEnvFromFile
-    1.1% of lib    0.7% of all  Rf_getAttrib
+    1.5% of lib    0.9% of all  Rf_NewEnvironment
+    1.2% of lib    0.8% of all  R_RestoreGlobalEnvFromFile
+    1.2% of lib    0.8% of all  R_subassign3_dflt
+    1.2% of lib    0.7% of all  SETCAR
+    1.2% of lib    0.7% of all  R_execMethod
     1.1% of lib    0.7% of all  R_ClosureExpr
-    0.8% of lib    0.5% of all  R_getVar
-    0.8% of lib    0.5% of all  Rf_coerceVector
+    1.0% of lib    0.6% of all  Rf_getAttrib
+    1.0% of lib    0.6% of all  Rf_install
+    0.9% of lib    0.6% of all  Rf_mkCharLenCE
 
-blockmodels.so: 161 samples (5.7% of all)  top functions:
-   14.9% of lib    0.8% of all  void arma::arrayops::inplace_div_base<double>(double*, double const*, unsigned int)
-    9.9% of lib    0.6% of all  void arma::op_strans::apply_mat_noalias<double, arma::Mat<double> >(arma::Mat<double>&, arma::Mat<double> cons
-    8.7% of lib    0.5% of all  void arma::eglue_core<arma::eglue_schur>::apply<arma::Mat<double>, arma::eOp<arma::Mat<double>, arma::eop_scal
-    6.8% of lib    0.4% of all  void arma::op_max::apply_noalias<double>(arma::Mat<double>&, arma::Mat<double> const&, unsigned int, arma::arm
-    6.2% of lib    0.4% of all  arma::eGlue<arma::Mat<double>, arma::eOp<arma::Mat<double>, arma::eop_log>, arma::eglue_schur>::elem_type arma
-    6.2% of lib    0.4% of all  void arma::eglue_core<arma::eglue_minus>::apply<arma::Mat<double>, arma::subview_row<double>, arma::subview_ro
-    4.3% of lib    0.2% of all  double arma::op_max::direct_max<double>(double const*, unsigned int)
-    4.3% of lib    0.2% of all  void arma::subview<double>::inplace_op<arma::op_internal_plus, arma::eOp<arma::subview_row<double>, arma::eop_
-    4.3% of lib    0.2% of all  void boundaries<arma::Mat<double> >(arma::Mat<double>&, double, double)
-    4.3% of lib    0.2% of all  ??
-    3.1% of lib    0.2% of all  void arma::arrayops::inplace_minus_base<double>(double*, double const*, unsigned int)
-    1.9% of lib    0.1% of all  arma::Mat<double>::init_warm(unsigned int, unsigned int)
-    1.9% of lib    0.1% of all  void arma::op_repmat::apply_noalias<arma::Mat<double> >(arma::Mat<arma::Mat<double>::elem_type>&, arma::Mat<do
-    1.9% of lib    0.1% of all  void Rcpp::internal::export_indexing__impl<arma::Mat<double>, double>(SEXPREC*, arma::Mat<double>&, Rcpp::trai
-    1.9% of lib    0.1% of all  double arma::eop_core<arma::eop_scalar_times>::process<double>(double, double)
-    1.2% of lib    0.1% of all  void arma::arrayops::copy<double>(double*, double const*, unsigned int)
-    1.2% of lib    0.1% of all  arma::subview_row<double>::operator[](unsigned int) const
-    1.2% of lib    0.1% of all  void arma::arrayops::inplace_plus_base<double>(double*, double const*, unsigned int)
-
-libmkl_core.so.2: 14 samples (0.5% of all)  top functions:
-   64.3% of lib    0.3% of all  mkl_lapack_dlar1v
-    7.1% of lib    0.0% of all  mkl_lapack_dlarrk
-    7.1% of lib    0.0% of all  mkl_lapack_dlarrv
-    7.1% of lib    0.0% of all  mkl_lapack_dlasq5
-    7.1% of lib    0.0% of all  mkl_lapack_dlarfb
-    7.1% of lib    0.0% of all  mkl_serv_lsame
-
-libmkl_avx2.so.2: 516 samples (18.2% of all)  top functions:
-   36.8% of lib    6.7% of all  mkl_blas_avx2_dgemm_kernel_nocopy_NN_b0
-   27.7% of lib    5.0% of all  mkl_blas_avx2_dgemm_kernel_nocopy_TN_b0
-   27.1% of lib    4.9% of all  mkl_blas_avx2_dgemm_kernel_nocopy_TN_b1
-    2.7% of lib    0.5% of all  mkl_blas_avx2_xdnrm2
-    1.7% of lib    0.3% of all  mkl_blas_avx2_dgemm_kernel_0_b0
-    0.8% of lib    0.1% of all  mkl_blas_avx2_dgemm_dcopy_down12_ea
-    0.6% of lib    0.1% of all  mkl_blas_avx2_xdgemm
-    0.6% of lib    0.1% of all  mkl_blas_avx2_dgemm_initialize_kernel_info
-    0.4% of lib    0.1% of all  getPointer_buffer
-    0.4% of lib    0.1% of all  mkl_blas_avx2_d_generic_fullacopybcopy
-    0.2% of lib    0.0% of all  getPointer_notrans
-    0.2% of lib    0.0% of all  mkl_blas_avx2_dgemm_dcopy_right4_ea
+libmkl_avx2.so.2: 492 samples (17.4% of all)  top functions:
+   40.4% of lib    7.1% of all  mkl_blas_avx2_dgemm_kernel_nocopy_NN_b0
+   27.8% of lib    4.9% of all  mkl_blas_avx2_dgemm_kernel_nocopy_TN_b1
+   22.0% of lib    3.8% of all  mkl_blas_avx2_dgemm_kernel_nocopy_TN_b0
+    2.2% of lib    0.4% of all  mkl_blas_avx2_xdnrm2
+    2.0% of lib    0.4% of all  mkl_blas_avx2_dgemm_kernel_0_b0
+    1.0% of lib    0.2% of all  mkl_blas_avx2_dgemm_dcopy_down12_ea
+    0.8% of lib    0.1% of all  getPointer_buffer
+    0.6% of lib    0.1% of all  mkl_blas_avx2_xdsyr2
+    0.4% of lib    0.1% of all  mkl_blas_avx2_dgemm_kernel_0
+    0.4% of lib    0.1% of all  mkl_blas_avx2_dgemm_initialize_kernel_info
     0.2% of lib    0.0% of all  mkl_blas_avx2_xdgemm_nocopy_driver
+    0.2% of lib    0.0% of all  mkl_blas_avx2_xdgemm
     0.2% of lib    0.0% of all  mkl_blas_avx2_dgemm_initialize_buffers
-    0.2% of lib    0.0% of all  mkl_blas_avx2_xdsyr2
-    0.2% of lib    0.0% of all  mkl_blas_avx2_dgemm_kernel_nocopy_NT_b1
+    0.2% of lib    0.0% of all  mkl_blas_avx2_dtrmm_kernel_rl_0
+    0.2% of lib    0.0% of all  mkl_blas_avx2_dgemm_ker0
+    0.2% of lib    0.0% of all  getPointer_notrans
+    0.2% of lib    0.0% of all  mkl_blas_avx2_xdgemmger
+    0.2% of lib    0.0% of all  mkl_blas_avx2_d_generic_fullacopybcopy
 
-libmkl_intel_lp64.so.2: 3 samples (0.1% of all)  top functions:
-   33.3% of lib    0.0% of all  mkl_blas__dgemv
-   33.3% of lib    0.0% of all  dgemm_
-   33.3% of lib    0.0% of all  ??
+libmkl_core.so.2: 13 samples (0.5% of all)  top functions:
+   30.8% of lib    0.1% of all  mkl_lapack_dlar1v
+    7.7% of lib    0.0% of all  mkl_serv_lsame
+    7.7% of lib    0.0% of all  mkl_blas_xdgemv
+    7.7% of lib    0.0% of all  ??
+    7.7% of lib    0.0% of all  mkl_blas_dgemv
+    7.7% of lib    0.0% of all  mkl_lapack_dlasq2
+    7.7% of lib    0.0% of all  mkl_lapack_dlasq5
+    7.7% of lib    0.0% of all  mkl_blas_xdgemm
+    7.7% of lib    0.0% of all  mkl_lapack_dlarfb
+    7.7% of lib    0.0% of all  mkl_lapack_dlaneg
 
-libmkl_sequential.so.2: 1 samples (0.0% of all)  top functions:
-  100.0% of lib    0.0% of all  mkl_serv_set_xerbla_interface
+blockmodels.so: 179 samples (6.3% of all)  top functions:
+   14.0% of lib    0.9% of all  void arma::arrayops::inplace_div_base<double>(double*, double const*, unsigned int)
+    8.4% of lib    0.5% of all  arma::eGlue<arma::Mat<double>, arma::eOp<arma::Mat<double>, arma::eop_log>, arma::eglue_schur>::elem_type arma
+    7.3% of lib    0.5% of all  ??
+    6.7% of lib    0.4% of all  void arma::op_strans::apply_mat_noalias<double, arma::Mat<double> >(arma::Mat<double>&, arma::Mat<double> cons
+    5.6% of lib    0.4% of all  double arma::eop_core<arma::eop_scalar_minus_pre>::process<double>(double, double)
+    3.9% of lib    0.2% of all  void arma::op_repmat::apply_noalias<arma::Mat<double> >(arma::Mat<arma::Mat<double>::elem_type>&, arma::Mat<do
+    3.9% of lib    0.2% of all  void arma::eglue_core<arma::eglue_plus>::apply_inplace_plus<arma::Glue<arma::Glue<arma::Mat<double>, arma::Mat
+    3.4% of lib    0.2% of all  void arma::subview<double>::inplace_op<arma::op_internal_plus, arma::eOp<arma::subview_row<double>, arma::eop_
+    3.4% of lib    0.2% of all  void arma::op_find_nonfinite::apply<arma::Mat<double> >(arma::Mat<unsigned int>&, arma::mtOp<unsigned int, arm
+    3.4% of lib    0.2% of all  arma::Mat<double>::operator[](unsigned int)
+    2.8% of lib    0.2% of all  arma::subview_row<double>::operator[](unsigned int) const
+    2.8% of lib    0.2% of all  void arma::eglue_core<arma::eglue_minus>::apply<arma::Mat<double>, arma::subview_row<double>, arma::subview_ro
+    2.8% of lib    0.2% of all  std::isfinite(double)
+    2.8% of lib    0.2% of all  void arma::eop_core<arma::eop_exp>::apply<arma::Mat<double>, arma::Mat<double> >(arma::Mat<double>&, arma::eOp
+    2.8% of lib    0.2% of all  void boundaries<arma::Mat<double> >(arma::Mat<double>&, double, double)
+    2.8% of lib    0.2% of all  double arma::op_max::direct_max<double>(double const*, unsigned int)
+    2.8% of lib    0.2% of all  double arma::eop_core<arma::eop_scalar_times>::process<double>(double, double)
+    2.8% of lib    0.2% of all  void arma::eglue_core<arma::eglue_schur>::apply<arma::Mat<double>, arma::eOp<arma::Mat<double>, arma::eop_scal
+
+libmkl_intel_lp64.so.2: 2 samples (0.1% of all)  top functions:
+   50.0% of lib    0.0% of all  ??
+   50.0% of lib    0.0% of all  dgemm_
+
+libmkl_sequential.so.2: 2 samples (0.1% of all)  top functions:
+  100.0% of lib    0.1% of all  ??

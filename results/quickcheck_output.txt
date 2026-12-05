@@ -1,34 +1,39 @@
 ================================================================================
  nwcommands replication archive: QUICK SETUP CHECK (not the benchmark).
- One small fit per family in both programs, one repeat, default settings; times
- are those of a single fit call and are NOT the benchmark. Working dir: /tmp/quickcheck.fvjTQi
-   nwcommands: v3.39.0
-   nwergm: v1.16.1
-   nwsaom: v1.9.2
-   nwdynam: v1.11.2
-   nwlsm: v1.0.6
-   nwsbm: v1.1.0
+ One small fit in six families in both programs, one repeat, default settings; times
+ are those of a single fit call and are NOT the benchmark. Working dir: (a temporary folder)
+   nwcommands: v3.43.2
+   nwergm: v1.17.1
+   nwsaom: v1.10.2
+   nwdynam: v1.11.3
+   nwlsm: v1.0.8
+   nwsbm: v1.1.2
+   nwrem: v1.7.3
 ================================================================================
 family             programs             coef             estimate A   estimate B  diff (SE)  secs A  secs B  tolerance  result
 ------------------------------------------------------------------------------------------------------------------------------
-ERGM Lazega        ergm / nwergm        edges               -4.6508      -4.6665      0.090 11.2220  3.1390
+ERGM Lazega        ergm / nwergm        edges               -4.6508      -4.6665      0.090 13.7810  3.3300
                                         mutual               1.0350       1.0276      0.056                
                                         nodematch.offi       1.0065       1.0083      0.023                
                                         nodematch.prac       0.7617       0.7528      0.113                
                                         nodeofactor.st       0.8211       0.8137      0.085                
                                         nodeifactor.st       0.4006       0.3929      0.084                
                                         gwesp.OTP.fixe       0.5558       0.5697      0.133                  max 0.133 <= 0.5  PASS
-SAOM Glasgow w1-2  RSiena / nwsaom      rate1                5.4405       5.5524      0.133  1.5440  0.4090
+SAOM Glasgow w1-2  RSiena / nwsaom      rate1                5.4405       5.5524      0.133  1.3680  0.3540
                                         outdegree           -2.2525      -2.2641      0.094                
                                         reciprocity          2.4698       2.5088      0.159                  max 0.159 <= 0.5  PASS
-DyNAM 200 ev.      goldfish / nwdynam   inertia              0.9838       0.9838      0.000  0.2720  0.0400
+DyNAM 200 ev.      goldfish / nwdynam   inertia              0.9838       0.9838      0.000  0.2050  0.0240
                                         recip                0.8735       0.8735      0.000                
                                         indeg                0.0528       0.0528      0.000                  max 0.000 <= 0.01  PASS
-LSM 50 actors      latentnet / nwlsm    intercept            1.1054       1.1513        n/a  4.0530  0.8370  |diff| 0.05 <= 1  PASS
-SBM 50 actors      sbm / nwsbm          blocks Q                  3            3        n/a  0.1130  0.0340  Q equal  PASS
+LSM 50 actors      latentnet / nwlsm    intercept            1.1170       1.1513        n/a  3.6900  1.1210  |diff| 0.03 <= 1  PASS
+SBM 50 actors      sbm / nwsbm          blocks Q                  3            3        n/a  0.1120  0.0170  Q equal  PASS
                                         ICL                -457.478     -457.479        n/a                  |diff| 0.000 <= 1
+REM 200 ev.        remverse / nwrem     NODSnd               4.8077       4.8080      0.000  0.0700  0.0070
+                                        NIDRec               4.6623       4.6625      0.000                  max 0.000 <= 0.1  PASS
+REM 200 ev.        relevent / nwrem     NIDRec               4.6625       4.6625      0.000  0.1990  0.0070
+                                        NODSnd               4.8080       4.8080      0.000                  max 0.000 <= 0.1  PASS
 
-versions: ergm.r: ergm 4.12.0 samplesize 739 burnin 32768 interval 1024; ergm.stata: nwergm 1.16.1 stata 19.5 samplesize 839 N 4970; saom.r: 1.6.14; saom.stata: 1.9.2 engine native stata 19.5; dynam.r: goldfish 1.6.12 engine default_c preprocess_only_secs 0.260; dynam.stata: nwdynam 1.11.2 stata 19.5; lsm.r: latentnet 2.12.0 ergm 4.12.0; lsm.stata: nwlsm 1.0.6 stata 19.5 threads 1 N 1225; sbm.r: sbm 1.0.0; sbm.stata: nwsbm  stata 19.5
+versions: ergm.r: ergm 4.12.0 samplesize 739 burnin 32768 interval 1024; ergm.stata: nwergm 1.17.1 stata 19.5 samplesize 839 N 4970; saom.r: 1.6.14; saom.stata: 1.10.2 engine native stata 19.5; dynam.r: goldfish 1.6.12 engine default_c preprocess_only_secs 0.204; dynam.stata: nwdynam 1.11.3 stata 19.5; lsm.r: latentnet 2.12.0 ergm 4.12.0; lsm.stata: nwlsm 1.0.8 stata 19.5 threads 1 N 1225; sbm.r: sbm 1.0.0; sbm.stata: nwsbm  stata 19.5; remverse.r: remify 4.1.0 remstats 4.1.0 remstimate 3.1.0; remverse.stata: nwrem 1.7.3 stata 19.5; rem.r: relevent 1.2.1 hessian TRUE fields par,value,counts,convergence,message,hessian,coef,n,m,ordinal,conditioned.obs,residual.deviance,model.deviance,df.model,null.deviance,df.null,effects,AIC,AICC,BIC,cov,compute.time; rem.stata: nwrem 1.7.3 stata 19.5
 This is a setup check, not the benchmark: one repeat, one seed, loose tolerances (Monte Carlo and optimiser noise); the times are those of the fit call alone (after a warm-up fit), one repeat.
 QUICKCHECK PASS
-wall-clock of the check: 55 s (setup check, not a benchmark)
+wall-clock of the check: 62 s (setup check, not a benchmark)

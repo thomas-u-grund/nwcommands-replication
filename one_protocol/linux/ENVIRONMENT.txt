@@ -1,0 +1,8 @@
+Environment record, one-protocol rerun (Linux)
+CPU: 12th Gen Intel(R) Core(TM) i7-12700K, 12 cores / 20 threads, RAM 125 GB
+OS: Linux 6.5.0-21-generic
+Stata: StataNow 19.5 MP
+R: R version 4.6.0 (2026-04-24) -- "Because it was There"
+Python: Python 3.11.4
+Releases: nwcommands v3.43.2 (cf50020), nwergm v1.17.1 (decb68b), nwsaom v1.10.2 (f33260a), nwdynam v1.11.3 (84b7e32), nwlsm v1.0.8 (6e72668), nwsbm v1.1.2 (7011f36), nwrem v1.7.3 (b78138e), nwalaam v1.4.2 (c4faec3); ALAAMEE 23b80aa
+References: ergm 4.12.0, RSiena 1.6.14, goldfish 1.6.12, latentnet 2.12.0, sbm 1.0.0, blockmodels 1.2.1, relevent 1.2.1, R reference BLAS, numpy 1.24.3

@@ -1,0 +1,6 @@
+pkg,cell,group,rank,impl,rep,status,load1,n_other,wall,secs,converged,iters,ll,names,ests,ses,info,start
+alaam,K1_ee30,alaam,0,nwalaam_ee30,1,ok,3.02,1,43.09,40.6570,1,,,density	activity	contagion,-.04039711654	-.7402480532	1.519950383,1.051777299	.2719195375	.3858774926,nwalaam 1.4.2 stata 19.5 method ee,2026-12-04 09:12:26
+alaam,K1_ee30,alaam,0,nwalaam_ee30,2,ok,3.01,1,43.05,40.6290,1,,,density	activity	contagion,-.04922423599	-.7410760781	1.524579824,1.020316824	.250785532	.3633406498,nwalaam 1.4.2 stata 19.5 method ee,2026-12-04 09:13:09
+alaam,K1_ee30,alaam,0,nwalaam_ee30,3,ok,3.1,1,43.13,40.7000,1,,,density	activity	contagion,-.04529245432	-.7373928023	1.516062358,.9929010018	.2544208215	.3562115501,nwalaam 1.4.2 stata 19.5 method ee,2026-12-04 09:13:52
+alaam,K1_ee30,alaam,0,nwalaam_ee30,4,ok,3.05,1,43.10,40.6460,1,,,density	activity	contagion,-.03966149055	-.7425628808	1.522501793,1.06894897	.2573567047	.3624805174,nwalaam 1.4.2 stata 19.5 method ee,2026-12-04 09:14:35
+alaam,K1_ee30,alaam,0,nwalaam_ee30,5,ok,3.1,1,43.04,40.5820,1,,,density	activity	contagion,-.04309494265	-.7425261791	1.525104404,.9913045179	.2721272207	.3967239731,nwalaam 1.4.2 stata 19.5 method ee,2026-12-04 09:15:18

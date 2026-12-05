@@ -1,0 +1,45 @@
+MEM after warm-up                VmRSS       83 MB  VmHWM       83 MB
+MEM after reading data           VmRSS       83 MB  VmHWM       83 MB
+TIME remify                           0.014 s
+MEM after remify                 VmRSS       84 MB  VmHWM       84 MB
+TIME remstats                         7.444 s
+MEM after remstats               VmRSS     4631 MB  VmHWM     7652 MB
+STATS array dims 20000 x 9900 x 2  size 3021 MB (double)
+TIME remstimate setup (.remstimate_cpp_setup)     0.002 s
+MEM after setup                  VmRSS     3121 MB  VmHWM     7652 MB
+TIME aperm(stats, c(2,3,1))           6.252 s
+MEM after aperm copy             VmRSS     6142 MB  VmHWM     9163 MB
+TIME trust (whole optimisation)     111.556 s
+MEM after trust                  VmRSS     6162 MB  VmHWM     9163 MB
+TRUST iterations 58  converged TRUE  objective calls (value+gradient+Hessian) 60  total in remDerivatives 111.547 s (100.0% of trust)  mean per call 1.859 s  min 1.709 max 1.872 s
+TRUST time outside the objective (R code of trust, the 'trust' solver) 0.009 s
+TRUST per-call seconds (first 5): 1.709 1.863 1.859 1.859 1.866 
+TIME remstimate (as in the benchmark)   120.268 s
+MEM after remstimate             VmRSS    10694 MB  VmHWM    10694 MB
+CHECK loglik reproduced -176520.71283994 vs remstimate -176520.71283994 ; iterations 58 vs 58
+RPROF remify total 0.02 s; by.total (top):
+              total.time total.pct self.time self.pct
+"system.time"       0.02       100      0.00        0
+"tm"                0.02       100      0.00        0
+"gc"                0.01        50      0.01       50
+"remifyCpp2"        0.01        50      0.01       50
+"remify"            0.01        50      0.00        0
+RPROF remify by.self (top):
+             self.time self.pct total.time total.pct
+"gc"              0.01       50       0.01        50
+"remifyCpp2"      0.01       50       0.01        50
+RPROF remstats total 7.35 s; by.total (top):
+                    total.time total.pct self.time self.pct
+"system.time"             7.35    100.00      0.00     0.00
+"tm"                      7.35    100.00      0.00     0.00
+"remstats"                7.34     99.86      0.00     0.00
+"tomstats"                7.34     99.86      0.00     0.00
+"tomstats0"               7.34     99.86      0.00     0.00
+"compute_stats_tie"       5.03     68.44      5.03    68.44
+"calculate_inertia"       2.31     31.43      2.31    31.43
+"gc"                      0.01      0.14      0.01     0.14
+RPROF remstats by.self (top):
+                    self.time self.pct total.time total.pct
+"compute_stats_tie"      5.03    68.44       5.03     68.44
+"calculate_inertia"      2.31    31.43       2.31     31.43
+"gc"                     0.01     0.14       0.01      0.14

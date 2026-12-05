@@ -1,0 +1,9 @@
+secs	12.489
+est_secs	12.487492561340332
+sa_runs	1
+seed	3
+converged	1
+names	density	contagion	sender	receiver	ego(age_c)
+ests	-0.655	0.303	-0.199	-0.026	-0.032
+ses	0.836	0.043	0.080	0.088	0.029
+tratios	-0.072	-0.072	-0.070	-0.076	-0.024

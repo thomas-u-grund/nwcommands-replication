@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{array,booktabs,longtable,xspace}
+\usepackage{graphicx,float,color}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcommand{\pkg}[1]{\textit{#1}}
+\newcommand{\proglang}[1]{\textsf{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\TODO}[1]{\textbf{[#1]}}
+\newcommand{\nwc}{\pkg{nwcommands}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\title{Coverage of terms, effects and options\\ \large Supporting document of the replication archive}
+\author{Thomas U.\ Grund}
+\date{}
+\begin{document}
+\sloppy
+\maketitle
+\noindent This document gives the detail behind the table of the paper on the scope of the packages: the scope by package, the \pkg{ergm} terms and \pkg{RSiena} effects that are and are not implemented, and the checks of effects and options.
+
+\section{Scope by package}
+The versions are those of the releases used in the paper. The inventories of terms and effects shipped with \pkg{nwergm} 1.17.1 and \pkg{nwsaom} 1.10.2, from which the counts come, are unchanged from those of the releases for which I first counted them.
+{\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{L{2.0cm}L{4.6cm}L{7.4cm}}
+\toprule
+Package & Scope of the \proglang{R} reference & Implemented\\
+\midrule
+\endfirsthead
+\toprule
+Package & Scope of the \proglang{R} reference & Implemented\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\caption{Scope of the \proglang{R} references and of the \proglang{Stata} packages, with the versions that were compared. The core package \pkg{nwcommands} was at version 3.43.2, \proglang{Stata} in the benchmarks at 19.5 (MP) and \proglang{R} at 4.6.0. Counts from the documentation of the \proglang{R} packages and the inventories of the \proglang{Stata} packages; for \pkg{nwrem} and \pkg{nwalaam} the scope is described and not counted. The percentages are shares of effect names or terms, not of what applied models use.}\label{s:coverage}\\
+\endlastfoot
+\pkg{nwergm} 1.17.1 & 139 terms of \pkg{ergm} 4.12.0 & 123 of the 139 terms as in \pkg{ergm} (88\%) and two in part (90\% counting these); maximum pseudolikelihood, Monte Carlo maximum likelihood and Bayesian estimation; sample-space constraints and missing data; simulation; goodness of fit; directed, undirected and two-mode networks\\[6pt]
+\pkg{nwlsm} 1.0.8 & \pkg{latentnet} 2.12.0: four tie families (Bernoulli, binomial, Poisson, normal), distance or bilinear latent space, latent clusters, random sender, receiver and sociality effects, any \pkg{ergm} term as fixed effect, posterior-mode and maximum likelihood fits & the four families, both latent terms in one to ten dimensions, two to six clusters, the three random effects, edge covariates and absolute node differences; a latent space model for social influence that \pkg{latentnet} does not have\\[6pt]
+\pkg{nwsbm} 1.1.2 & \pkg{sbm} 1.0.0 and \pkg{blockmodels} 1.2.1: Bernoulli, Poisson and Gaussian block models for one-mode, two-mode, multiplex and multipartite networks, with covariates & the same three tie models for one-mode and two-mode networks, dyadic and node-difference covariates, degree correction (Poisson), selection of the number of blocks by the ICL of \pkg{blockmodels} or the exact ICL\\[6pt]
+\pkg{nwalaam} 1.4.2 & ALAAMEE (\proglang{Python}, commit 23b80aa): autologistic actor attribute models for undirected, directed and two-mode networks, estimated by equilibrium expectation or stochastic approximation & undirected, directed and two-mode networks; density, activity, contagion in several forms, stars, triangles, geometrically weighted effects, four-cycles and covariates; stochastic approximation (the default), the equilibrium-expectation update of ALAAMEE and pseudo-likelihood; three samplers; simulation, goodness of fit and convergence diagnostics; the change statistics agree with those of ALAAMEE to rounding error on random networks\\[6pt]
+\pkg{nwsaom} 1.10.2 & the effects table of \pkg{RSiena} 1.6.14: 457 distinct effect names (824 rows in one data configuration; the effects differ by variable type and context) & at least one variant of 418 of the 457 effect names (91\%), and every variant of 339 of them (74\%; without \code{WXZX}, see Section~\ref{sec:wxzx}); undirected and two-mode networks, several behaviours, conditional and unconditional estimation, maximum likelihood and Bayesian estimation, several groups with meta-analysis, goodness of fit\\[6pt]
+\pkg{nwdynam} 1.11.3 & the 23 effects of the effects catalogue of \pkg{goldfish} 1.6.12; models DyNAM, DyNAMi and REM with choice, rate and choice-coordination sub-models & all 23 effects (100\%), with windowed and weighted variants; DyNAM with the choice, rate and choice-coordination sub-models\\[6pt]
+\pkg{nwrem} 1.7.3 & \pkg{relevent} 1.2-1 (\code{rem.dyad}): ordinal and waiting-time likelihood; maximum likelihood, posterior mode and two simulation-based methods; sampled risk sets; degree, inertia, recency, triadic, shared-partner, covariate and fixed effects and participation shifts & the two likelihoods, maximum likelihood and posterior mode, restricted risk sets with entry and exit, and the effects named, with the definitions of \pkg{relevent} (except the shared out-partner statistic, which \pkg{relevent} computes asymmetrically); not the simulation-based estimation, sampled risk sets, simulation, residuals or time-varying covariates; \code{estat} commands for the rank of observed events, and for actors and time\\[6pt]
+\end{longtable}
+}
+
+\section{ERGM terms: \pkg{nwergm} 1.17.1 and \pkg{ergm} 4.12.0}
+The inventory shipped with the package lists the 139 terms of \pkg{ergm}.
+\input{../paper/tables/supp_ergm.tex}
+\section{SAOM effects: \pkg{nwsaom} 1.10.2 and \pkg{RSiena}}
+The effects listing of \pkg{RSiena} 1.6.14 has 824 rows, which carry 457 distinct effect names, because the same name recurs for different variable types and contexts; Table~\ref{s:coverage} counts names and gives the split by variant.
+The inventory of \pkg{nwsaom} lists 456 of these names.
+\label{sec:wxzx}The 457th, \code{WXZX} (the closure of paths $i \to h \to k \to j$ by the tie $i \to j$, defined with two matrices), is not in the inventory, which was made with \pkg{RSiena} 1.6.6, and is therefore listed separately from the counts (with it, the counts would be 419 and 340).
+The package implements it as the dyadic-covariate term \code{dyadx(wxzx:W:Z)}, and its statistic agrees with that of \pkg{RSiena} 1.6.14 in a two-mode and in a one-mode network; I did not compare estimates.
+
+The lists below are built from the inventory shipped with the package, which covers the 456 names of \pkg{RSiena} 1.6.6.
+\input{../paper/tables/supp_saom.tex}
+\section{Checks of effects and options}
+The counts say which features are implemented; the benchmarks of the paper use only some of them.
+A matched effect name also does not mean that every model or sub-model of the reference is covered: \pkg{nwdynam} has the effects of \pkg{goldfish} but not all of its models.
+For estimates I checked the effects of \pkg{nwsaom} and the options of the other packages.
+These checks were repeated with the releases of Table~\ref{s:coverage} (Linux with \proglang{Stata} 19.5; some follow-up runs on the Mac with \proglang{Stata} 17), against the results of \pkg{RSiena} 1.6.14 from an earlier run.
+Of the 84 effects that the inventory lists as implemented and that need no covariate, all 84 produced estimates in both programs on the three-wave Glasgow data of 50 pupils, with the parameters noted below, and for 83 the median estimates over three seeds differ by at most half a standard error of \pkg{RSiena}.
+For two effects, \code{avDeg} and \code{outTrunc2}, no fit of either program met the convergence criterion, so that their agreement should be read with caution.
+The exception, the popularity of isolates, is not identified on these data: only one tie in the two later waves counts towards it, in both programs the simulations fit about equally well for all strongly negative values, and the estimates of each program vary widely between seeds.
+Where such ties are more common, the programs agree: on two simulated data sets with 100 actors, three waves, and 23 and 15 such ties in the two later waves, their median estimates over three seeds differ by 0.11 and 0.06 standard errors of \pkg{RSiena}; on a third simulated data set, both programs failed (this follow-up on simulated data was run with an earlier release and not repeated).
+The effects \code{avDeg} and \code{outMore\_ego} are included with parameter~2, and \code{primCompress} with parameter~5.
+At \pkg{RSiena}'s default parameter of zero for \code{outMore\_ego}, neither program returns standard errors; at its default of~10 for \code{primCompress}, both programs fail, because no value within their limit of~50 reproduces the observed statistic.
+For \pkg{nwdynam}, \pkg{nwlsm} and \pkg{nwsbm} I ran the options of Table~\ref{s:coverage} on small examples (22, 19 and 10 runs); all of these ran. One further call of \pkg{nwdynam}, for the choice-coordination sub-model, was rejected by the command.
+
+\end{document}

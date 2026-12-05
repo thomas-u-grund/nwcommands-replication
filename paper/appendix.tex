@@ -1,0 +1,361 @@
+\RequirePackage{xr-hyper}
+\documentclass[article,nojss]{jss}
+\usepackage{booktabs,graphicx}
+% package names in italics (not bold)
+\renewcommand{\pkg}[1]{\textit{#1}}
+\newcommand{\TODO}[1]{\textbf{[#1]}}
+\newcommand{\nwc}{\pkg{nwcommands}}
+
+\author{Thomas U.\ Grund\\RWTH Aachen University}
+\Plainauthor{Thomas U. Grund}
+\title{Online Appendix to ``Fitting Statistical Network Models in \proglang{Stata} with \pkg{nwcommands}''}
+\Plaintitle{Online Appendix: Fitting Statistical Network Models in Stata with nwcommands}
+\Shorttitle{Online Appendix}
+\Abstract{This appendix gives the diagnostics of the worked example of the article (\ref{app:gof}), the coverage of the packages (\ref{app:coverage}), the specification of the benchmark models (\ref{app:tables}), the results of the single cells (\ref{app:cells}) and the division of the fit times (\ref{app:where}). Section, table and figure numbers without a letter refer to the article.}
+\Keywords{network models, benchmarking, \proglang{Stata}}
+\Plainkeywords{network models, benchmarking, Stata}
+\Address{}
+\usepackage{float,array,longtable,needspace,color,placeins}
+\raggedbottom
+\renewcommand{\topfraction}{0.85}\renewcommand{\bottomfraction}{0.7}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\usepackage{pdflscape}
+\externaldocument{main}
+\begin{document}
+\appendix
+\counterwithin{table}{section}\counterwithin{figure}{section}
+
+\begin{landscape}
+\section{Goodness of fit of the worked example} \label{app:gof}
+Figure~\ref{fig:gof} is the comparison of the Lazega advice network with networks simulated from the fitted model, discussed with the example in the article.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.73\textheight,keepaspectratio]{figures/fig_gof_nwergm.pdf}
+\caption{Goodness of fit of the Lazega example, as drawn by \pkg{nwergm}: the observed network (line with circles) against 100 networks simulated from the fitted model (boxes and whiskers; diamonds: medians). Panels: proportions of lawyers by out-degree and in-degree, of ties by the number of shared partners and of ordered pairs by geodesic distance (NR: not reachable).}
+\label{fig:gof}
+\end{figure}
+\end{landscape}
+
+\section{Coverage of the packages} \label{app:coverage}
+\begingroup\sloppy\emergencystretch=4em
+This appendix gives the detail behind the table of the article on the scope of the packages.
+\subsection*{Scope by package}
+The versions are those of the releases used in the paper. The inventories of terms and effects shipped with \pkg{nwergm} 1.17.1 and \pkg{nwsaom} 1.10.2, from which the counts come, are unchanged from those of the releases for which I first counted them.
+{\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{L{2.0cm}L{4.6cm}L{7.4cm}}
+\toprule
+Package & Scope of the \proglang{R} reference & Implemented\\
+\midrule
+\endfirsthead
+\toprule
+Package & Scope of the \proglang{R} reference & Implemented\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\caption{Scope of the \proglang{R} references and of the \proglang{Stata} packages, with the versions that were compared. The core package \pkg{nwcommands} was at version 3.43.2, \proglang{Stata} in the benchmarks at 19.5 (MP) and \proglang{R} at 4.6.0. Counts from the documentation of the \proglang{R} packages and the inventories of the \proglang{Stata} packages; for \pkg{nwrem} and \pkg{nwalaam} the scope is described and not counted. The percentages are shares of effect names or terms, not of what applied models use.}\label{s:coverage}\\
+\endlastfoot
+\pkg{nwergm} 1.17.1 & 139 terms of \pkg{ergm} 4.12.0 & 123 of the 139 terms as in \pkg{ergm} (88\%) and two in part (90\% counting these); maximum pseudolikelihood, Monte Carlo maximum likelihood and Bayesian estimation; sample-space constraints and missing data; simulation; goodness of fit; directed, undirected and two-mode networks\\[6pt]
+\pkg{nwlsm} 1.0.8 & \pkg{latentnet} 2.12.0: four tie families (Bernoulli, binomial, Poisson, normal), distance or bilinear latent space, latent clusters, random sender, receiver and sociality effects, any \pkg{ergm} term as fixed effect, posterior-mode and maximum likelihood fits & the four families, both latent terms in one to ten dimensions, two to six clusters, the three random effects, edge covariates and absolute node differences; a latent space model for social influence that \pkg{latentnet} does not have\\[6pt]
+\pkg{nwsbm} 1.1.2 & \pkg{sbm} 1.0.0 and \pkg{blockmodels} 1.2.1: Bernoulli, Poisson and Gaussian block models for one-mode, two-mode, multiplex and multipartite networks, with covariates & the same three tie models for one-mode and two-mode networks, dyadic and node-difference covariates, degree correction (Poisson), selection of the number of blocks by the ICL of \pkg{blockmodels} or the exact ICL\\[6pt]
+\pkg{nwalaam} 1.4.2 & ALAAMEE (\proglang{Python}, commit 23b80aa): autologistic actor attribute models for undirected, directed and two-mode networks, estimated by equilibrium expectation or stochastic approximation & undirected, directed and two-mode networks; density, activity, contagion in several forms, stars, triangles, geometrically weighted effects, four-cycles and covariates; stochastic approximation (the default), the equilibrium-expectation update of ALAAMEE and pseudo-likelihood; three samplers; simulation, goodness of fit and convergence diagnostics; the change statistics agree with those of ALAAMEE to rounding error on random networks\\[6pt]
+\pkg{nwsaom} 1.10.2 & the effects table of \pkg{RSiena} 1.6.14: 457 distinct effect names (824 rows in one data configuration; the effects differ by variable type and context) & at least one variant of 418 of the 457 effect names (91\%), and every variant of 339 of them (74\%; without \code{WXZX}, see below); undirected and two-mode networks, several behaviours, conditional and unconditional estimation, maximum likelihood and Bayesian estimation, several groups with meta-analysis, goodness of fit\\[6pt]
+\pkg{nwdynam} 1.11.3 & the 23 effects of the effects catalogue of \pkg{goldfish} 1.6.12; models DyNAM, DyNAMi and REM with choice, rate and choice-coordination sub-models & all 23 effects (100\%), with windowed and weighted variants; DyNAM with the choice, rate and choice-coordination sub-models\\[6pt]
+\pkg{nwrem} 1.7.3 & \pkg{relevent} 1.2-1 (\code{rem.dyad}): ordinal and waiting-time likelihood; maximum likelihood, posterior mode and two simulation-based methods; sampled risk sets; degree, inertia, recency, triadic, shared-partner, covariate and fixed effects and participation shifts & the two likelihoods, maximum likelihood and posterior mode, restricted risk sets with entry and exit, and the effects named, with the definitions of \pkg{relevent} (except the shared out-partner statistic, which \pkg{relevent} computes asymmetrically); not the simulation-based estimation, sampled risk sets, simulation, residuals or time-varying covariates; \code{estat} commands for the rank of observed events, and for actors and time\\[6pt]
+\end{longtable}
+}
+
+\subsection*{ERGM terms: \pkg{nwergm} 1.17.1 and \pkg{ergm} 4.12.0}
+The inventory shipped with the package lists the 139 terms of \pkg{ergm}.
+\input{../paper/tables/supp_ergm.tex}
+\subsection*{SAOM effects: \pkg{nwsaom} 1.10.2 and \pkg{RSiena}}
+The effects listing of \pkg{RSiena} 1.6.14 has 824 rows, which carry 457 distinct effect names, because the same name recurs for different variable types and contexts; Table~\ref{s:coverage} counts names and gives the split by variant.
+The inventory of \pkg{nwsaom} lists 456 of these names.
+The 457th, \code{WXZX} (the closure of paths $i \to h \to k \to j$ by the tie $i \to j$, defined with two matrices), is not in the inventory, which was made with \pkg{RSiena} 1.6.6, and is therefore listed separately from the counts (with it, the counts would be 419 and 340).
+The package implements it as the dyadic-covariate term \code{dyadx(wxzx:W:Z)}, and its statistic agrees with that of \pkg{RSiena} 1.6.14 in a two-mode and in a one-mode network; I did not compare estimates.
+
+The lists below are built from the inventory shipped with the package, which covers the 456 names of \pkg{RSiena} 1.6.6.
+\input{../paper/tables/supp_saom.tex}
+\subsection*{Checks of effects and options}
+The counts say which features are implemented, and the benchmarks use only some of them.
+A matched effect name also does not mean that every model or sub-model of the reference is covered: \pkg{nwdynam}, for example, has the effects of \pkg{goldfish} but not all of its models.
+I therefore checked further effects of \pkg{nwsaom} and options of other packages, with the releases of Table~\ref{s:coverage} (Linux with \proglang{Stata} 19.5; some follow-up runs on a Mac with \proglang{Stata} 17), against results of \pkg{RSiena} 1.6.14 from an earlier run.
+Each effect of \pkg{nwsaom} was added on its own to a model with outdegree and reciprocity for the three waves of the Glasgow data of 50 pupils.
+The check includes the 84 effects that the inventory lists as implemented and that can be specified from the friendship network alone, without covariates or further networks.
+All 84 produced estimates in both programs, with the parameters noted below, and for 83 the median estimates over three seeds differ by at most half a standard error of \pkg{RSiena}.
+For two effects, \code{avDeg} and \code{outTrunc2}, no fit of either program met the convergence criterion, so that their agreement should be read with caution.
+The exception, the popularity of isolates, is not identified on these data: only one tie in the two later waves counts towards it, in both programs the simulations fit about equally well for all strongly negative values, and the estimates of each program vary widely between seeds.
+Where such ties are more common, the programs agree: on two simulated data sets with 100 actors, three waves, and 23 and 15 such ties in the two later waves, their median estimates over three seeds differ by 0.11 and 0.06 standard errors of \pkg{RSiena}; on a third simulated data set, both programs failed (this follow-up on simulated data was run with an earlier release and not repeated).
+The effects \code{avDeg} and \code{outMore\_ego} are included with parameter~2, and \code{primCompress} with parameter~5.
+At \pkg{RSiena}'s default parameter of zero for \code{outMore\_ego}, neither program returns standard errors; at its default of~10 for \code{primCompress}, both programs fail, because no value within their limit of~50 reproduces the observed statistic.
+For \pkg{nwdynam}, \pkg{nwlsm} and \pkg{nwsbm} I ran the options of Table~\ref{s:coverage} on small examples (22, 19 and 10 runs); all of these ran. One further call of \pkg{nwdynam}, for the choice-coordination sub-model, was rejected by the command.
+\par\endgroup
+\FloatBarrier
+
+\section{Specification of the models} \label{app:tables}
+\subsection*{Exponential random graph models}
+The names are those used in the tables.
+{\small
+\renewcommand{\arraystretch}{1.1}
+\begin{table}[H]
+\centering
+\begin{tabular}{L{1.6cm}L{5.4cm}L{6.2cm}}
+\toprule
+Name & Network & Terms\\
+\midrule
+E1 & simulated, directed, 30 actors & edges, mutual\\
+E2 & simulated, directed, 100 actors, a group attribute & edges, mutual, nodematch(group)\\
+E3 & simulated, undirected, 100 actors & edges, gwesp(0.5)\\
+E4 & simulated, undirected, 500 actors, a group attribute & edges, nodematch(group), gwesp(0.5)\\
+E5 & simulated, directed, 1000 actors, a group attribute & edges, mutual, nodematch(group)\\
+E6 & simulated, undirected, sparse, 1000 actors & edges, gwesp(0.5), gwnsp(0.5)\\
+E7 & advice among the 71 lawyers of a law firm, directed & edges, mutual, nodematch(office), nodematch(practice), nodeofactor(status), nodeifactor(status), gwesp(0.5)\\
+E8 & friendships among 205 students of the Faux Mesa High school, undirected & edges, nodematch(grade), nodematch(race), gwesp(0.25)\\
+\bottomrule
+\end{tabular}
+\caption{Specification of the ERGM benchmark models E1 to E8.}\label{tab:specE}
+\end{table}
+}
+\subsection*{Stochastic actor-oriented models}
+The Glasgow data are the friendship network and the alcohol and smoking behaviour of 50 pupils, observed in three waves, that ship with \pkg{RSiena}; models for two waves use the first two, and the larger networks are built from copies of these data.
+Effects are named as in \pkg{RSiena}, and gwesp has the parameter 0.69. S21 to S26 use the unconditional method of moments.
+{\small
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{L{1.6cm}L{5.4cm}L{6.2cm}}
+\toprule
+Name & Data & Effects\\
+\midrule
+\endfirsthead
+\toprule
+Name & Data & Effects\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\caption{Specification of the SAOM benchmark models S1 to S27.}\label{tab:specS}
+\endlastfoot
+S1 & Glasgow, 2 waves & outdegree, reciprocity\\
+S2 & Glasgow, 3 waves & outdegree, reciprocity, gwesp\\
+S3 & Glasgow, 3 waves & as S2, and same smoking\\
+S4 & Glasgow, 3 waves & as S2, and in-degree popularity, out-degree activity\\
+S5 & Glasgow, 3 waves & as S2, and ego, alter and similarity effects of alcohol\\
+S6 & Glasgow, 3 waves & as S2, estimated by the unconditional method of moments\\
+S7 & Glasgow, undirected, 2 waves & degree\\
+S8 & Glasgow, undirected, 2 waves & degree, with tie changes decided jointly by two actors\\
+S9 & Glasgow and alcohol use, 3 waves & as S2, and behavioural similarity; behaviour: linear and quadratic shape, average alter\\
+S10 & Glasgow and smoking, 3 waves & as S2, and behavioural similarity; behaviour: linear and quadratic shape, average similarity\\
+S11 & Glasgow and alcohol use, 2 waves & outdegree, reciprocity, behavioural similarity; behaviour: linear shape, average alter\\
+S12--S14 & 100, 200 and 500 pupils, 3 waves & as S2\\
+S15 & 200 pupils and alcohol use, 3 waves & as S9\\
+S16 & Glasgow, 3 waves & outdegree, reciprocity, gwesp, transitive reciprocated triplets, in-degree and out-degree popularity, same smoking, ego, alter and similarity effects of alcohol\\
+S17 & Glasgow and alcohol use, 3 waves & outdegree, reciprocity, gwesp, transitive reciprocated triplets, in-degree and out-degree popularity, same smoking; behavioural similarity; behaviour as in S9\\
+S18 & Glasgow, undirected, 2 waves & degree, gwesp, same smoking, similarity of alcohol\\
+S19 & 200 pupils, 3 waves & as S16\\
+S20 & 200 pupils and alcohol use, 3 waves & as S17\\
+S21 & two-mode, 40 actors and 20 events, 3 waves & outdegree, in-degree popularity, 4-cycles\\
+S22 & two-mode, 40 actors and 30 events, 3 waves & as S21, and out-degree activity, out-isolates, anti in-isolates\\
+S23 & Glasgow and a second, random network, 3 waves & outdegree and reciprocity in both; effect of a tie in the second network on friendship\\
+S24 & the networks of S23 and smoking, 3 waves & outdegree and reciprocity in both; behaviour: linear and quadratic shape, average alter in each network\\
+S25 & as S24 & outdegree and reciprocity in both; on friendship: ego, alter and similarity effects of smoking, and closure through the second network among pupils with the same smoking; behaviour: linear and quadratic shape, average alter among friends\\
+S26 & one undirected and one directed network, 50 actors, 3 waves & degree in the first, outdegree and reciprocity in the second; effect of a tie in the second on the first\\
+S27 & Glasgow, 3 waves & outdegree, reciprocity, gwesp, transitive triplets with the same smoking, alcohol of the alter times out-degree, squared sum of ego effect and alter's alcohol\\
+\end{longtable}
+}
+\subsection*{Autologistic actor attribute models}
+The simulated networks are ring lattices with six neighbours per actor and 10\% rewired ties (150, 300, 600 and 1{,}500 ties). Their covariate was drawn with probability 0.5, and their outcome with the sampler of ALAAMEE from \code{density} $-2.5$, \code{activity} 0.10, \code{contagion} 0.50, \code{triangle1} 0.05 and a covariate effect of 0.50.
+The networks and outcomes are in the archive (\path{more_families/data_alaam}).
+{\small
+\renewcommand{\arraystretch}{1.1}
+\begin{table}[H]
+\centering
+\begin{tabular}{L{1.6cm}L{5.4cm}L{6.2cm}}
+\toprule
+Name & Network and outcome & Effects\\
+\midrule
+A1 & karate club, 34 actors, undirected; outcome faction & \code{density}, \code{activity}, \code{contagion}\\
+A2 & Lazega friendship, 71 lawyers, directed; outcome corporate law practice & \code{density}, \code{contagion}, \code{sender}, \code{receiver}, effect of age (centred)\\
+A3 & Glasgow, first wave, 50 pupils, directed; outcome smoking (above the lowest category) & \code{density}, \code{contagion}, \code{sender}, \code{receiver}, effect of alcohol use (centred)\\
+A4--A7 & simulated, undirected, 50, 100, 200 and 500 actors; binary covariate & \code{density}, \code{activity}, \code{contagion}, \code{triangle1}, effect of the covariate\\
+\bottomrule
+\end{tabular}
+\caption{Specification of the ALAAM benchmark models A1 to A7.}\label{tab:specA}
+\end{table}
+}
+\subsection*{Dynamic network actor models}
+Each effect set is fitted to simulated event logs of six sizes (events and actors: 200 and 20; 1{,}000 and 30; 5{,}000 and 20; 5{,}000 and 50; 5{,}000 and 100; 20{,}000 and 100), which gives 30 cells. The actors have a group and a numeric covariate.
+{\small
+\renewcommand{\arraystretch}{1.1}
+\begin{table}[H]
+\centering
+\begin{tabular}{L{1.6cm}L{5.4cm}L{6.2cm}}
+\toprule
+Name & Sub-model & Effects\\
+\midrule
+D1 & choice & repetition of earlier events, reciprocity, in-degree\\
+D2 & choice & as D1, and same group\\
+D3 & choice & repetition, transitivity\\
+D4 & rate & intercept, in-degree, out-degree\\
+D5 & rate & as D4, and an actor covariate\\
+\bottomrule
+\end{tabular}
+\caption{Specification of the DyNAM effect sets D1 to D5.}\label{tab:specD}
+\end{table}
+}
+\subsection*{Latent space models}
+The networks were drawn with $\mathrm{logit}\, p_{ij} = 1 - d_{ij}$ and positions from a bivariate normal distribution. Both programs retain 1{,}000 draws after a burn-in of 2{,}000, with a thinning of 10.
+{\small
+\renewcommand{\arraystretch}{1.1}
+\begin{table}[H]
+\centering
+\begin{tabular}{L{1.6cm}L{5.4cm}L{6.2cm}}
+\toprule
+Name & Network & Model\\
+\midrule
+L1 & simulated, undirected, 50 actors & distance model, two latent dimensions\\
+L2 & simulated, undirected, 100 actors & distance model, two latent dimensions\\
+L3 & simulated, undirected, 200 actors & distance model, two latent dimensions\\
+\bottomrule
+\end{tabular}
+\caption{Specification of the latent space benchmark models L1 to L3.}\label{tab:specL}
+\end{table}
+}
+\subsection*{Relational event models}
+The 30 cells combine the five sets of effects of Table~\ref{tab:specR} with six sizes of the event sequence (events and actors: 200 and 20; 1{,}000 and 30; 5{,}000 and 20; 5{,}000 and 50; 5{,}000 and 100; 20{,}000 and 100).
+In the simulation, each event repeats an earlier pair with probability 0.2, reverses an earlier pair with probability 0.1 and otherwise draws sender and receiver with actor-specific weights, which depend on two of the three standard normal covariates; every actor appears at least once.
+The event sequences and the script that generates them are in the archive (\path{more_families/data/rem}, \path{more_families/scripts/gen_rem_all.R}; the script reproduces the event files byte for byte and the covariate files to $10^{-14}$).
+All programs fit the ordinal likelihood by maximum likelihood; \pkg{relevent} 1.2.1 with \code{hessian = TRUE} and \code{FALSE}, \pkg{remstimate} 3.1.0 with its default settings. The matching of the effects of \pkg{remverse} is documented in \path{more_families/remverse}.
+{\small
+\renewcommand{\arraystretch}{1.1}
+\begin{table}[H]
+\centering
+\begin{tabular}{L{1.6cm}L{12.0cm}}
+\toprule
+Name & Effects\\
+\midrule
+R1 & \code{nodsnd}, \code{nidrec}\\
+R2 & as R1, and \code{nidsnd}, \code{nodrec}\\
+R3 & as R2, and \code{frpsndsnd}, \code{frrecsnd}\\
+R4 & \code{nodsnd}, \code{nidrec}, \code{rsndsnd}, \code{rrecsnd}\\
+R5 & as R1, and \code{covsnd}, \code{covrec}, \code{covint}\\
+\bottomrule
+\end{tabular}
+\caption{Specification of the REM effect sets R1 to R5; names as in \pkg{relevent}.}\label{tab:specR}
+\end{table}
+}
+\subsection*{Stochastic block models}
+The networks have three planted blocks of nearly equal size, with a density of 0.30 within and 0.04 between blocks. All programs search up to a limit of five blocks (\code{maxblocks(5)} in \pkg{nwsbm}).
+{\small
+\renewcommand{\arraystretch}{1.1}
+\begin{table}[H]
+\centering
+\begin{tabular}{L{1.6cm}L{5.4cm}L{6.2cm}}
+\toprule
+Name & Network & Model\\
+\midrule
+B1 & simulated, undirected, 50 actors & Bernoulli block model\\
+B2 & simulated, undirected, 100 actors & Bernoulli block model\\
+B3 & simulated, undirected, 200 actors & Bernoulli block model\\
+B4 & simulated, undirected, 300 actors & Bernoulli block model\\
+\bottomrule
+\end{tabular}
+\caption{Specification of the block model benchmarks B1 to B4.}\label{tab:specB}
+\end{table}
+}
+\FloatBarrier
+\section{Results of the single cells} \label{app:cells}
+The tables have the layout and definitions of the overview: times in seconds, the time ratio (reference program divided by \proglang{Stata}), the largest difference between mean estimates in standard errors (SE) of the reference program and the fits that converged or completed.
+The numbers of the text that summarise these cells come from the same files; the cells of the block models are in Table~\ref*{tab:sbm}.
+\begin{table}[H]
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/ergm.tex}}}
+\caption{ERGMs, \pkg{nwergm} against \pkg{ergm}: median time of five fits with default settings; last column: time ratio with the log-likelihood evaluation switched off in both programs.}
+\label{tab:ergm}
+\end{table}
+\begin{table}[H]
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/saom.tex}}}
+\caption{SAOMs, \pkg{nwsaom} against \pkg{RSiena}, all 27 models: median time of five fits; estimate differences over the converged fits. $^{\dagger}$Only one of the five \pkg{RSiena} fits converged.}
+\label{tab:saomall}
+\end{table}
+\begin{table}[H]
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/alaam.tex}}}
+\caption{ALAAMs, \pkg{nwalaam} against ALAAMEE: median time over five seeds. For equilibrium expectation, the standard errors are those of the \proglang{R} script of ALAAMEE, there is no common convergence criterion, and the last column gives the time of \pkg{nwalaam} with its default 30 runs. A1: SA of ALAAMEE gave estimates in one of five seeds, so that the difference is from one fit, and its time is the median of all five.}
+\label{tab:alaam}
+\end{table}
+\subsection*{ALAAMs: equilibrium expectation}
+\label{s:ee}
+For the standard errors of EE, ALAAMEE uses an \proglang{R} script (\proglang{R} 4.6.0, \pkg{mcmcse} 1.4-1, to which I added one line so that it compiles with the compiler of the machine), which I timed separately; it is not part of the fit time.
+\pkg{nwalaam} ran EE with 50,000 iterations on one thread, with 10 runs (the number that I used for ALAAMEE) and with 30 runs (its default).
+ALAAMEE ran EE with 50,000 iterations and its default learning rate in 10 runs per fit, not in the 30 of its usual practice, because a fit with 10 runs already takes more than half an hour.
+With EE the largest difference is in the contagion estimate of A2, 0.43 with \pkg{nwalaam} and 0.48 with ALAAMEE, which also varies more between seeds with \pkg{nwalaam} (standard deviation 0.049 against 0.011).
+This difference is 0.28 standard errors of the \proglang{R} script of ALAAMEE and 1.05 standard errors that follow from the Fisher information of the statistics that ALAAMEE writes out; in all other models the means differ by at most 0.002 standard errors of the script.
+The standard errors of the script are 3.6 to 7.9 times larger than those from the Fisher information, and the standard errors of \pkg{nwalaam} are 0.53 to 1.21 times the latter.
+I did not find out why the script's standard errors are larger and did not change it.
+
+With 10 runs, ALAAMEE took 2{,}080 to 2{,}840 seconds and \pkg{nwalaam} 14 to 38 seconds (74 to 153 times as fast); with its default 30 runs \pkg{nwalaam} needed 41 to 114 seconds, 25 to 51 times less than ALAAMEE with 10 runs.
+SA and EE do not give the same estimates in either program (in A2 the contagion is 0.30 with SA and 0.43 to 0.48 with EE), so I compare the programs within each estimator.
+I did not run ALAAMEE with 30 EE runs, directed triangle effects, goodness of fit or other thread counts.
+\begin{table}[H]
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/dynam_all.tex}}}
+\caption{DyNAMs, all 30 cells: median time of five fits; estimate difference against the compiled engine; converged: fits that met the criterion of \pkg{goldfish}; returned: fits of \pkg{nwdynam} that ended without error.}
+\label{tab:dynamall}
+\end{table}
+\begin{table}[H]
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/lsm.tex}}}
+\caption{Latent space models: median time of five fits; intercept difference between the posterior means; ESS per second: effective sample size of the log likelihood per second.}
+\label{tab:lsm}
+\end{table}
+\begin{table}[H]
+\centering\small
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.05}\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/remverse.tex}}}
+\caption{\pkg{remverse} (\pkg{remify} 4.1.0, \pkg{remstats} 4.1.0, \pkg{remstimate} 3.1.0), \pkg{relevent} (with Hessian) and \pkg{nwrem} in all 30 cells: median time of five fits in seconds, ratio of the total time of \pkg{remverse} to that of \pkg{nwrem}, peak memory of the \pkg{remverse} process and fits that met the convergence criterion of \pkg{remstimate}.}
+\label{s:remverse}
+\end{table}
+\begin{table}[H]
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/rem_full.tex}}}
+\caption{REMs, all 30 cells: median time over the fits of a cell; estimate difference against the fits with the Hessian; timeout: no fit finished within 7200 seconds.}
+\label{tab:rem}
+\end{table}
+
+\FloatBarrier
+\section{Where the time goes} \label{app:where}
+\subsection*{The reference programs} \label{s:where}
+Figure~\ref{s:wherefig} shows, for one cell of each family, the division of the time of the reference program by operation (models as in Appendix~\ref{app:tables}).
+The basis differs between the rows and is named in each.
+The shares of \pkg{goldfish} are shares of elapsed time (preprocessing and the rest), those of \pkg{remverse} from the times of its steps and of its likelihood calls, and those of the others from profiles ( \pkg{py-spy} samples of an equilibrium-expectation run for ALAAMEE, sampling profiles elsewhere).
+For \pkg{remverse} the kernel is its compiled likelihood and the preparation the building and copying of the statistics; for ALAAMEE the kernel is the change statistics and the access to the graph.
+The bars therefore describe each program; they do not compare the rows as one measurement would, and they say nothing about the absolute times, which the tables give.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_where4.pdf}
+\caption{Share of the time of the reference program by operation, one cell of each family; the label of each row names the largest share.}
+\label{s:wherefig}
+\end{figure}
+\subsection*{The \proglang{Stata} programs} \label{s:stata}
+A different question concerns the \proglang{Stata} programs: how the time of a fit divides between the compiled plug-in and the code around it.
+Its total times were measured separately.
+A small shim loaded in front of \proglang{Stata} (\code{LD\_PRELOAD}) wraps every plug-in entry point and records the start and end of each call with the monotonic clock, and a one-line plug-in called from the benchmark script marks the start and end of the timed estimation on the same clock; no package was changed.
+The time of a fit then splits into the time before the first plug-in call (parsing the command, building the network, model and design, starting values), the time inside the plug-in, the time between calls (\proglang{Stata} and \proglang{Mata} code such as the optimiser and the updates between sampler calls) and the time after the last call (covariance, results).
+Table~\ref{tab:statadecomp} gives the shares for one or two cells of each family (median of seeds 1 to 3, one pinned core); the total times agree with those of the benchmark to within a few per cent, so the shim does not disturb the timing.
+The plug-in dominates in most cells: 79 to 87\% of the time of \pkg{nwergm}, 84 to 85\% of that of \pkg{nwsaom}, 89\% for \pkg{nwdynam} on the 20{,}000-event log, 99\% for \pkg{nwlsm}, 97\% for \pkg{nwsbm}, 94\% for \pkg{nwrem} on 20{,}000 events and 68\% on 5{,}000, and 99 to 100\% for \pkg{nwalaam}.
+What remains is mostly the time between calls (11 to 17\% for \pkg{nwergm}, which runs several sampler calls per fit, and 10 to 13\% for \pkg{nwsaom}) and, on the smaller of the two profiled \pkg{nwdynam} cells, fixed costs before and after the call (17\% and 11\% of 31 milliseconds).
+Little time passes before the first plug-in call: 0.6 to 6\% at the sizes of Figure~\ref{s:wherefig} for ERGMs, SAOMs, DyNAMs, latent space and block models, 15\% for the \pkg{nwrem} cell of 0.04 seconds, and 4\% for the \pkg{nwergm} fit that includes the MPLE; preparation that happens inside the plug-in is part of its share, and I did not separate it.
+The shares have no separate linear-algebra component: the linear algebra of the \proglang{Stata} programs happens inside the plug-in, where it is counted, or in \proglang{Mata} between the calls.
+
+\begin{table}[H]
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/stata_decomp.tex}}}
+\caption{Division of the time of one fit of the \proglang{Stata} programs between the phases around the compiled plug-in (median of three seeds), and the number of plug-in calls.}
+\label{tab:statadecomp}
+\end{table}
+
+\end{document}

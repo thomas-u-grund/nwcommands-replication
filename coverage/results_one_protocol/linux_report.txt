@@ -1,0 +1,9 @@
+Note added 5 December 2026: the Linux logs of these checks are now in coverage/results_one_protocol/linux_logs/, whatever the report below says about them.
+
+Effect and option checks repeated on Linux, 4 December 2026, StataNow 19.5 MP, nwcommands 3.43.2, nwsaom 1.10.2, nwdynam 1.11.3, nwlsm 1.0.8, nwsbm 1.1.2.
+Transcribed from the report of the Linux machine; its logs (covbench/logs) are not yet in this archive. RSiena side not rerun (RSiena 1.6.14, earlier run).
+nwsaom, 84 effects: 81 estimated in the main run, 80 of them within 0.5 RSiena SE; not within: isolatePop (-12.979 against -17.983, 4.7 SE).
+Follow-up avDeg (parameter 2): within 0.5 SE. outMore_ego and primCompress: see mac_followups.txt (the Linux comparison for outMore_ego used the RSiena run at another parameter).
+nwdynam: 23 option runs, 22 ran; submodel(choice_coordination) inertia: rc 198 (also in the earlier run).
+nwlsm: 19 option runs, 19 ran.
+nwsbm: 10 option runs, 9 ran; blocks(3) with maxblocks(4) is rejected (the two options cannot be combined); blocks(3) alone ran on the Mac.

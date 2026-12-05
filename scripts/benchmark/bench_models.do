@@ -41,6 +41,8 @@ program define _bench_data
 		clear
 		qui nwclear
 		forvalues t = 1/3 {
+			* copies on the diagonal blocks, 0 elsewhere; in Mata 0*. is ., so the missing diagonal of __g`t' must be set to 0 first
+			mata: _editmissing(__g`t', 0)
 			mata: __G = I(`k') # __g`t'
 			qui nwset, mat(__G) directed name(t`t')
 		}

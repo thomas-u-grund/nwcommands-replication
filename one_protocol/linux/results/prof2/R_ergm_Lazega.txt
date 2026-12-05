@@ -1,0 +1,56 @@
+6451 samples
+   65.3%  ergm.so
+   23.4%  libR.so
+    8.0%  libm.so.6
+    2.0%  libc.so.6
+    0.4%  libblas.so.3.10.0
+    0.3%  stats.so
+    0.2%  libdeflate.so.0
+    0.1%  libtirpc.so.3.0.0
+
+libR.so: 1509 samples (23.4% of all)  top functions:
+   16.0% of lib    3.7% of all  R_ParseString
+    9.1% of lib    2.1% of all  R_BadLongVector
+    6.4% of lib    1.5% of all  Rf_findVarInFrame3
+    6.0% of lib    1.4% of all  Rf_allocVector3
+    5.4% of lib    1.3% of all  R_makePartialMatchWarningCondition
+    4.0% of lib    0.9% of all  R_subassign3_dflt
+    3.6% of lib    0.8% of all  Rf_pmatch
+    3.3% of lib    0.8% of all  Rf_allocLang
+    3.0% of lib    0.7% of all  unif_rand
+    2.6% of lib    0.6% of all  Rf_eval
+    2.2% of lib    0.5% of all  Rf_getAttrib
+    2.0% of lib    0.5% of all  Rf_cons
+    1.7% of lib    0.4% of all  R_removeVarFromFrame
+    1.7% of lib    0.4% of all  Rf_NewEnvironment
+    1.5% of lib    0.3% of all  Rf_eval_with_gd
+    1.3% of lib    0.3% of all  R_getVar
+    1.3% of lib    0.3% of all  R_execMethod
+    1.2% of lib    0.3% of all  SETCAR
+
+ergm.so: 4210 samples (65.3% of all)  top functions:
+   24.2% of lib   15.8% of all  EdgetreeSearch
+   18.1% of lib   11.8% of all  kh_get_StrictDyadMapUInt
+   13.7% of lib    8.9% of all  EdgetreeSuccessor
+   11.6% of lib    7.6% of all  EdgetreeMinimum
+    8.1% of lib    5.3% of all  espOTP_gw_calc
+    4.2% of lib    2.7% of all  Mp_SPDyad
+    3.1% of lib    2.0% of all  u__otp_wtnet
+    2.8% of lib    1.8% of all  IncDDyadMapUInt
+    2.6% of lib    1.7% of all  kh_put_StrictDyadMapUInt
+    1.9% of lib    1.2% of all  ChangeStatsDo
+    0.9% of lib    0.6% of all  kh_getval_StrictDyadMapUInt
+    0.7% of lib    0.5% of all  c_nodematch
+    0.7% of lib    0.4% of all  AddHalfedgeToTree
+    0.7% of lib    0.4% of all  ??
+    0.6% of lib    0.4% of all  Mp_TNT
+    0.6% of lib    0.4% of all  DeleteHalfedgeFromTreeAt
+    0.6% of lib    0.4% of all  MetropolisHastings
+    0.5% of lib    0.3% of all  kh_del_StrictDyadMapUInt
+
+libblas.so.3.10.0: 29 samples (0.4% of all)  top functions:
+   72.4% of lib    0.3% of all  dgemm_
+   10.3% of lib    0.0% of all  daxpy_
+    6.9% of lib    0.0% of all  ??
+    6.9% of lib    0.0% of all  dnrm2_
+    3.4% of lib    0.0% of all  lsame_

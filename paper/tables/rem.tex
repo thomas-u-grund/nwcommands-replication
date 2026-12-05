@@ -1,0 +1,32 @@
+\begin{tabular}{@{}L{2.50cm}R{1.22cm}R{1.22cm}R{1.22cm}R{1.22cm}R{1.22cm}R{1.22cm}R{1.22cm}R{1.22cm}R{1.22cm}@{}}
+\toprule
+ & \multicolumn{3}{c}{\scriptsize Time (s)} & \multicolumn{2}{c}{\scriptsize Time ratio} & \multicolumn{1}{c}{\scriptsize Est. diff.} & \multicolumn{3}{c}{\scriptsize Completed} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-7}\cmidrule(lr){8-10}
+Events / actors & {\scriptsize rel.\ Hess.} & {\scriptsize rel.\ no H.} & {\scriptsize nwrem} & {\scriptsize rel.\ Hess.} & {\scriptsize rel.\ no H.} & {\scriptsize (SE)} & {\scriptsize rel.\ Hess.} & {\scriptsize rel.\ no H.} & {\scriptsize nwrem} \\
+\midrule
+\multicolumn{10}{l}{\textit{R1: 2 degree effects}} \\
+200 / 20 & 0.136 & 0.104 & 0.0060 & 22.7 & 17.3 & <0.01 & 5/5 & 5/5 & 5/5 \\
+5,000 / 50 & 16.6 & 12.1 & 0.025 & 666 & 482 & <0.01 & 5/5 & 5/5 & 5/5 \\
+20,000 / 100 & 427 & 337 & 0.205 & 2\,084 & 1\,642 & <0.01 & 5/5 & 5/5 & 5/5 \\
+\addlinespace[3pt]
+\multicolumn{10}{l}{\textit{R2: 4 degree effects}} \\
+200 / 20 & 0.298 & 0.158 & 0.0070 & 42.6 & 22.6 & <0.01 & 5/5 & 5/5 & 5/5 \\
+5,000 / 50 & 50.9 & 30.6 & 0.030 & 1\,698 & 1\,021 & <0.01 & 5/5 & 5/5 & 5/5 \\
+20,000 / 100 & 907 & 589 & 0.249 & 3\,644 & 2\,364 & 0.02 & 5/5 & 5/5 & 5/5 \\
+\addlinespace[3pt]
+\multicolumn{10}{l}{\textit{R3: R2 + 2 inertia effects}} \\
+200 / 20 & 7.10 & 3.47 & 0.011 & 646 & 316 & <0.01 & 5/5 & 5/5 & 5/5 \\
+5,000 / 50 & 2\,715 & 1\,505 & 0.635 & 4\,276 & 2\,370 & <0.01 & 5/5 & 5/5 & 5/5 \\
+20,000 / 100 & timeout & timeout & 9.35 & -- & -- & -- & 0/1 & 0/1 & 5/5 \\
+\addlinespace[3pt]
+\multicolumn{10}{l}{\textit{R4: 2 degree + 2 recency effects}} \\
+200 / 20 & 0.412 & 0.256 & 0.0090 & 45.8 & 28.4 & <0.01 & 5/5 & 5/5 & 5/5 \\
+5,000 / 50 & 89.8 & 63.3 & 0.580 & 155 & 109 & <0.01 & 5/5 & 5/5 & 5/5 \\
+20,000 / 100 & 969 & 619 & 6.67 & 145 & 92.7 & 0.04 & 5/5 & 5/5 & 5/5 \\
+\addlinespace[3pt]
+\multicolumn{10}{l}{\textit{R5: 2 degree + 3 covariate effects}} \\
+200 / 20 & 0.571 & 0.338 & 0.0090 & 63.4 & 37.6 & <0.01 & 5/5 & 5/5 & 5/5 \\
+5,000 / 50 & 83.7 & 49.6 & 0.040 & 2\,092 & 1\,241 & <0.01 & 5/5 & 5/5 & 5/5 \\
+20,000 / 100 & 1\,389 & 868 & 0.337 & 4\,121 & 2\,576 & <0.01 & 5/5 & 5/5 & 5/5 \\
+\bottomrule
+\end{tabular}

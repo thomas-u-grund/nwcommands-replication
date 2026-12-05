@@ -1,0 +1,9 @@
+secs	12.851
+est_secs	12.84981369972229
+sa_runs	3
+seed	1
+converged	1
+names	density	activity	contagion
+ests	0.644	-0.878	1.493
+ses	0.991	0.316	0.429
+tratios	-0.001	-0.004	0.005

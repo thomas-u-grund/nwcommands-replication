@@ -1,0 +1,529 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do $HOME/nwtest/one/covbench/coverage/lsm_sbm_cov.do 
+
+. version 17
+
+. set more off
+
+. local bdir : env BENCH
+
+. do "`bdir'/scripts/hdr.do"
+
+. * Common header of every Stata benchmark do-file: clean PLUS, stale nwinstall
+>  removed, trees on the adopath.
+. * Environment: BENCH_PLUS (empty scratch PLUS directory), BENCH_ADOPATH (colo
+> n-separated list of directories).
+. capture program drop nwinstall
+
+. local plus : env BENCH_PLUS
+
+. sysdir set PLUS "`plus'"
+
+. sysdir set PERSONAL "`plus'/pers"
+
+. local paths : env BENCH_ADOPATH
+
+. while `"`paths'"' != "" {
+  2.         gettoken p paths : paths, parse(":")
+  3.         if `"`p'"' != ":" adopath ++ `"`p'"'
+  4. }
+  [1]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [2]  (BASE)      "/usr/local/stata19/ado/base/"
+  [3]  (SITE)      "/usr/local/ado/"
+  [4]              "."
+  [5]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [6]  (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [7]  (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [2]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [3]  (BASE)      "/usr/local/stata19/ado/base/"
+  [4]  (SITE)      "/usr/local/ado/"
+  [5]              "."
+  [6]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [7]  (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [8]  (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [2]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [3]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [4]  (BASE)      "/usr/local/stata19/ado/base/"
+  [5]  (SITE)      "/usr/local/ado/"
+  [6]              "."
+  [7]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [8]  (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [9]  (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [2]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [3]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [4]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [5]  (BASE)      "/usr/local/stata19/ado/base/"
+  [6]  (SITE)      "/usr/local/ado/"
+  [7]              "."
+  [8]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [9]  (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [10] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [2]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [3]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [4]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [5]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [6]  (BASE)      "/usr/local/stata19/ado/base/"
+  [7]  (SITE)      "/usr/local/ado/"
+  [8]              "."
+  [9]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [10] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [11] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [2]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [3]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [4]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [5]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [6]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [7]  (BASE)      "/usr/local/stata19/ado/base/"
+  [8]  (SITE)      "/usr/local/ado/"
+  [9]              "."
+  [10] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [11] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [12] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [2]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [3]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [4]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [5]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [6]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [7]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [8]  (BASE)      "/usr/local/stata19/ado/base/"
+  [9]  (SITE)      "/usr/local/ado/"
+  [10]             "."
+  [11] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [12] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [13] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [2]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [3]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [4]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [5]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [6]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [7]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [8]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [9]  (BASE)      "/usr/local/stata19/ado/base/"
+  [10] (SITE)      "/usr/local/ado/"
+  [11]             "."
+  [12] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [13] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [14] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [2]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [3]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [4]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [5]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [6]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [7]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [8]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [9]              "$HOME/nwtest/one/scr/trees/nwcommands"
+  [10] (BASE)      "/usr/local/stata19/ado/base/"
+  [11] (SITE)      "/usr/local/ado/"
+  [12]             "."
+  [13] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [14] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [15] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [2]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [3]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [4]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [5]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [6]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [7]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [8]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [9]              "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [10]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [11] (BASE)      "/usr/local/stata19/ado/base/"
+  [12] (SITE)      "/usr/local/ado/"
+  [13]             "."
+  [14] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [15] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [16] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [2]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [3]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [4]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [5]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [6]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [7]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [8]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [9]              "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [10]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [11]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [12] (BASE)      "/usr/local/stata19/ado/base/"
+  [13] (SITE)      "/usr/local/ado/"
+  [14]             "."
+  [15] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [16] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [17] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwdynam/lib/plugins/
+> unix"
+  [2]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [3]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [4]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [5]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [6]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [7]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [8]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [9]              "$HOME/nwtest/one/scr/trees/nwergm"
+  [10]             "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [11]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [12]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [13] (BASE)      "/usr/local/stata19/ado/base/"
+  [14] (SITE)      "/usr/local/ado/"
+  [15]             "."
+  [16] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [17] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [18] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwlsm"
+  [2]              "$HOME/nwtest/one/scr/trees/nwdynam/lib/plugins/
+> unix"
+  [3]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [4]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [5]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [6]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [7]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [8]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [9]              "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [10]             "$HOME/nwtest/one/scr/trees/nwergm"
+  [11]             "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [12]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [13]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [14] (BASE)      "/usr/local/stata19/ado/base/"
+  [15] (SITE)      "/usr/local/ado/"
+  [16]             "."
+  [17] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [18] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [19] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwlsm/lib"
+  [2]              "$HOME/nwtest/one/scr/trees/nwlsm"
+  [3]              "$HOME/nwtest/one/scr/trees/nwdynam/lib/plugins/
+> unix"
+  [4]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [5]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [6]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [7]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [8]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [9]              "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [10]             "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [11]             "$HOME/nwtest/one/scr/trees/nwergm"
+  [12]             "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [13]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [14]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [15] (BASE)      "/usr/local/stata19/ado/base/"
+  [16] (SITE)      "/usr/local/ado/"
+  [17]             "."
+  [18] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [19] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [20] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwlsm/lib/plugins/un
+> ix"
+  [2]              "$HOME/nwtest/one/scr/trees/nwlsm/lib"
+  [3]              "$HOME/nwtest/one/scr/trees/nwlsm"
+  [4]              "$HOME/nwtest/one/scr/trees/nwdynam/lib/plugins/
+> unix"
+  [5]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [6]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [7]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [8]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [9]              "$HOME/nwtest/one/scr/trees/nwsaom"
+  [10]             "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [11]             "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [12]             "$HOME/nwtest/one/scr/trees/nwergm"
+  [13]             "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [14]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [15]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [16] (BASE)      "/usr/local/stata19/ado/base/"
+  [17] (SITE)      "/usr/local/ado/"
+  [18]             "."
+  [19] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [20] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [21] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwsbm"
+  [2]              "$HOME/nwtest/one/scr/trees/nwlsm/lib/plugins/un
+> ix"
+  [3]              "$HOME/nwtest/one/scr/trees/nwlsm/lib"
+  [4]              "$HOME/nwtest/one/scr/trees/nwlsm"
+  [5]              "$HOME/nwtest/one/scr/trees/nwdynam/lib/plugins/
+> unix"
+  [6]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [7]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [8]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [9]              "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [10]             "$HOME/nwtest/one/scr/trees/nwsaom"
+  [11]             "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [12]             "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [13]             "$HOME/nwtest/one/scr/trees/nwergm"
+  [14]             "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [15]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [16]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [17] (BASE)      "/usr/local/stata19/ado/base/"
+  [18] (SITE)      "/usr/local/ado/"
+  [19]             "."
+  [20] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [21] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [22] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwsbm/lib"
+  [2]              "$HOME/nwtest/one/scr/trees/nwsbm"
+  [3]              "$HOME/nwtest/one/scr/trees/nwlsm/lib/plugins/un
+> ix"
+  [4]              "$HOME/nwtest/one/scr/trees/nwlsm/lib"
+  [5]              "$HOME/nwtest/one/scr/trees/nwlsm"
+  [6]              "$HOME/nwtest/one/scr/trees/nwdynam/lib/plugins/
+> unix"
+  [7]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [8]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [9]              "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [10]             "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [11]             "$HOME/nwtest/one/scr/trees/nwsaom"
+  [12]             "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [13]             "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [14]             "$HOME/nwtest/one/scr/trees/nwergm"
+  [15]             "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [16]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [17]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [18] (BASE)      "/usr/local/stata19/ado/base/"
+  [19] (SITE)      "/usr/local/ado/"
+  [20]             "."
+  [21] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [22] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [23] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/trees/nwsbm/lib/plugins/un
+> ix"
+  [2]              "$HOME/nwtest/one/scr/trees/nwsbm/lib"
+  [3]              "$HOME/nwtest/one/scr/trees/nwsbm"
+  [4]              "$HOME/nwtest/one/scr/trees/nwlsm/lib/plugins/un
+> ix"
+  [5]              "$HOME/nwtest/one/scr/trees/nwlsm/lib"
+  [6]              "$HOME/nwtest/one/scr/trees/nwlsm"
+  [7]              "$HOME/nwtest/one/scr/trees/nwdynam/lib/plugins/
+> unix"
+  [8]              "$HOME/nwtest/one/scr/trees/nwdynam/lib"
+  [9]              "$HOME/nwtest/one/scr/trees/nwdynam"
+  [10]             "$HOME/nwtest/one/scr/trees/nwsaom/lib/plugins/u
+> nix"
+  [11]             "$HOME/nwtest/one/scr/trees/nwsaom/lib"
+  [12]             "$HOME/nwtest/one/scr/trees/nwsaom"
+  [13]             "$HOME/nwtest/one/scr/trees/nwergm/lib/plugins/u
+> nix"
+  [14]             "$HOME/nwtest/one/scr/trees/nwergm/lib"
+  [15]             "$HOME/nwtest/one/scr/trees/nwergm"
+  [16]             "$HOME/nwtest/one/scr/trees/nwcommands/lib/plugi
+> ns/unix"
+  [17]             "$HOME/nwtest/one/scr/trees/nwcommands/lib"
+  [18]             "$HOME/nwtest/one/scr/trees/nwcommands"
+  [19] (BASE)      "/usr/local/stata19/ado/base/"
+  [20] (SITE)      "/usr/local/ado/"
+  [21]             "."
+  [22] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [23] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [24] (OLDPLACE)  "~/ado/"
+
+. local nwc : env NWC
+
+. global nwwebpath "`nwc'/data"
+
+. local bp : env BENCH_PROCS
+
+. if "`bp'" != "" set processors `bp'
+    The maximum number of processors or cores being used is 1.  It can be set
+    to any number between 1 and 1.
+
+. nwclear
+
+. 
+end of do-file
+
+. do "`bdir'/scripts/loadcsvnet.do"
+
+. * loads a benchmark network from an adjacency-matrix CSV (loadnet file direct
+> ed -> network bnet)
+. capture program drop loadnet
+
+. program loadnet
+  1.     args file directed
+  2.     nwclear
+  3.     clear
+  4.     mata: loadcsv("`file'", `directed')
+  5.     nwset ego alter value, edgelist `=cond(`directed'==1,"directed","undir
+> ected")' name(bnet)
+  6. end
+
+. mata:
+------------------------------------------------- mata (type end to exit) -----
+: void loadcsv(string scalar f, real scalar directed)
+> {
+>     real matrix M
+>     string scalar ln
+>     real scalar fh, i, n, k, j
+>     real colvector eg, al, va
+>     fh = fopen(f, "r")
+>     M = J(0,0,.)
+>     i = 0
+>     while ((ln = fget(fh)) != J(0,0,"")) {
+>         i++
+>         if (i==1) {
+>             n = cols(tokens(subinstr(ln, ",", " ", .)))
+>             M = J(n,n,0)
+>         }
+>         M[i,.] = strtoreal(tokens(subinstr(ln, ",", " ", .)))
+>     }
+>     fclose(fh)
+>     n = rows(M)
+>     if (directed) k = n*(n-1); else k = n*(n-1)/2
+>     eg = J(k,1,.); al = J(k,1,.); va = J(k,1,.)
+>     k = 0
+>     for (i=1; i<=n; i++) for (j=1; j<=n; j++) {
+>         if (i==j) continue
+>         if (!directed & j<i) continue
+>         k++
+>         eg[k] = i; al[k] = j; va[k] = (M[i,j]!=0)
+>     }
+>     st_addobs(k)
+>     st_addvar("double", ("ego","alter","value"))
+>     st_store(., ("ego","alter","value"), (eg,al,va))
+> }
+
+: end
+-------------------------------------------------------------------------------
+
+. 
+end of do-file
+
+. loadnet "`bdir'/data/lsm/lsm_n50.csv" 1
+       1   2   3
+    +-------------+
+  1 |  1   2   3  |
+    +-------------+
+
+. local c = 0
+
+. foreach eff in "dim(2)" "dim(1)" "dim(3)" "bilinear" "clusters(2)" "sender" "
+> receiver" "sociality" "family(poisson)" "family(binomial) trials(1)" "family(
+> normal)" "chains(2)" "dim(2) savedraws(/tmp/lsm_cov_draws.dta)" {
+  2.         local ++c
+  3.         capture quietly nwlsm bnet, `eff' nsample(200) burnin(200) interva
+> l(5) seed(1) threads(1)
+  4.         di "LSM `c' [`eff'] rc " _rc
+  5. }
+LSM 1 [dim(2)] rc 0
+LSM 2 [dim(1)] rc 0
+LSM 3 [dim(3)] rc 0
+LSM 4 [bilinear] rc 0
+LSM 5 [clusters(2)] rc 0
+LSM 6 [sender] rc 0
+LSM 7 [receiver] rc 0
+LSM 8 [sociality] rc 0
+LSM 9 [family(poisson)] rc 0
+LSM 10 [family(binomial) trials(1)] rc 0
+LSM 11 [family(normal)] rc 0
+LSM 12 [chains(2)] rc 0
+LSM 13 [dim(2) savedraws(/tmp/lsm_cov_draws.dta)] rc 0
+
+. loadnet "`bdir'/data/lsm/lsm_n50.csv" 0
+       1   2   3
+    +-------------+
+  1 |  1   2   3  |
+    +-------------+
+
+. foreach eff in "dim(2)" "bilinear" "clusters(2)" "sociality" "family(poisson)
+> " "family(normal)" {
+  2.         local ++c
+  3.         capture quietly nwlsm bnet, `eff' nsample(200) burnin(200) interva
+> l(5) seed(1) threads(1)
+  4.         di "LSM `c' undirected [`eff'] rc " _rc
+  5. }
+LSM 14 undirected [dim(2)] rc 0
+LSM 15 undirected [bilinear] rc 0
+LSM 16 undirected [clusters(2)] rc 0
+LSM 17 undirected [sociality] rc 0
+LSM 18 undirected [family(poisson)] rc 0
+LSM 19 undirected [family(normal)] rc 0
+
+. * covariates: edge covariate network and absdiff
+. loadnet "`bdir'/data/lsm/sbm_n50.csv" 0
+       1   2   3
+    +-------------+
+  1 |  1   2   3  |
+    +-------------+
+
+. local c = 0
+
+. foreach eff in "model(bernoulli)" "model(poisson)" "model(gaussian)" "model(p
+> oisson) degreecorrected" "blocks(3)" "fast" "restarts(2)" "icl(exact)" "icl(e
+> xact) greedy" "model(gaussian) blockvar" {
+  2.         local ++c
+  3.         capture quietly nwsbm bnet, maxblocks(4) seed(1) nodisplay `eff'
+  4.         di "SBM `c' [`eff'] rc " _rc " Q " e(Q)
+  5. }
+SBM 1 [model(bernoulli)] rc 0 Q 3
+SBM 2 [model(poisson)] rc 0 Q 2
+SBM 3 [model(gaussian)] rc 0 Q 3
+SBM 4 [model(poisson) degreecorrected] rc 0 Q 2
+SBM 5 [blocks(3)] rc 198 Q 2
+SBM 6 [fast] rc 0 Q 3
+SBM 7 [restarts(2)] rc 0 Q 3
+SBM 8 [icl(exact)] rc 0 Q 3
+SBM 9 [icl(exact) greedy] rc 0 Q 3
+SBM 10 [model(gaussian) blockvar] rc 0 Q 4
+
+. 
+end of do-file

@@ -1,0 +1,19 @@
+3870 samples
+   77.8%  sbm_vem_unix.plugin
+   19.3%  stata-mp
+    2.9%  libc.so.6
+
+sbm_vem_unix.plugin: 3011 samples (77.8% of all)  top functions:
+   55.7% of lib   43.3% of all  spmm
+   15.6% of lib   12.1% of all  vem_tol
+   14.5% of lib   11.3% of all  m_step_sbm
+    4.3% of lib    3.3% of all  obs_sum
+    4.0% of lib    3.1% of all  clamp_tau
+    2.6% of lib    2.0% of all  ??
+    1.3% of lib    1.0% of all  embed_compute
+    1.0% of lib    0.8% of all  orthonormalise
+    0.9% of lib    0.7% of all  jacobi_eig
+    0.1% of lib    0.1% of all  kmeans
+    0.1% of lib    0.1% of all  uv_fill
+    0.0% of lib    0.0% of all  stata_call
+    0.0% of lib    0.0% of all  write_fit

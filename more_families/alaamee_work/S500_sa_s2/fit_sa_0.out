@@ -1,0 +1,9 @@
+secs	90.283
+est_secs	90.2779438495636
+sa_runs	1
+seed	2
+converged	1
+names	density	activity	contagion	triangle1	ego(x)
+ests	-3.134	0.293	0.466	-0.008	0.548
+ses	0.804	0.158	0.084	0.052	0.196
+tratios	0.014	0.008	0.014	0.008	0.011

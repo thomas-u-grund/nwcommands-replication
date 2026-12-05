@@ -1,0 +1,12 @@
+cell,S1_nodsnd_nidrec_e200,hess,TRUE,elapsed,0.142,objective_calls,65,objective_secs,0.125,per_call_ms,1.92,optim_fn,17,optim_gr,8,compute.time,0.142,nparm,2
+cell,S1_nodsnd_nidrec_e200,hess,FALSE,elapsed,0.112,objective_calls,49,objective_secs,0.095,per_call_ms,1.94,optim_fn,17,optim_gr,8,compute.time,0.111,nparm,2
+cell,S1_nodsnd_nidrec_e1000,hess,TRUE,elapsed,1.146,objective_calls,47,objective_secs,1.004,per_call_ms,21.36,optim_fn,7,optim_gr,6,compute.time,1.145,nparm,2
+cell,S1_nodsnd_nidrec_e1000,hess,FALSE,elapsed,0.797,objective_calls,31,objective_secs,0.656,per_call_ms,21.16,optim_fn,7,optim_gr,6,compute.time,0.796,nparm,2
+cell,S3_degree4_inertia_e200,hess,TRUE,elapsed,7.316,objective_calls,282,objective_secs,7.297,per_call_ms,25.88,optim_fn,30,optim_gr,9,compute.time,7.316,nparm,6
+cell,S3_degree4_inertia_e200,hess,FALSE,elapsed,3.628,objective_calls,138,objective_secs,3.611,per_call_ms,26.17,optim_fn,30,optim_gr,9,compute.time,3.628,nparm,6
+cell,S5_covariates_e1000,hess,TRUE,elapsed,5.755,objective_calls,222,objective_secs,5.610,per_call_ms,25.27,optim_fn,32,optim_gr,9,compute.time,5.754,nparm,5
+cell,S5_covariates_e1000,hess,FALSE,elapsed,3.232,objective_calls,122,objective_secs,3.088,per_call_ms,25.31,optim_fn,32,optim_gr,9,compute.time,3.231,nparm,5
+cell,S5_covariates_e5000,hess,TRUE,elapsed,84.240,objective_calls,243,objective_secs,81.927,per_call_ms,337.15,optim_fn,43,optim_gr,10,compute.time,84.239,nparm,5
+cell,S5_covariates_e5000,hess,FALSE,elapsed,50.534,objective_calls,143,objective_secs,48.235,per_call_ms,337.31,optim_fn,43,optim_gr,10,compute.time,50.533,nparm,5
+cell,S5_covariates_e5000_n100,hess,TRUE,elapsed,307.402,objective_calls,230,objective_secs,303.286,per_call_ms,1318.63,optim_fn,40,optim_gr,9,compute.time,307.401,nparm,5
+cell,S5_covariates_e5000_n100,hess,FALSE,elapsed,173.345,objective_calls,130,objective_secs,169.256,per_call_ms,1301.97,optim_fn,40,optim_gr,9,compute.time,173.344,nparm,5

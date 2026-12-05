@@ -1,0 +1,191 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do $HOME/nwtest/one/scripts/checks/d4_conv_nw.do 
+
+. * D4 (R1i, e20000_n100): nwdynam output and stored convergence information
+. version 17
+
+. set more off
+
+. local bdir : env BENCH
+
+. do "`bdir'/scripts/benchmark/hdr.do"
+
+. * Common header of every Stata benchmark do-file: clean PLUS, stale nwinstall
+>  removed, trees on the adopath.
+. * Environment: BENCH_PLUS (empty scratch PLUS directory), BENCH_ADOPATH (colo
+> n-separated list of directories).
+. capture program drop nwinstall
+
+. local plus : env BENCH_PLUS
+
+. sysdir set PLUS "`plus'"
+
+. sysdir set PERSONAL "`plus'/pers"
+
+. local paths : env BENCH_ADOPATH
+
+. while `"`paths'"' != "" {
+  2.         gettoken p paths : paths, parse(":")
+  3.         if `"`p'"' != ":" adopath ++ `"`p'"'
+  4. }
+  [1]              "$HOME/nwtest/one/scr/nw7/nwcommands"
+  [2]  (BASE)      "/usr/local/stata19/ado/base/"
+  [3]  (SITE)      "/usr/local/ado/"
+  [4]              "."
+  [5]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [6]  (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [7]  (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/nw7/nwcommands/lib"
+  [2]              "$HOME/nwtest/one/scr/nw7/nwcommands"
+  [3]  (BASE)      "/usr/local/stata19/ado/base/"
+  [4]  (SITE)      "/usr/local/ado/"
+  [5]              "."
+  [6]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [7]  (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [8]  (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/nw7/nwcommands/lib/plugins
+> /unix"
+  [2]              "$HOME/nwtest/one/scr/nw7/nwcommands/lib"
+  [3]              "$HOME/nwtest/one/scr/nw7/nwcommands"
+  [4]  (BASE)      "/usr/local/stata19/ado/base/"
+  [5]  (SITE)      "/usr/local/ado/"
+  [6]              "."
+  [7]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [8]  (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [9]  (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/nw7/nwdynam"
+  [2]              "$HOME/nwtest/one/scr/nw7/nwcommands/lib/plugins
+> /unix"
+  [3]              "$HOME/nwtest/one/scr/nw7/nwcommands/lib"
+  [4]              "$HOME/nwtest/one/scr/nw7/nwcommands"
+  [5]  (BASE)      "/usr/local/stata19/ado/base/"
+  [6]  (SITE)      "/usr/local/ado/"
+  [7]              "."
+  [8]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [9]  (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [10] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/nw7/nwdynam/lib"
+  [2]              "$HOME/nwtest/one/scr/nw7/nwdynam"
+  [3]              "$HOME/nwtest/one/scr/nw7/nwcommands/lib/plugins
+> /unix"
+  [4]              "$HOME/nwtest/one/scr/nw7/nwcommands/lib"
+  [5]              "$HOME/nwtest/one/scr/nw7/nwcommands"
+  [6]  (BASE)      "/usr/local/stata19/ado/base/"
+  [7]  (SITE)      "/usr/local/ado/"
+  [8]              "."
+  [9]  (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [10] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [11] (OLDPLACE)  "~/ado/"
+  [1]              "$HOME/nwtest/one/scr/nw7/nwdynam/lib/plugins/un
+> ix"
+  [2]              "$HOME/nwtest/one/scr/nw7/nwdynam/lib"
+  [3]              "$HOME/nwtest/one/scr/nw7/nwdynam"
+  [4]              "$HOME/nwtest/one/scr/nw7/nwcommands/lib/plugins
+> /unix"
+  [5]              "$HOME/nwtest/one/scr/nw7/nwcommands/lib"
+  [6]              "$HOME/nwtest/one/scr/nw7/nwcommands"
+  [7]  (BASE)      "/usr/local/stata19/ado/base/"
+  [8]  (SITE)      "/usr/local/ado/"
+  [9]              "."
+  [10] (PERSONAL)  "$HOME/nwtest/one/scr/plus_empty/pers/"
+  [11] (PLUS)      "$HOME/nwtest/one/scr/plus_empty/"
+  [12] (OLDPLACE)  "~/ado/"
+
+. local nwc : env NWC
+
+. global nwwebpath "`nwc'/data"
+
+. local bp : env BENCH_PROCS
+
+. if "`bp'" != "" set processors `bp'
+    The maximum number of processors or cores being used is 1.  It can be set
+    to any number between 1 and 1.
+
+. nwclear
+
+. 
+end of do-file
+
+. nwclear
+
+. qui import delimited "`bdir'/data/dynam/e20000_n100_events.csv", clear varnam
+> es(1)
+
+. qui nwset sender receiver, eventtime(eventtime) name(evnet)
+
+. qui import delimited "`bdir'/data/dynam/e20000_n100_actors.csv", clear varnam
+> es(1)
+
+. tempfile av
+
+. qui save `av'
+
+. qui nwload evnet, xvars
+
+. qui merge 1:1 _n using `av', nogenerate
+
+. nwdynam evnet, submodel(rate) intercept indeg outdeg
+------------------------------------------------------------
+Dynamic Network Actor Model - rate sub-model, with intercept (MLE)
+Network: evnet                         Actors: 100
+Events: 20000                          Log likelihood: -7.88e+04
+Note: 6 events share a time point with an earlier event; events with equal
+times are simultaneous (as in goldfish).
+------------------------------------------------------------
+-----------------------------------------------------
+       evnet | Coefficient  Std. err.      z    P>|z|
+-------------+---------------------------------------
+   Intercept |  -3.178888   .0189836  -167.45   0.000
+       indeg |  -.0310881   .0008977   -34.63   0.000
+      outdeg |   .0347219   .0007703    45.08   0.000
+-----------------------------------------------------
+
+. di "ll = " %18.10f e(ll)
+ll =  -78843.1926744966
+
+. ereturn list
+
+scalars:
+                  e(N) =  20000
+              e(nodes) =  100
+                 e(ll) =  -78843.1926744966
+             e(ntimes) =  19994
+
+macros:
+             e(header) : "Dynamic Network Actor Model - rate sub-model, wit.."
+               e(ties) : "simultaneous"
+          e(estat_cmd) : "nwdynam_estat"
+              e(fitid) : "2112017956000-1"
+            e(effects) : "Intercept indeg outdeg"
+           e(submodel) : "rate"
+             e(depvar) : "evnet"
+              e(title) : "Dynamic Network Actor Model, rate sub-model, WITH.."
+            e(version) : "1.11.3"
+                e(cmd) : "nwdynam"
+         e(properties) : "b V"
+
+matrices:
+                  e(b) :  1 x 3
+                  e(V) :  3 x 3
+
+. 
+end of do-file
